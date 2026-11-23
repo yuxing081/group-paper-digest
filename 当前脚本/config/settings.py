@@ -73,6 +73,8 @@ DEFAULT_FROM_EMAIL = os.environ.get("SMTP_FROM", "papers@localhost")
 DIGEST_PUBLIC_URL = os.environ.get("DIGEST_PUBLIC_URL", "http://127.0.0.1:8000").rstrip("/")
 DIGEST_STATE_DIR = state_dir
 DIGEST_MAX_ATTEMPTS = 3
+# Hard safety ceiling for the initial daily deployment; profile limits may be lower.
+DIGEST_DAILY_MAX_ITEMS = max(1, min(3, int(os.environ.get("DIGEST_DAILY_MAX_ITEMS", "3"))))
 DIGEST_PROVIDER_MAX_PAGES = int(os.environ.get("DIGEST_PROVIDER_MAX_PAGES", "20"))
 DIGEST_REQUEST_DELAY = float(os.environ.get("DIGEST_REQUEST_DELAY", "0.2"))
 DIGEST_MAX_PUBLICATION_AGE_DAYS = int(os.environ.get("DIGEST_MAX_PUBLICATION_AGE_DAYS", "30"))
