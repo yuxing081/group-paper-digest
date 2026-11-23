@@ -22,6 +22,10 @@ def build_daily_report(*, user, now=None):
     profile, _ = ResearchProfile.objects.get_or_create(owner=user)
     if not user.is_active or not profile.daily_enabled:
         return None
+    # Do not send placeholder text as a real Chinese digest.
+    if settings.DIGEST_SEND_MODE == "smtp" and not model_configured():
+        return None
+    daily_limit = min(profile.daily_limit, settings.DIGEST_DAILY_MAX_ITEMS)
     day = timezone.localtime(now).date().isoformat()
     key = f"daily:{user.pk}:{day}"
     with job_lock(key):
@@ -63,12 +67,16 @@ def build_daily_report(*, user, now=None):
             return None
         prepared = []
         for paper, score, reasons in sorted(selected.values(), key=lambda item: (item[1], item[0].pk), reverse=True):
+            if len(prepared) >= daily_limit:
+                break
             ensure_abstract(paper)
-            if paper.fulltext_status == Paper.FulltextStatus.MISMATCH:
+            if paper.fulltext_status == Paper.FulltextStatus.MISMATCH or not paper.abstract:
                 continue
             try:
                 summary = summarize_paper(paper)
             except SourceError:
+                if settings.DIGEST_SEND_MODE == "smtp":
+                    continue
                 summary = "中文自动解读暂不可用，请核对原文摘要。"
             reason = "；".join(reasons)
             try:
@@ -81,7 +89,7 @@ def build_daily_report(*, user, now=None):
         with transaction.atomic():
             report = Report.objects.create(owner=user, kind=Report.Kind.DAILY, period_key=key,
                 title=f"个人论文日报 · {day}", period_start=since, period_end=now,
-                status=Report.Status.PUBLISHED, published_at=now, email_limit=profile.daily_limit,
+                status=Report.Status.PUBLISHED, published_at=now, email_limit=daily_limit,
                 notes=("首次启用：近7天初始化检索。" if previous is None else f"本期为自上期报告以来新发现的论文。延迟入库论文的发表日期最多回溯{maximum_age}天。") + "筛选依据为标题与可获得的摘要；仅月精度且日期区间与窗口重叠的候选另标待核实，不保证近7天发表。仅有年份的条目暂不自动推送。")
             ReportItem.objects.bulk_create([ReportItem(report=report, paper=paper, position=i, summary=summary, personal_reason=reason)
                 for i, (paper, summary, reason) in enumerate(prepared, 1)])
