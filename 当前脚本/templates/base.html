@@ -1,0 +1,42 @@
+{% load static %}<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ app_name }}{% endblock %} · {{ app_kicker }}</title>
+  <link rel="stylesheet" href="{% static 'tokens.css' %}"><link rel="stylesheet" href="{% static 'app.css' %}">
+</head>
+<body>
+{% if user.is_authenticated %}
+<div class="shell">
+  <aside class="sidebar">
+    <a class="wordmark" href="{% url 'dashboard' %}"><span>{{ app_name }}</span><small>{{ app_kicker }}</small></a>
+    <nav class="nav" aria-label="主导航">
+      <a href="{% url 'dashboard' %}" class="nav-link">总览</a>
+      <a href="{% url 'subscription_list' %}" class="nav-link">我的订阅</a>
+      <a href="{% url 'paper_list' %}" class="nav-link">论文库</a>
+      <a href="{% url 'report_list' %}" class="nav-link">报告归档</a>
+      <a href="{% url 'profile_edit' %}" class="nav-link">研究画像</a>
+      <a href="{% url 'delivery_list' %}" class="nav-link">邮件记录</a>
+      {% if user.is_staff %}<a href="{% url 'run_list' %}" class="nav-link">运行记录</a><a href="/admin/" class="nav-link">后台管理</a>{% endif %}
+    </nav>
+    <div class="sidebar-foot"><span>{{ user.get_username }}</span><form action="{% url 'logout' %}" method="post">{% csrf_token %}<button class="quiet-button" type="submit">退出</button></form></div>
+  </aside>
+  <main class="main"><header class="page-header"><div><p class="eyebrow">{{ app_kicker }} / FIELD NOTES</p><h1>{% block heading %}课题组论文工作台{% endblock %}</h1></div><div class="header-date">{{ now|date:"Y年n月j日" }}</div></header>
+    {% if digest_send_mode == "preview" %}<div class="preview-banner" role="status">当前仅生成本地邮件预览，未连接真实发信服务。</div>{% endif %}{% if messages %}<div class="messages" aria-live="polite">{% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+{% else %}{% block auth_content %}{% endblock %}{% endif %}
+<script defer>
+document.addEventListener('submit', function (event) {
+  var form = event.target;
+  if (!form.matches('form')) return;
+  var submit = form.querySelector('button[type="submit"]');
+  if (!submit || submit.disabled) return;
+  submit.disabled = true;
+  submit.setAttribute('aria-busy', 'true');
+  submit.dataset.loadingLabel = submit.textContent;
+  submit.textContent = '处理中…';
+});
+</script>
+</body></html>

@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}登录{% endblock %}{% block auth_content %}
+<main class="auth-wrap"><section class="auth-card"><p class="eyebrow">LAB PAPERS / PRIVATE READING ROOM</p><h1>进入研读</h1><p class="lede">管理个人订阅，阅读课题组筛选过的论文与方法简报。</p>
+{% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+<form method="post" class="stack-form">{% csrf_token %}{{ form.username.label_tag }}{{ form.username }}{{ form.username.errors }}{{ form.password.label_tag }}{{ form.password }}{{ form.password.errors }}<button class="button button-primary" type="submit">登录工作台</button></form></section></main>
+{% endblock %}

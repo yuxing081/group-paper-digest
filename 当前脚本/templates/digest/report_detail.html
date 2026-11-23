@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block heading %}{{ report.title }}{% endblock %}
+{% block content %}
+<section class="detail-panel report-detail">
+  <div class="report-meta"><p class="eyebrow">{{ report.get_kind_display }} · {{ report.get_status_display }} · {{ report.period_start|date:"Y.m.d" }}—{{ report.period_end|date:"Y.m.d" }}</p><div class="row-actions"><a href="{% url 'report_download' report.pk %}">下载 Markdown</a>{% if can_review %}<form method="post" action="{% url 'report_publish' report.pk %}">{% csrf_token %}<button class="button button-primary" type="submit">发布简报</button></form>{% endif %}</div></div>
+  {% if report.notes %}<p class="lede">{{ report.notes }}</p>{% endif %}
+  {% for item in report.items.all %}
+  <article class="method-card">
+    <div class="method-card-head"><span class="position">{{ forloop.counter|stringformat:"02d" }}</span><div><p class="eyebrow">{{ item.paper.journal_name|default:item.paper.journal.name }} · {{ item.paper.publication_label }}</p><h2>{{ item.paper.title }}</h2><p class="paper-links"><a href="{% url 'paper_detail' item.paper.pk %}">查看论文记录</a>{% if item.paper.doi %}<a href="https://doi.org/{{ item.paper.doi }}">DOI: {{ item.paper.doi }}</a>{% endif %}{% if item.paper.url %}<a href="{{ item.paper.url }}" rel="noreferrer">打开原文</a>{% endif %}</p></div>{% if can_review %}<a href="{% url 'report_item_edit' report.pk item.pk %}">编辑方法卡</a>{% endif %}</div>
+    {% if item.paper.fulltext_status == "identity_mismatch" %}
+      <div class="notice mismatch-notice" role="alert">来源身份不匹配，旧解读已暂停展示，请管理员核对。</div>
+    {% elif report.kind == "daily" %}
+      <div class="daily-reading"><p class="summary-lead">{{ item.summary|default:item.paper.chinese_summary|default:"暂无中文简述" }}</p>{% if item.personal_reason %}<div class="matching-reason"><p class="eyebrow">MATCH REASON</p><p>{{ item.personal_reason }}</p></div>{% endif %}<details><summary>展开摘要</summary><p>{{ item.paper.abstract|default:"暂无摘要" }}</p></details></div>
+    {% else %}
+      <p class="evidence-level">证据等级：{% if item.method_card.evidence_level == "fulltext" %}全文级{% else %}摘要级{% endif %}</p>{% if item.summary %}<p class="summary-lead">{{ item.summary }}</p>{% endif %}
+      <div class="method-grid"><div><p class="eyebrow">原文结论</p><p>{{ item.method_card.findings|default:"待补充" }}</p></div><div><p class="eyebrow">作者主张</p><p>{{ item.method_card.author_claims|default:"待补充" }}</p></div><div><p class="eyebrow">待验证迁移设想</p>{% for suggestion in item.method_card.suggestions %}<p><strong>{{ suggestion.area }}</strong>：{{ suggestion.idea }}<br><small>条件：{{ suggestion.conditions }}；实验：{{ suggestion.experiment }}；指标：{{ suggestion.metrics }}</small></p>{% empty %}<p>暂无迁移建议。</p>{% endfor %}</div></div>
+      <details><summary>展开方法证据</summary><dl class="fact-list"><dt>研究问题</dt><dd>{{ item.method_card.problem|default:"—" }}</dd><dt>原有局限</dt><dd>{{ item.method_card.prior_limit|default:"—" }}</dd><dt>核心创新</dt><dd>{{ item.method_card.innovation|default:"—" }}</dd><dt>方法</dt><dd>{{ item.method_card.method|default:"—" }}</dd><dt>验证</dt><dd>{{ item.method_card.validation|default:"—" }}</dd><dt>限制</dt><dd>{{ item.method_card.limitations|default:"—" }}</dd></dl>{% if item.method_card.evidence %}<div class="evidence-list">{% for evidence in item.method_card.evidence %}<blockquote><cite>{{ evidence.locator|default:"未提供定位" }} · {{ evidence.source_id|default:"未提供来源ID" }}</cite></blockquote>{% endfor %}<small class="muted">完整来源内容保留在后台证据记录中。</small></div>{% endif %}</details>
+    {% endif %}
+  </article>
+  {% empty %}<div class="empty-state">报告还没有条目。</div>{% endfor %}
+</section>
+{% endblock %}

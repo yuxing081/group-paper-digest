@@ -1,0 +1,28 @@
+# Private configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Installed environments and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.cache/
+node_modules/
+
+# Databases, paper caches, reports and mail previews
+*.sqlite
+*.sqlite3*
+*.db
+var/
+staticfiles/
+*.eml
+
+# OS files
+.DS_Store
+Thumbs.db
