@@ -57,6 +57,8 @@ if not DEBUG:
     if os.environ.get("DJANGO_TRUST_PROXY_SSL", "false").lower() == "true":
         SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
+# Stage-one destination allowlist. Expand only with explicit recipient authorization.
+DIGEST_ALLOWED_RECIPIENTS = frozenset(x.strip().lower() for x in os.environ.get("DIGEST_ALLOWED_RECIPIENTS", "yuxing081@outlook.com").split(",") if x.strip())
 DIGEST_SEND_MODE = os.environ.get("DIGEST_SEND_MODE", "preview")
 if DIGEST_SEND_MODE not in {"preview", "smtp"}:
     raise ValueError("DIGEST_SEND_MODE must be preview or smtp")
