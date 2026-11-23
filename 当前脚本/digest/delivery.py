@@ -43,7 +43,7 @@ def send_delivery(*, delivery, allow_preview_upgrade=False, now=None):
             delivery.save(update_fields=["status"])
             return delivery
         # Restrict the set BEFORE reserving DOI receipts, not merely during rendering.
-        items = list(delivery.report.items.exclude(paper__fulltext_status=Paper.FulltextStatus.MISMATCH).select_related("paper"))[:delivery.report.email_limit]
+        items = list(delivery.report.items.exclude(paper__fulltext_status=Paper.FulltextStatus.MISMATCH).select_related("paper"))[:min(delivery.report.email_limit, settings.DIGEST_DAILY_MAX_ITEMS) if delivery.report.kind == Report.Kind.DAILY else delivery.report.email_limit]
         if delivery.report.kind == Report.Kind.DAILY and settings.DIGEST_SEND_MODE == "smtp":
             if any(not item.paper.abstract or not item.summary.strip() or item.summary != item.paper.chinese_summary for item in items):
                 delivery.status, delivery.error_kind = Delivery.Status.SUPPRESSED, "missing_verified_chinese_summary"
