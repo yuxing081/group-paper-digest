@@ -33,6 +33,11 @@ def send_delivery(*, delivery, allow_preview_upgrade=False, now=None):
             return delivery
         if delivery.attempts >= settings.DIGEST_MAX_ATTEMPTS or (delivery.next_retry_at and delivery.next_retry_at > now):
             return delivery
+        # Restrict real SMTP delivery to explicitly authorized destinations.
+        if settings.DIGEST_SEND_MODE == "smtp" and delivery.owner.email.strip().lower() not in settings.DIGEST_ALLOWED_RECIPIENTS:
+            delivery.status, delivery.error_kind = Delivery.Status.SUPPRESSED, "recipient_not_allowed"
+            delivery.save(update_fields=["status", "error_kind"])
+            return delivery
         if not _enabled(delivery):
             delivery.status = Delivery.Status.SUPPRESSED
             delivery.save(update_fields=["status"])
