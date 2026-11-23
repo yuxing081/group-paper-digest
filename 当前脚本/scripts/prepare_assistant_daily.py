@@ -22,6 +22,7 @@ from zoneinfo import ZoneInfo
 project_dir = Path(__file__).resolve().parents[1]
 default_state_dir = project_dir / "var" / "assistant-daily"
 recipient = "yuxing081@outlook.com"
+DAILY_CAP = 3  # First-stage personal digest: at most three papers per email
 local_zone = ZoneInfo("Asia/Shanghai")
 
 # Keep this catalogue local to this entry point.  Importing the older runner
@@ -120,7 +121,7 @@ def ensure_account_and_subscriptions():
         user.save(update_fields=sorted(set(changed)))
     ResearchProfile.objects.get_or_create(
         owner=user,
-        defaults={"daily_enabled": True, "briefing_enabled": False, "daily_limit": 10},
+        defaults={"daily_enabled": True, "briefing_enabled": False, "daily_limit": DAILY_CAP},
     )
 
     for area in directions:
@@ -279,7 +280,7 @@ def paper_payload(record: dict) -> dict:
     }
 
 
-def balanced_records(records: list[dict], limit: int = 10) -> list[dict]:
+def balanced_records(records: list[dict], limit: int = DAILY_CAP) -> list[dict]:
     """Take a DOI-unique, direction-round-robin shortlist.
 
     The existing score remains the ordering within each direction, while the
@@ -340,7 +341,7 @@ def write_packet(*, state_dir: Path, now: datetime, items: list[dict], metadata_
         "reading_policy": "仅依据每篇的英文摘要和证据字段进行中文解读；摘要缺失项不得生成中文摘要、算法步骤或实验结论。",
         "directions": [area["name"] for area in directions],
         "collection": collection,
-        "items": items[:10],
+        "items": items[:DAILY_CAP],
         "metadata_only": metadata_only,
         "ledger": ledger,
         "created_at": now.isoformat(),
@@ -372,11 +373,11 @@ def run(argv: list[str] | None = None) -> dict:
     if not args.offline_export and not paused:
         collection = collect_papers(now=now)
 
-    records = [] if paused else balanced_records(candidate_records(user=user, now=now, ledger=ledger), limit=10)
+    records = [] if paused else balanced_records(candidate_records(user=user, now=now, ledger=ledger), limit=DAILY_CAP)
     # Keep the abstract-enrichment budget separate from provider pagination.
     if not args.offline_export and not paused:
         attempts = 0
-        for record in records[:10]:
+        for record in records[:DAILY_CAP]:
             paper = record["paper"]
             if paper.abstract or not paper.doi or attempts >= 10:
                 continue
@@ -395,7 +396,7 @@ def run(argv: list[str] | None = None) -> dict:
     packet_path = write_packet(
         state_dir=state_dir,
         now=now,
-        items=items[:10],
+        items=items[:DAILY_CAP],
         metadata_only=metadata_only,
         ledger=ledger,
         collection=collection,
@@ -404,7 +405,7 @@ def run(argv: list[str] | None = None) -> dict:
     result = {
         "packet_path": str(packet_path),
         "status": "ready" if items else "empty",
-        "items": min(len(items), 10),
+        "items": min(len(items), DAILY_CAP),
         "metadata_only": len(metadata_only),
         "collection": collection,
         "recipient": recipient,
