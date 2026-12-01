@@ -1,8 +1,10 @@
 """GitHub Actions bridge. Evidence and summaries are immutable per Beijing date."""
 import argparse
 import base64
+from dataclasses import asdict
 from datetime import datetime
 from email.message import EmailMessage
+from html import escape
 from email.utils import formatdate, make_msgid
 import json
 import os
@@ -18,11 +20,29 @@ from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
+if __package__:
+    from .subscriptions import is_approved, load_subscriptions
+else:
+    from subscriptions import is_approved, load_subscriptions
+
 STATE_REF = "digest-state"
 RECIPIENT = "yuxing081@outlook.com"
 ROOT = Path(__file__).resolve().parents[1]
 ZONE = ZoneInfo("Asia/Shanghai")
 DOI = re.compile(r"10\.\d{4,9}/[^\s]+", re.I)
+
+
+class MemberState:
+    """Isolate a member's delivery lease, packets and summaries from everyone else."""
+    def __init__(self, base, member):
+        self.base = base
+        self.prefix = f"members/{member}/"
+
+    def get(self, path):
+        return self.base.get(self.prefix + path)
+
+    def put(self, path, obj, sha=None):
+        return self.base.put(self.prefix + path, obj, sha)
 
 
 class State:
@@ -110,10 +130,12 @@ def active_providers(env):
     return ["crossref", "openalex"] if env.get("OPENALEX_API_KEY", "").strip() else ["crossref"]
 
 
-def collect(state, day):
+def collect(state, day, member=None):
     if state.get(f"packets/{day}.json")[1]:
         print("Packet already exists; left unchanged.")
         return
+    if member and not state.get("delivery-ledger.json")[1]:
+        state.put("delivery-ledger.json", {"batches": {}})
     ledger, _ = read_ledger(state)
     blocked = {"sent_dois": [], "uncertain_dois": []}
     for batch in ledger["batches"].values():
@@ -127,16 +149,20 @@ def collect(state, day):
         source = ROOT / "当前脚本"
         providers = active_providers(os.environ)
         print("Requested sources:", ", ".join(providers), flush=True)
+        filters = {k: v for k, v in asdict(member).items() if k not in ("email", "email_enabled", "member")} if member else None
         result = subprocess.run([sys.executable, "scripts/prepare_assistant_daily.py",
                                  "--providers", *providers],
-                                cwd=source, check=True, capture_output=True, text=True,
+                                cwd=source, check=True, capture_output=True, text=True, timeout=240 if member else None,
                                 env={**os.environ, "ASSISTANT_DAILY_STATE_DIR": td,
-                                     "DIGEST_DIRECTION_START": str(start)})
+                                     "DIGEST_DIRECTION_START": str(start),
+                                     "DIGEST_MEMBER_FILTER": json.dumps(filters) if member else ""})
         info = json.loads(result.stdout)
         packet = json.loads(Path(info["packet_path"]).read_text(encoding="utf-8"))
     items(packet, day)
     # The cloud contract does not need recipient, local database paths or a copy of the ledger.
     clean = {k: packet[k] for k in ("kind", "date", "status", "items")}
+    if member:
+        clean["subscription_sha"] = member.fingerprint
     stats = packet.get("collection", {})
     for key in ("created", "updated", "requests", "failed_sources", "partial_sources", "skipped_sources"):
         value = stats.get(key)
@@ -174,23 +200,30 @@ def coverage_counts(stats):
     return {"incomplete_or_failed": problem(stats)}
 
 
-def message(rows, zh, day, sender):
+def message(rows, zh, day, sender, recipient=RECIPIENT):
     email = EmailMessage()
     email["Subject"] = f"课题组论文日报 · {day}"
     email["From"] = sender
-    email["To"] = RECIPIENT
+    email["To"] = recipient
     email["Date"] = formatdate(usegmt=True)
     email["Message-ID"] = make_msgid(domain="group-paper-digest.local")
-    sections = []
+    plain, rich = [], []
     for n, (doi, row) in enumerate(rows.items(), 1):
-        sections.append(f"{n}. {row['title']}\n{row.get('journal') or '期刊未知'} | {row['publication_label']}"
-                        f"\nDOI: {doi}\n原文：https://doi.org/{doi}\n匹配：{row['match_reason']}"
-                        f"\n阅读范围：英文摘要\n\n{zh[doi]}")
-    email.set_content("\n\n".join(sections))
+        doi_url = "https://doi.org/" + quote(doi, safe="/")
+        head = f"{n}. {row['title']}"
+        meta = f"{row.get('journal') or '期刊未知'} | {row['publication_label']} | 英文摘要"
+        plain.append(f"{head}\n{meta}\n原文：{doi_url}\n\n{zh[doi]}")
+        rich.append(
+            f"<section><h2 style='font-size:18px'>{escape(head)}</h2>"
+            f"<p>{escape(meta)}<br>原文：<a href=\"{escape(doi_url, quote=True)}\">{escape(doi)}</a></p>"
+            f"<p>{escape(zh[doi])}</p></section>"
+        )
+    email.set_content("\n\n".join(plain))
+    email.add_alternative("<html><body>" + "<hr>".join(rich) + "</body></html>", subtype="html")
     return email
 
 
-def delivery(state, day, mode, output, *, require_preview=False):
+def delivery(state, day, mode, output, *, require_preview=False, member=None):
     def unavailable(reason):
         print(reason, flush=True)
         if mode == "preview" and require_preview:
@@ -199,6 +232,9 @@ def delivery(state, day, mode, output, *, require_preview=False):
     packet, packet_sha = state.get(f"packets/{day}.json")
     if not packet_sha:
         unavailable("No packet today; no mail.")
+        return
+    if member and packet.get("subscription_sha") != member.fingerprint:
+        unavailable("Subscription changed since collection; wait for the next packet.")
         return
     rows = items(packet, day)
     if not rows:
@@ -210,12 +246,16 @@ def delivery(state, day, mode, output, *, require_preview=False):
         return
     zh = summaries(response, packet_sha, day, rows)
     if mode == "preview":
-        mail = message(rows, zh, day, "preview@example.invalid")
+        mail = message(rows, zh, day, "preview@example.invalid", "recipient@example.invalid" if member else RECIPIENT)
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_bytes(mail.as_bytes())
         print("Preview rendered; no SMTP and no receipt.")
         return
 
+    if member and not is_approved(member, os.environ.get("DIGEST_APPROVED_RECIPIENTS")):
+        print("No approved delivery for this member; no mail.")
+        return
+    recipient = member.email if member else RECIPIENT
     ledger, ledger_sha = read_ledger(state)
     if day in ledger["batches"]:
         print("Today is already reserved or finalized; no retry.")
@@ -232,7 +272,7 @@ def delivery(state, day, mode, output, *, require_preview=False):
     port = int(os.environ["SMTP_PORT"])
     if port not in (465, 587):
         raise ValueError("use SMTP TLS port 465 or STARTTLS port 587")
-    mail = message(rows, zh, day, sender)
+    mail = message(rows, zh, day, sender, recipient)
     ctx = ssl.create_default_context()
     transport = smtplib.SMTP_SSL if port == 465 else smtplib.SMTP
     options = {"context": ctx} if port == 465 else {}
@@ -247,7 +287,7 @@ def delivery(state, day, mode, output, *, require_preview=False):
         # CAS is mandatory. Never send on an unsuccessful or ambiguous state-write response.
         lease = state.put("delivery-ledger.json", ledger, ledger_sha)
         try:
-            if server.send_message(mail, to_addrs=[RECIPIENT]):
+            if server.send_message(mail, to_addrs=[recipient]):
                 raise smtplib.SMTPException("recipient failed")
         except (smtplib.SMTPException, OSError):
             batch["status"] = "uncertain"
@@ -262,15 +302,51 @@ def delivery(state, day, mode, output, *, require_preview=False):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("mode", choices=["collect", "preview", "send"])
+    p.add_argument("mode", nargs="?", choices=["collect", "preview", "send"])
     p.add_argument("--output", type=Path, default=Path("digest-preview.eml"))
     p.add_argument("--require-preview", action="store_true")
+    p.add_argument("--member", help="Personal profile ID, or all for each configured member")
+    p.add_argument("--validate-members", action="store_true")
+
     args = p.parse_args()
+    if args.validate_members:
+        if args.member:
+            p.error("--validate-members cannot be combined with --member")
+        configured = load_subscriptions(ROOT / "subscriptions" / "members")
+        if any(p.email == RECIPIENT for p in configured.values()):
+            p.error("the existing pilot address already has an independent configuration")
+        print(f"Validated {len(configured)} personal subscription(s).")
+        return
+
+    if args.mode is None:
+        p.error("a digest mode is required")
     if args.require_preview and args.mode != "preview":
         p.error("--require-preview needs preview mode")
     day = datetime.now(ZONE).date().isoformat()
     state = State()
-    if args.mode == "collect":
+    if args.member:
+        configured = load_subscriptions(ROOT / "subscriptions" / "members")
+        if any(p.email == RECIPIENT for p in configured.values()):
+            p.error("the existing pilot address already has an independent configuration")
+        if args.member != "all" and args.member not in configured:
+            p.error("unknown member")
+        selected = configured.values() if args.member == "all" else [configured[args.member]]
+        failed = False
+        for member in selected:
+            print(f"Processing profile {member.member}.", flush=True)
+            try:
+                isolated = MemberState(state, member.member)
+                if args.mode == "collect":
+                    collect(isolated, day, member)
+                else:
+                    output = Path("member-previews") / f"{member.member}.eml" if args.member == "all" else args.output
+                    delivery(isolated, day, args.mode, output, require_preview=args.require_preview, member=member)
+            except Exception as exc:
+                print(f"::error::Profile {member.member} stopped ({type(exc).__name__}).", file=sys.stderr)
+                failed = True
+        if failed:
+            raise RuntimeError("one or more member profiles failed")
+    elif args.mode == "collect":
         collect(state, day)
     else:
         delivery(state, day, args.mode, args.output, require_preview=args.require_preview)

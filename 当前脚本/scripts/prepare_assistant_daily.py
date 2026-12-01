@@ -155,6 +155,43 @@ def ensure_account_and_subscriptions():
     return user
 
 
+def configure_member(member):
+    """Populate the isolated database with the requested subscription only."""
+    from django.contrib.auth import get_user_model
+    from digest.models import Journal, ResearchProfile, Subscription
+    from digest.domain import normalize_issn
+
+    user = get_user_model().objects.create(username="assistant-member", is_active=True)
+    ResearchProfile.objects.create(owner=user, daily_enabled=True, briefing_enabled=False,
+                                   daily_limit=member["max_papers"])
+    catalogue = list(Journal.objects.all())
+    journals = []
+    for raw in member["journals"]:
+        issn = normalize_issn(raw)
+        found = [j for j in catalogue if j.name.casefold() == raw.casefold()
+                 or (issn and issn in [j.issn, *j.issn_aliases])]
+        if not found and issn:
+            if sum((10 if ch == "X" else int(ch)) * weight
+                   for ch, weight in zip(issn.replace("-", ""), range(8, 0, -1))) % 11:
+                raise ValueError("invalid journal ISSN checksum")
+            journal = Journal.objects.create(name=issn, issn=issn, providers=["crossref", "openalex"])
+            catalogue.append(journal)
+            found = [journal]
+        if len(found) != 1:
+            raise ValueError("unknown or ambiguous journal name; supply its ISSN")
+        journals.extend(found)
+    modes = ([Subscription.Mode.COMBINED] if member["match"] == "both" else
+             ([Subscription.Mode.KEYWORDS] if member["keywords"] else []) +
+             ([Subscription.Mode.JOURNALS] if journals else []))
+    for mode in modes:
+        sub = Subscription.objects.create(owner=user, name=mode.label, mode=mode,
+            keywords=member["keywords"] if mode != Subscription.Mode.JOURNALS else [],
+            excluded_keywords=member["exclude_keywords"], max_papers=10)
+        if mode != Subscription.Mode.KEYWORDS:
+            sub.journals.set(journals)
+    return user
+
+
 def read_ledger(state_dir: Path) -> dict:
     path = state_dir / "sent-ledger.json"
     if not path.exists():
@@ -370,8 +407,14 @@ def run(argv: list[str] | None = None) -> dict:
     from digest.ingestion import collect_papers
     from digest.models import Journal, Paper
 
-    Journal.objects.filter(is_top=True).update(enabled=False)
-    user = ensure_account_and_subscriptions()
+    supplied = os.environ.get("DIGEST_MEMBER_FILTER")
+    member = json.loads(supplied) if supplied else None
+    if member:
+        Journal.objects.filter(is_top=True).update(is_top=False)
+    else:
+        Journal.objects.filter(is_top=True).update(enabled=False)
+    user = configure_member(member) if member else ensure_account_and_subscriptions()
+    daily_cap = member["max_papers"] if member else DAILY_CAP
     now = local_now()
     ledger = read_ledger(state_dir)
     collection = {"offline": True, "created": 0, "updated": 0, "requests": 0}
@@ -380,11 +423,11 @@ def run(argv: list[str] | None = None) -> dict:
     if not args.offline_export and not paused:
         collection = collect_papers(now=now, allowed_providers=args.providers)
 
-    records = [] if paused else balanced_records(candidate_records(user=user, now=now, ledger=ledger), limit=DAILY_CAP)
+    records = [] if paused else balanced_records(candidate_records(user=user, now=now, ledger=ledger), limit=daily_cap)
     # Keep the abstract-enrichment budget separate from provider pagination.
     if not args.offline_export and not paused:
         attempts = 0
-        for record in records[:DAILY_CAP]:
+        for record in records[:daily_cap]:
             paper = record["paper"]
             if paper.abstract or not paper.doi or attempts >= 10:
                 continue
@@ -403,7 +446,7 @@ def run(argv: list[str] | None = None) -> dict:
     packet_path = write_packet(
         state_dir=state_dir,
         now=now,
-        items=items[:DAILY_CAP],
+        items=items[:daily_cap],
         metadata_only=metadata_only,
         ledger=ledger,
         collection=collection,
@@ -412,7 +455,7 @@ def run(argv: list[str] | None = None) -> dict:
     result = {
         "packet_path": str(packet_path),
         "status": "ready" if items else "empty",
-        "items": min(len(items), DAILY_CAP),
+        "items": min(len(items), daily_cap),
         "metadata_only": len(metadata_only),
         "collection": collection,
         "recipient": recipient,

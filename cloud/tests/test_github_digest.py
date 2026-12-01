@@ -148,3 +148,67 @@ class Collector(unittest.TestCase):
         coarse = mod.date_evidence([2026, 11], field="issued")
         merged = mod.merge_publication_dates({"crossref": first}, {"crossref": coarse})
         self.assertEqual(mod.effective_date(None, {"publication_dates": merged}).isoformat(), "2026-11-01")
+
+
+class PersonalSubscriptions(unittest.TestCase):
+    def profile(self, member, email, **extra):
+        from cloud.subscriptions import parse_subscription
+        return parse_subscription(member, {
+            "email": email, "keywords": ["particle collision"], "journals": ["Nature"],
+            "exclude_keywords": [], "match": "any", "max_papers": 2,
+            "email_enabled": True, **extra,
+        })
+
+    def namespace(self, store, p):
+        state = runner.MemberState(store, p.member)
+        state.put(f"packets/{DAY}.json", {**PACKET, "subscription_sha": p.fingerprint})
+        state.put(f"summaries/{DAY}.json", {**SUM, "packet_sha": state.get(f"packets/{DAY}.json")[1]})
+        state.put("delivery-ledger.json", {"batches": {}})
+        return state
+
+    def test_doi_shown_once_as_clickable_text_and_html_escaped(self):
+        doi = "10.1234/a?b#c"
+        rows = {doi: {**PACKET["items"][0], "title": "<script>"}}
+        msg = runner.message(rows, {doi: "<中文正文>"}, DAY, "test@example.invalid")
+        html = msg.get_body(preferencelist=("html",)).get_content()
+        plain = msg.get_body(preferencelist=("plain",)).get_content()
+        expected = "https://doi.org/10.1234/a%3Fb%23c"
+        self.assertIn(f'href="{expected}">{doi}</a>', html)
+        self.assertNotIn("<script>", html)
+        self.assertIn("&lt;中文正文&gt;", html)
+        self.assertEqual(plain.count(expected), 1)
+
+    def test_config_validation(self):
+        with self.assertRaises(ValueError):
+            self.profile("abc", "first@example.invalid", match="both", journals=[])
+        with self.assertRaises(ValueError):
+            self.profile("../x", "first@example.invalid")
+        with self.assertRaises(ValueError):
+            self.profile("abc", "first@example.invalid\nCc: alternate@example.invalid")
+
+    def test_member_allowlist_and_dedup_are_isolated(self):
+        a = self.profile("alice", "alice@example.invalid")
+        b = self.profile("bruce", "bruce@example.invalid")
+        store = State()
+        x, y = self.namespace(store, a), self.namespace(store, b)
+        approval = '{"alice":"alice@example.invalid","bruce":"bruce@example.invalid"}'
+        with patch.dict(os.environ, {**ENV, "DIGEST_APPROVED_RECIPIENTS": approval}), \
+             patch.object(runner.smtplib, "SMTP") as smtp:
+            smtp.return_value.send_message.return_value = {}
+            for state, p in ((x, a), (x, a), (y, b)):
+                runner.delivery(state, DAY, "send", Path("unused"), member=p)
+            self.assertEqual([v.kwargs["to_addrs"] for v in smtp.return_value.send_message.call_args_list],
+                             [[a.email], [b.email]])
+        self.assertEqual(store.get("delivery-ledger.json")[0], {"batches": {}})
+
+    def test_profile_edit_opt_out_or_absent_approval_prevents_send(self):
+        a = self.profile("alice", "alice@example.invalid")
+        state = self.namespace(State(), a)
+        for p, approved in ((a, "{}"),
+                            (self.profile("alice", a.email, email_enabled=False), '{"alice":"alice@example.invalid"}'),
+                            (self.profile("alice", a.email, keywords=["thermal storage"]), '{"alice":"alice@example.invalid"}')):
+            with patch.dict(os.environ, {**ENV, "DIGEST_APPROVED_RECIPIENTS": approved}), \
+                 patch.object(runner.smtplib, "SMTP") as smtp:
+                runner.delivery(state, DAY, "send", Path("unused"), member=p)
+                smtp.assert_not_called()
+        self.assertEqual(state.get("delivery-ledger.json")[0], {"batches": {}})
