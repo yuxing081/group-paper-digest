@@ -237,3 +237,29 @@ class PersonalSubscriptions(unittest.TestCase):
         self.assertEqual(send.call_count, 1)
         self.assertEqual(send.call_args.kwargs["member"], owner)
         self.assertTrue(send.call_args.args[0].use_existing_ledger)
+
+    def test_onboarding_checks_approval_revocation_and_empty_packet(self):
+        from datetime import date
+        owner = self.profile("test", runner.RECIPIENT)
+        first = self.profile("first", "first@example.invalid")
+        other = self.profile("other", "other@example.invalid")
+        empty = self.profile("empty", "empty@example.invalid")
+        revoked = self.profile("revoked", "revoked@example.invalid")
+        store = State()
+        for p in (first, other, revoked):
+            self.namespace(store, p)
+        runner.MemberState(store, empty.member).put(f"packets/{DAY}.json", {**PACKET,
+            "status": "empty", "items": [], "subscription_sha": empty.fingerprint})
+        approval = '{"first":"first@example.invalid","empty":"empty@example.invalid","revoked":"revoked@example.invalid","test":"' + owner.email + '"}'
+        with patch.object(runner, "datetime") as now, patch.object(runner, "delivery") as send, \
+             patch.object(store, "still_authorized", side_effect=lambda p: p != revoked, create=True):
+            now.now.return_value.date.return_value = date.fromisoformat(DAY)
+            runner.onboard(store, DAY, [owner, first, other, empty, revoked], approval, timeout=0)
+        self.assertEqual(send.call_count, 1)
+        self.assertEqual(send.call_args.kwargs["member"], first)
+
+    def test_added_profiles_only_accept_direct_json_paths(self):
+        diff = "subscriptions/members/good.json\0subscriptions/members/nested/ignore.json\0subscriptions/members/.gitkeep\0"
+        with patch.object(runner.subprocess, "run", return_value=SimpleNamespace(stdout=diff)) as call:
+            self.assertEqual(runner.added_members("1" * 40, "2" * 40), {"good"})
+        self.assertIn("--diff-filter=A", call.call_args.args[0])

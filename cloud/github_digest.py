@@ -15,15 +15,16 @@ import ssl
 import subprocess
 import sys
 import tempfile
+import time
 from urllib.error import HTTPError
 from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
 if __package__:
-    from .subscriptions import is_approved, load_subscriptions
+    from .subscriptions import is_approved, load_subscriptions, parse_subscription, unique_fields, ID
 else:
-    from subscriptions import is_approved, load_subscriptions
+    from subscriptions import is_approved, load_subscriptions, parse_subscription, unique_fields, ID
 
 STATE_REF = "digest-state"
 RECIPIENT = "yuxing081@outlook.com"
@@ -53,8 +54,8 @@ class MemberState:
 
 class State:
     def __init__(self):
-        repo = os.environ["GITHUB_REPOSITORY"]
-        self.base = f"https://api.github.com/repos/{repo}/contents/automation-state"
+        self.repo = os.environ["GITHUB_REPOSITORY"]
+        self.base = f"https://api.github.com/repos/{self.repo}/contents/automation-state"
         self.token = os.environ["GH_TOKEN"]
 
     def request(self, path, *, body=None, query=None):
@@ -77,6 +78,25 @@ class State:
                 return None, None
             raise
         return json.loads(base64.b64decode(obj["content"])), obj["sha"]
+
+    def still_authorized(self, profile):
+        """A queued first issue must not outlive a revocation on the main branch."""
+        def get_named_file(relative):
+            url = f"https://api.github.com/repos/{self.repo}/contents/" + quote(relative, safe="/") + "?ref=main"
+            req = Request(url, headers={"Authorization": f"Bearer {self.token}",
+                           "Accept": "application/vnd.github+json"})
+            with urlopen(req, timeout=30) as response:
+                item = json.load(response)
+            return base64.b64decode(item["content"]).decode("utf-8")
+        try:
+            current = parse_subscription(profile.member, json.loads(
+                get_named_file(f"subscriptions/members/{profile.member}.json"), object_pairs_hook=unique_fields))
+            approvals = get_named_file("subscriptions/approved-recipients.json")
+        except HTTPError as exc:
+            if exc.code == 404:
+                return False
+            raise
+        return profile.fingerprint == current.fingerprint and is_approved(current, approvals)
 
     def put(self, path, obj, sha=None):
         raw = json.dumps(obj, ensure_ascii=False, indent=2).encode() + b"\n"
@@ -229,7 +249,7 @@ def message(rows, zh, day, sender, recipient=RECIPIENT):
     return email
 
 
-def delivery(state, day, mode, output, *, require_preview=False, member=None):
+def delivery(state, day, mode, output, *, require_preview=False, member=None, approved_config=None):
     def unavailable(reason):
         print(reason, flush=True)
         if mode == "preview" and require_preview:
@@ -259,7 +279,7 @@ def delivery(state, day, mode, output, *, require_preview=False, member=None):
         return
 
     if member and not (member.email_enabled and (
-            member.email == RECIPIENT or is_approved(member, os.environ.get("DIGEST_APPROVED_RECIPIENTS")))):
+            member.email == RECIPIENT or is_approved(member, approved_config if approved_config is not None else os.environ.get("DIGEST_APPROVED_RECIPIENTS")))):
         print("No approved delivery for this member; no mail.")
         return
     recipient = member.email if member else RECIPIENT
@@ -307,6 +327,56 @@ def delivery(state, day, mode, output, *, require_preview=False, member=None):
         server.close()
 
 
+def versioned_approvals():
+    path = ROOT / "subscriptions" / "approved-recipients.json"
+    return path.read_text(encoding="utf-8") if path.is_file() else "{}"
+
+
+def added_members(before, after):
+    if any(not re.fullmatch(r"[0-9a-f]{40}", ref) or ref == "0" * 40 for ref in (before, after)):
+        raise ValueError("invalid push comparison")
+    result = subprocess.run(["git", "diff", "--name-only", "--diff-filter=A", "-z",
+                             before, after, "--", "subscriptions/members/"],
+                            cwd=ROOT, check=True, capture_output=True, text=True)
+    members = set()
+    for name in result.stdout.split("\0"):
+        p = Path(name)
+        if name and p.parent.as_posix() == "subscriptions/members" and p.suffix == ".json" and ID.fullmatch(p.stem):
+            members.add(p.stem)
+    return members
+
+
+def onboard(state, day, profiles, approvals, timeout=720, interval=15):
+    """Wait briefly for Dot, then use the same delivery and deduplication path as a daily send."""
+    pending = {p.member: p for p in profiles if p.email != RECIPIENT and is_approved(p, approvals)}
+    deadline = time.monotonic() + timeout
+    while pending:
+        # Never treat yesterday's packet as today's first send, including a run that crosses midnight.
+        if datetime.now(ZONE).date().isoformat() != day:
+            raise RuntimeError("onboarding crossed Beijing midnight")
+        for key, profile in list(pending.items()):
+            scoped = MemberState(state, key)
+            packet, sha = scoped.get(f"packets/{day}.json")
+            if not sha or packet.get("subscription_sha") != profile.fingerprint:
+                continue
+            if not items(packet, day):
+                print(f"Profile {key}: no eligible first issue; no mail.", flush=True)
+                del pending[key]
+                continue
+            if not scoped.get(f"summaries/{day}.json")[1]:
+                continue
+            if state.still_authorized(profile):
+                delivery(scoped, day, "send", Path("unused"), member=profile, approved_config=approvals)
+            else:
+                print(f"Profile {key}: subscription changed or was revoked; no mail.", flush=True)
+            del pending[key]
+        if not pending:
+            return
+        if time.monotonic() >= deadline:
+            raise RuntimeError("onboarding packet or summary not available in this run")
+        time.sleep(interval)
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("mode", nargs="?", choices=["collect", "preview", "send"])
@@ -315,14 +385,25 @@ def main():
     p.add_argument("--member", help="Personal profile ID, or all for each configured member")
     p.add_argument("--validate-members", action="store_true")
     p.add_argument("--owner-only", action="store_true")
+    p.add_argument("--approved-members-only", action="store_true")
+    p.add_argument("--onboarding-before")
+    p.add_argument("--onboarding-after")
 
     args = p.parse_args()
-    if args.owner_only and (args.mode != "send" or args.member):
-        p.error("--owner-only needs send mode and no --member")
+    is_onboarding = args.onboarding_before is not None or args.onboarding_after is not None
+    if is_onboarding and not (args.onboarding_before and args.onboarding_after):
+        p.error("onboarding requires both push revisions")
+    selectors = sum((bool(args.member), args.owner_only, args.approved_members_only, is_onboarding))
+    if selectors > 1 or ((args.owner_only or args.approved_members_only or is_onboarding) and args.mode != "send"):
+        p.error("invalid or incompatible profile selector")
     configured = load_subscriptions(ROOT / "subscriptions" / "members")
     if args.validate_members:
         if args.member:
             p.error("--validate-members cannot be combined with --member")
+        approval_map = json.loads(versioned_approvals(), object_pairs_hook=unique_fields)
+        if not isinstance(approval_map, dict) or any(k not in configured or configured[k].email == RECIPIENT
+                or not isinstance(v, str) or v.lower() != configured[k].email for k, v in approval_map.items()):
+            p.error("approved-recipient file does not match named member subscriptions")
         print(f"Validated {len(configured)} personal subscription(s).")
         return
     if args.mode is None:
@@ -331,7 +412,26 @@ def main():
         p.error("--require-preview needs preview mode")
     day = datetime.now(ZONE).date().isoformat()
     state = State()
-    if args.owner_only:
+    if is_onboarding:
+        added = added_members(args.onboarding_before, args.onboarding_after)
+        onboard(state, day, [configured[k] for k in sorted(added) if k in configured], versioned_approvals())
+    elif args.approved_members_only:
+        approval = versioned_approvals()
+        failed = False
+        for member in configured.values():
+            if member.email == RECIPIENT or not is_approved(member, approval):
+                continue
+            try:
+                if not state.still_authorized(member):
+                    continue
+                delivery(MemberState(state, member.member), day, "send", args.output,
+                         member=member, approved_config=approval)
+            except Exception as exc:
+                print(f"::error::Profile {member.member} stopped ({type(exc).__name__}).", file=sys.stderr)
+                failed = True
+        if failed:
+            raise RuntimeError("one or more approved members failed")
+    elif args.owner_only:
         owners = [p for p in configured.values() if p.email == RECIPIENT and p.email_enabled]
         if len(owners) != 1:
             print("No enabled owner profile; no mail.")
