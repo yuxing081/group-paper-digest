@@ -34,15 +34,21 @@ DOI = re.compile(r"10\.\d{4,9}/[^\s]+", re.I)
 
 class MemberState:
     """Isolate a member's delivery lease, packets and summaries from everyone else."""
-    def __init__(self, base, member):
+    def __init__(self, base, member, *, use_existing_ledger=False):
         self.base = base
         self.prefix = f"members/{member}/"
+        self.use_existing_ledger = use_existing_ledger
+
+    def path(self, path):
+        if self.use_existing_ledger and path == "delivery-ledger.json":
+            return path
+        return self.prefix + path
 
     def get(self, path):
-        return self.base.get(self.prefix + path)
+        return self.base.get(self.path(path))
 
     def put(self, path, obj, sha=None):
-        return self.base.put(self.prefix + path, obj, sha)
+        return self.base.put(self.path(path), obj, sha)
 
 
 class State:
@@ -134,7 +140,7 @@ def collect(state, day, member=None):
     if state.get(f"packets/{day}.json")[1]:
         print("Packet already exists; left unchanged.")
         return
-    if member and not state.get("delivery-ledger.json")[1]:
+    if member and member.email != RECIPIENT and not state.get("delivery-ledger.json")[1]:
         state.put("delivery-ledger.json", {"batches": {}})
     ledger, _ = read_ledger(state)
     blocked = {"sent_dois": [], "uncertain_dois": []}
@@ -252,7 +258,8 @@ def delivery(state, day, mode, output, *, require_preview=False, member=None):
         print("Preview rendered; no SMTP and no receipt.")
         return
 
-    if member and not is_approved(member, os.environ.get("DIGEST_APPROVED_RECIPIENTS")):
+    if member and not (member.email_enabled and (
+            member.email == RECIPIENT or is_approved(member, os.environ.get("DIGEST_APPROVED_RECIPIENTS")))):
         print("No approved delivery for this member; no mail.")
         return
     recipient = member.email if member else RECIPIENT
@@ -309,15 +316,12 @@ def main():
     p.add_argument("--validate-members", action="store_true")
 
     args = p.parse_args()
+    configured = load_subscriptions(ROOT / "subscriptions" / "members")
     if args.validate_members:
         if args.member:
             p.error("--validate-members cannot be combined with --member")
-        configured = load_subscriptions(ROOT / "subscriptions" / "members")
-        if any(p.email == RECIPIENT for p in configured.values()):
-            p.error("the existing pilot address already has an independent configuration")
         print(f"Validated {len(configured)} personal subscription(s).")
         return
-
     if args.mode is None:
         p.error("a digest mode is required")
     if args.require_preview and args.mode != "preview":
@@ -325,9 +329,6 @@ def main():
     day = datetime.now(ZONE).date().isoformat()
     state = State()
     if args.member:
-        configured = load_subscriptions(ROOT / "subscriptions" / "members")
-        if any(p.email == RECIPIENT for p in configured.values()):
-            p.error("the existing pilot address already has an independent configuration")
         if args.member != "all" and args.member not in configured:
             p.error("unknown member")
         selected = configured.values() if args.member == "all" else [configured[args.member]]
@@ -335,7 +336,7 @@ def main():
         for member in selected:
             print(f"Processing profile {member.member}.", flush=True)
             try:
-                isolated = MemberState(state, member.member)
+                isolated = MemberState(state, member.member, use_existing_ledger=member.email == RECIPIENT)
                 if args.mode == "collect":
                     collect(isolated, day, member)
                 else:
@@ -346,6 +347,8 @@ def main():
                 failed = True
         if failed:
             raise RuntimeError("one or more member profiles failed")
+    elif any(profile.email == RECIPIENT for profile in configured.values()):
+        print("Existing pilot uses its named profile; skip legacy collection and delivery.")
     elif args.mode == "collect":
         collect(state, day)
     else:

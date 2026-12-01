@@ -1,6 +1,9 @@
 name: Paper digest
 on:
   pull_request:
+  push:
+    branches: [main]
+    paths: ["subscriptions/members/*.json"]
   workflow_dispatch:
     inputs:
       stage:
@@ -38,8 +41,9 @@ jobs:
   digest:
     if: >-
       github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'push' && vars.DIGEST_AUTOMATION != 'off') ||
       (github.event_name == 'schedule' &&
-      (vars.DIGEST_AUTOMATION == 'preview' || vars.DIGEST_AUTOMATION == 'live'))
+      (vars.DIGEST_AUTOMATION == '' || vars.DIGEST_AUTOMATION == 'preview' || vars.DIGEST_AUTOMATION == 'live'))
     runs-on: ubuntu-latest
     timeout-minutes: 65
     concurrency:
@@ -49,7 +53,7 @@ jobs:
       contents: write
     env:
       MEMBER: ${{ github.event_name == 'workflow_dispatch' && inputs.member || '' }}
-      STAGE: ${{ github.event_name == 'workflow_dispatch' && inputs.stage || (github.event.schedule == '0 0 * * *' && 'collect' || (vars.DIGEST_AUTOMATION == 'live' && 'send' || 'preview')) }}
+      STAGE: ${{ github.event_name == 'workflow_dispatch' && inputs.stage || ((github.event_name == 'push' || github.event.schedule == '0 0 * * *') && 'collect' || ((vars.DIGEST_AUTOMATION == 'live' && vars.DIGEST_LIVE_APPROVED == 'yes') && 'send' || 'preview')) }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -76,11 +80,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
-            python cloud/github_digest.py preview --require-preview
-          else
-            python cloud/github_digest.py preview
-          fi
+          python cloud/github_digest.py preview
       - if: "!cancelled() && env.STAGE == 'preview'"
         env:
           GH_TOKEN: ${{ github.token }}

@@ -212,3 +212,17 @@ class PersonalSubscriptions(unittest.TestCase):
                 runner.delivery(state, DAY, "send", Path("unused"), member=p)
                 smtp.assert_not_called()
         self.assertEqual(state.get("delivery-ledger.json")[0], {"batches": {}})
+
+    def test_existing_owner_profile_reuses_history_and_never_resends(self):
+        p = self.profile("test", runner.RECIPIENT)
+        store = State()
+        store.data["delivery-ledger.json"] = ({"batches": {
+            "2026-11-30": {"status": "sent", "dois": [DOI]}}}, "old")
+        state = runner.MemberState(store, p.member, use_existing_ledger=True)
+        state.put(f"packets/{DAY}.json", {**PACKET, "subscription_sha": p.fingerprint})
+        state.put(f"summaries/{DAY}.json", {**SUM, "packet_sha": state.get(f"packets/{DAY}.json")[1]})
+        with patch.dict(os.environ, ENV), patch.object(runner.smtplib, "SMTP") as smtp:
+            runner.delivery(state, DAY, "send", Path("unused"), member=p)
+            smtp.assert_not_called()
+        self.assertEqual(store.get("delivery-ledger.json")[1], "old")
+        self.assertEqual(store.get("members/test/delivery-ledger.json"), (None, None))
