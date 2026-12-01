@@ -30,8 +30,7 @@ jobs:
           CROSSREF_MAILTO: ${{ vars.CROSSREF_MAILTO }}
         run: |
           if [ -z "$OPENALEX_API_KEY" ]; then
-            echo "::error::OPENALEX_API_KEY was not passed to this job."
-            exit 1
+            echo "::notice::No OpenAlex key exposed; using Crossref only."
           fi
           python cloud/github_digest.py collect
       - name: Wait for Dot and render .eml without mail
