@@ -1,0 +1,66 @@
+name: Paper digest one-time delivery acceptance
+on:
+  push:
+    branches: ["test/digest-delivery-20261201"]
+    paths: [".github/workflows/digest-delivery-acceptance.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  deliver_once:
+    if: github.repository == 'yuxing081/group-paper-digest'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    concurrency:
+      group: paper-digest-production-state
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify configuration and send the approved digest once
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SMTP_HOST: ${{ vars.SMTP_HOST || secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ vars.SMTP_PORT || secrets.SMTP_PORT }}
+          SMTP_FROM: ${{ vars.SMTP_FROM || secrets.SMTP_FROM }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+        run: |
+          python - <<'PY'
+          from datetime import datetime
+          import os
+          from pathlib import Path
+          from cloud.github_digest import State, ZONE, RECIPIENT, items, summaries, read_ledger, delivery
+          day = "2026-12-01"
+          if datetime.now(ZONE).date().isoformat() != day:
+              raise SystemExit("The one-day approval has expired; nothing sent.")
+          if RECIPIENT != "yuxing081@outlook.com":
+              raise SystemExit("Unexpected recipient; nothing sent.")
+          state = State()
+          packet, packet_sha = state.get(f"packets/{day}.json")
+          response, summary_sha = state.get(f"summaries/{day}.json")
+          if packet_sha != "0a434f6314cd92b2cc13b64c55d69f0cda417403" or summary_sha != "c32793bd0866cbf18f40f6229e0edb61978ba057":
+              raise SystemExit("Packet or summary changed; nothing sent.")
+          summaries(response, packet_sha, day, items(packet, day))
+          ledger, _ = read_ledger(state)
+          prior = ledger["batches"].get(day)
+          if prior:
+              print("An existing batch is already reserved or finalized; no retry.")
+              if prior["status"] != "sent":
+                  raise SystemExit("Check the ledger manually before any retry.")
+              raise SystemExit(0)
+          required = ("SMTP_HOST", "SMTP_PORT", "SMTP_FROM", "SMTP_USER", "SMTP_PASSWORD")
+          missing = [name for name in required if not os.environ.get(name, "").strip()]
+          if missing:
+              raise SystemExit("Missing GitHub SMTP configuration: " + ", ".join(missing) + ". Nothing sent.")
+          try:
+              delivery(state, day, "send", Path("unused"))
+          except Exception as exc:
+              raise SystemExit(f"Delivery stopped ({type(exc).__name__}); check the ledger before retrying.") from None
+          final, _ = read_ledger(state)
+          if final["batches"].get(day, {}).get("status") != "sent":
+              raise SystemExit("SMTP acceptance not verified. Do not retry blindly.")
+          print("SMTP acceptance written to the delivery ledger.")
+          PY
