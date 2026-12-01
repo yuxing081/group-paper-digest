@@ -52,7 +52,7 @@ jobs:
       - if: env.STAGE == 'collect'
         env:
           GH_TOKEN: ${{ github.token }}
-          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX || secrets.OPENALEX_API_KEY }}
           CROSSREF_MAILTO: ${{ vars.CROSSREF_MAILTO }}
         run: python cloud/github_digest.py collect
       - if: env.STAGE == 'preview'
