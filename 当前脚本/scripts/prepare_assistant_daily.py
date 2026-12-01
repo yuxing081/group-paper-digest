@@ -182,7 +182,7 @@ def read_ledger(state_dir: Path) -> dict:
 def paper_date_window(now: datetime):
     from digest.publication_dates import publication_window
 
-    oldest = now.date() - timedelta(days=7)
+    oldest = now.date() - timedelta(days=6)
     return oldest, now.date(), publication_window
 
 
@@ -230,6 +230,8 @@ def candidate_records(*, user, now: datetime, ledger: dict) -> list[dict]:
         journal_issns = {issn for journal in journals for issn in [journal.issn, *journal.issn_aliases]}
         matches = []
         for paper in papers:
+            if paper.metadata.get("is_demo") or (paper.doi and paper.doi.strip().lower() in blocked):
+                continue
             accepted, score, reason = match_subscription(
                 title=paper.title,
                 abstract=paper.abstract,
@@ -298,10 +300,13 @@ def balanced_records(records: list[dict], limit: int = DAILY_CAP) -> list[dict]:
             buckets[names[0]].append(record)
         else:
             other.append(record)
+    names_in_order = list(buckets)
+    start = int(os.environ.get("DIGEST_DIRECTION_START", "0")) % len(names_in_order)
+    names_in_order = names_in_order[start:] + names_in_order[:start]
     selected, used = [], set()
     while len(selected) < limit:
         progressed = False
-        for name in buckets:
+        for name in names_in_order:
             while buckets[name] and buckets[name][0]["paper"].pk in used:
                 buckets[name].pop(0)
             if not buckets[name]:

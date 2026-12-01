@@ -77,3 +77,14 @@ def publication_window(*, published_at, metadata, since, until):
         overlaps = date(year, month, 1) <= until and date(year, month, monthrange(year, month)[1]) >= since
         return overlaps, "仅知出版月份与窗口重叠，具体出版日待核实；不保证近7天发表"
     return True, "发表日期未知，新发现条目，出版时间待核实"
+
+
+def merge_publication_dates(existing, incoming):
+    """Coarse re-indexing must not erase a provider's verified exact date."""
+    result = dict(existing)
+    for source, item in incoming.items():
+        old = result.get(source, {})
+        if not item or (old.get("precision") == "day" and item.get("precision") != "day"):
+            continue
+        result[source] = item
+    return result
