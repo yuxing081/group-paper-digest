@@ -2,7 +2,7 @@
   "email": "yuxing081@outlook.com",
   "match": "both",
   "max_papers": 3,
-  "email_enabled": false,
+  "email_enabled": true,
   "keywords": [
     "Particle dynamics"
   ],
