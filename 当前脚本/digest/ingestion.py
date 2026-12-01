@@ -11,7 +11,7 @@ from .domain import SourceError, identity_key, normalize_doi, normalize_issn, sa
 from .http import SafeHttpClient
 from .models import Journal, Paper, RunLog, SourceCheckpoint, Subscription
 from . import sources
-from .publication_dates import effective_date
+from .publication_dates import effective_date, merge_publication_dates
 
 def make_client():
     return SafeHttpClient(ca_bundle=settings.DIGEST_CA_BUNDLE, delay=settings.DIGEST_REQUEST_DELAY,
@@ -59,7 +59,8 @@ def upsert_paper(candidate, *, journal=None, now=None):
             "metadata": candidate.metadata, "article_type": candidate.article_type,
             "fulltext_status": Paper.FulltextStatus.ABSTRACT if candidate.abstract else Paper.FulltextStatus.METADATA})
         if not created:
-            dates = {**paper.metadata.get("publication_dates", {}), **candidate.metadata.get("publication_dates", {})}
+            dates = merge_publication_dates(paper.metadata.get("publication_dates", {}),
+                                            candidate.metadata.get("publication_dates", {}))
             merged_metadata = {**paper.metadata, **candidate.metadata, "publication_dates": dates}
             paper.published_at = effective_date(paper.published_at, merged_metadata)
             candidate.published_at = effective_date(candidate.published_at, merged_metadata)
@@ -95,7 +96,7 @@ def collection_queries():
     queries += [(None, (phrase,)) for phrase in sorted(phrases)]
     return queries
 
-def collect_papers(*, now=None, client=None):
+def collect_papers(*, now=None, client=None, allowed_providers=None):
     now = now or timezone.now()
     client = client or make_client()
     totals = {"created": 0, "updated": 0, "failed_sources": 0, "partial_sources": 0, "skipped_sources": 0, "requests": 0}
@@ -103,6 +104,8 @@ def collect_papers(*, now=None, client=None):
     for journal, keywords in collection_queries():
         providers = journal.providers if journal else ["crossref", "openalex", "scopus"]
         for provider in providers:
+            if allowed_providers is not None and provider not in allowed_providers:
+                continue
             if provider == "rss" and (not journal or not journal.rss_url):
                 continue
             if provider == "scopus" and not settings.ELSEVIER_API_KEY:

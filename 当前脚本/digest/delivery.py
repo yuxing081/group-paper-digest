@@ -33,11 +33,22 @@ def send_delivery(*, delivery, allow_preview_upgrade=False, now=None):
             return delivery
         if delivery.attempts >= settings.DIGEST_MAX_ATTEMPTS or (delivery.next_retry_at and delivery.next_retry_at > now):
             return delivery
+        # Restrict real SMTP delivery to explicitly authorized destinations.
+        if settings.DIGEST_SEND_MODE == "smtp" and delivery.owner.email.strip().lower() not in settings.DIGEST_ALLOWED_RECIPIENTS:
+            delivery.status, delivery.error_kind = Delivery.Status.SUPPRESSED, "recipient_not_allowed"
+            delivery.save(update_fields=["status", "error_kind"])
+            return delivery
         if not _enabled(delivery):
             delivery.status = Delivery.Status.SUPPRESSED
             delivery.save(update_fields=["status"])
             return delivery
-        items = list(delivery.report.items.exclude(paper__fulltext_status=Paper.FulltextStatus.MISMATCH).select_related("paper"))
+        # Restrict the set BEFORE reserving DOI receipts, not merely during rendering.
+        items = list(delivery.report.items.exclude(paper__fulltext_status=Paper.FulltextStatus.MISMATCH).select_related("paper"))[:min(delivery.report.email_limit, settings.DIGEST_DAILY_MAX_ITEMS) if delivery.report.kind == Report.Kind.DAILY else delivery.report.email_limit]
+        if delivery.report.kind == Report.Kind.DAILY and settings.DIGEST_SEND_MODE == "smtp":
+            if any(not item.paper.abstract or not item.summary.strip() or item.summary != item.paper.chinese_summary for item in items):
+                delivery.status, delivery.error_kind = Delivery.Status.SUPPRESSED, "missing_verified_chinese_summary"
+                delivery.save(update_fields=["status", "error_kind"])
+                return delivery
         if settings.DIGEST_SEND_MODE == "smtp" and any(item.paper.metadata.get("is_demo") for item in items):
             delivery.status, delivery.error_kind = Delivery.Status.SUPPRESSED, "demo_real_send_blocked"
             delivery.save(update_fields=["status", "error_kind"])
@@ -45,13 +56,15 @@ def send_delivery(*, delivery, allow_preview_upgrade=False, now=None):
         if delivery.report.kind == Report.Kind.DAILY:
             if delivery.report.owner_id != delivery.owner_id:
                 raise ValueError("日报收件人不匹配")
-            reserved = []
-            with transaction.atomic():
-                for item in items:
-                    receipt, _ = PaperReceipt.objects.get_or_create(owner=delivery.owner, paper=item.paper, defaults={"delivery": delivery})
-                    if receipt.delivery_id == delivery.pk:
-                        reserved.append(item)
-            items = reserved
+            if settings.DIGEST_SEND_MODE == "smtp":
+                reserved = []
+                with transaction.atomic():
+                    for item in items:
+                        receipt, _ = PaperReceipt.objects.get_or_create(owner=delivery.owner, paper=item.paper, defaults={"delivery": delivery})
+                        if receipt.delivery_id == delivery.pk:
+                            reserved.append(item)
+                items = reserved
+            # A local preview does not claim a paper was sent.
         if not items:
             delivery.status, delivery.error_kind = Delivery.Status.SUPPRESSED, "no_new_papers"
             delivery.save(update_fields=["status", "error_kind"])

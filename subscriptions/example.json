@@ -1,0 +1,9 @@
+{
+  "email": "member@example.com",
+  "keywords": ["particle resuspension", "particle collision", "discrete element method"],
+  "journals": ["Journal of Fluid Mechanics", "Nature", "Science"],
+  "exclude_keywords": [],
+  "match": "any",
+  "max_papers": 3,
+  "email_enabled": false
+}

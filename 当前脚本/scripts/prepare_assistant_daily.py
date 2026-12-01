@@ -22,6 +22,7 @@ from zoneinfo import ZoneInfo
 project_dir = Path(__file__).resolve().parents[1]
 default_state_dir = project_dir / "var" / "assistant-daily"
 recipient = "yuxing081@outlook.com"
+DAILY_CAP = 3  # First-stage personal digest: at most three papers per email
 local_zone = ZoneInfo("Asia/Shanghai")
 
 # Keep this catalogue local to this entry point.  Importing the older runner
@@ -77,6 +78,8 @@ def configure_environment(state_dir: Path) -> None:
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="准备每日论文助理解读数据包")
     parser.add_argument("--offline-export", action="store_true", help="跳过真实采集，仅导出当前私有库")
+    parser.add_argument("--providers", nargs="+", choices=("crossref", "openalex"),
+                        help="仅采集指定来源；不影响默认的本地工作流")
     return parser.parse_args(argv)
 
 
@@ -120,7 +123,7 @@ def ensure_account_and_subscriptions():
         user.save(update_fields=sorted(set(changed)))
     ResearchProfile.objects.get_or_create(
         owner=user,
-        defaults={"daily_enabled": True, "briefing_enabled": False, "daily_limit": 10},
+        defaults={"daily_enabled": True, "briefing_enabled": False, "daily_limit": DAILY_CAP},
     )
 
     for area in directions:
@@ -149,6 +152,43 @@ def ensure_account_and_subscriptions():
                 "enabled": True,
             },
         )
+    return user
+
+
+def configure_member(member):
+    """Populate the isolated database with the requested subscription only."""
+    from django.contrib.auth import get_user_model
+    from digest.models import Journal, ResearchProfile, Subscription
+    from digest.domain import normalize_issn
+
+    user = get_user_model().objects.create(username="assistant-member", is_active=True)
+    ResearchProfile.objects.create(owner=user, daily_enabled=True, briefing_enabled=False,
+                                   daily_limit=member["max_papers"])
+    catalogue = list(Journal.objects.all())
+    journals = []
+    for raw in member["journals"]:
+        issn = normalize_issn(raw)
+        found = [j for j in catalogue if j.name.casefold() == raw.casefold()
+                 or (issn and issn in [j.issn, *j.issn_aliases])]
+        if not found and issn:
+            if sum((10 if ch == "X" else int(ch)) * weight
+                   for ch, weight in zip(issn.replace("-", ""), range(8, 0, -1))) % 11:
+                raise ValueError("invalid journal ISSN checksum")
+            journal = Journal.objects.create(name=issn, issn=issn, providers=["crossref", "openalex"])
+            catalogue.append(journal)
+            found = [journal]
+        if len(found) != 1:
+            raise ValueError("unknown or ambiguous journal name; supply its ISSN")
+        journals.extend(found)
+    modes = ([Subscription.Mode.COMBINED] if member["match"] == "both" else
+             ([Subscription.Mode.KEYWORDS] if member["keywords"] else []) +
+             ([Subscription.Mode.JOURNALS] if journals else []))
+    for mode in modes:
+        sub = Subscription.objects.create(owner=user, name=mode.label, mode=mode,
+            keywords=member["keywords"] if mode != Subscription.Mode.JOURNALS else [],
+            excluded_keywords=member["exclude_keywords"], max_papers=10)
+        if mode != Subscription.Mode.KEYWORDS:
+            sub.journals.set(journals)
     return user
 
 
@@ -181,7 +221,7 @@ def read_ledger(state_dir: Path) -> dict:
 def paper_date_window(now: datetime):
     from digest.publication_dates import publication_window
 
-    oldest = now.date() - timedelta(days=7)
+    oldest = now.date() - timedelta(days=6)
     return oldest, now.date(), publication_window
 
 
@@ -229,6 +269,8 @@ def candidate_records(*, user, now: datetime, ledger: dict) -> list[dict]:
         journal_issns = {issn for journal in journals for issn in [journal.issn, *journal.issn_aliases]}
         matches = []
         for paper in papers:
+            if paper.metadata.get("is_demo") or (paper.doi and paper.doi.strip().lower() in blocked):
+                continue
             accepted, score, reason = match_subscription(
                 title=paper.title,
                 abstract=paper.abstract,
@@ -279,7 +321,7 @@ def paper_payload(record: dict) -> dict:
     }
 
 
-def balanced_records(records: list[dict], limit: int = 10) -> list[dict]:
+def balanced_records(records: list[dict], limit: int = DAILY_CAP) -> list[dict]:
     """Take a DOI-unique, direction-round-robin shortlist.
 
     The existing score remains the ordering within each direction, while the
@@ -297,10 +339,13 @@ def balanced_records(records: list[dict], limit: int = 10) -> list[dict]:
             buckets[names[0]].append(record)
         else:
             other.append(record)
+    names_in_order = list(buckets)
+    start = int(os.environ.get("DIGEST_DIRECTION_START", "0")) % len(names_in_order)
+    names_in_order = names_in_order[start:] + names_in_order[:start]
     selected, used = [], set()
     while len(selected) < limit:
         progressed = False
-        for name in buckets:
+        for name in names_in_order:
             while buckets[name] and buckets[name][0]["paper"].pk in used:
                 buckets[name].pop(0)
             if not buckets[name]:
@@ -340,7 +385,7 @@ def write_packet(*, state_dir: Path, now: datetime, items: list[dict], metadata_
         "reading_policy": "仅依据每篇的英文摘要和证据字段进行中文解读；摘要缺失项不得生成中文摘要、算法步骤或实验结论。",
         "directions": [area["name"] for area in directions],
         "collection": collection,
-        "items": items[:10],
+        "items": items[:DAILY_CAP],
         "metadata_only": metadata_only,
         "ledger": ledger,
         "created_at": now.isoformat(),
@@ -362,21 +407,27 @@ def run(argv: list[str] | None = None) -> dict:
     from digest.ingestion import collect_papers
     from digest.models import Journal, Paper
 
-    Journal.objects.filter(is_top=True).update(enabled=False)
-    user = ensure_account_and_subscriptions()
+    supplied = os.environ.get("DIGEST_MEMBER_FILTER")
+    member = json.loads(supplied) if supplied else None
+    if member:
+        Journal.objects.filter(is_top=True).update(is_top=False)
+    else:
+        Journal.objects.filter(is_top=True).update(enabled=False)
+    user = configure_member(member) if member else ensure_account_and_subscriptions()
+    daily_cap = member["max_papers"] if member else DAILY_CAP
     now = local_now()
     ledger = read_ledger(state_dir)
     collection = {"offline": True, "created": 0, "updated": 0, "requests": 0}
     profile = user.research_profile
     paused = not user.is_active or not profile.daily_enabled
     if not args.offline_export and not paused:
-        collection = collect_papers(now=now)
+        collection = collect_papers(now=now, allowed_providers=args.providers)
 
-    records = [] if paused else balanced_records(candidate_records(user=user, now=now, ledger=ledger), limit=10)
+    records = [] if paused else balanced_records(candidate_records(user=user, now=now, ledger=ledger), limit=daily_cap)
     # Keep the abstract-enrichment budget separate from provider pagination.
     if not args.offline_export and not paused:
         attempts = 0
-        for record in records[:10]:
+        for record in records[:daily_cap]:
             paper = record["paper"]
             if paper.abstract or not paper.doi or attempts >= 10:
                 continue
@@ -395,7 +446,7 @@ def run(argv: list[str] | None = None) -> dict:
     packet_path = write_packet(
         state_dir=state_dir,
         now=now,
-        items=items[:10],
+        items=items[:daily_cap],
         metadata_only=metadata_only,
         ledger=ledger,
         collection=collection,
@@ -404,7 +455,7 @@ def run(argv: list[str] | None = None) -> dict:
     result = {
         "packet_path": str(packet_path),
         "status": "ready" if items else "empty",
-        "items": min(len(items), 10),
+        "items": min(len(items), daily_cap),
         "metadata_only": len(metadata_only),
         "collection": collection,
         "recipient": recipient,

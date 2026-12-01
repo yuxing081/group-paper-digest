@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>论文日报 · 个人订阅单</title>
+<style>
+:root{font:16px system-ui;color:#182843;background:#edf2f8}
+main{max-width:40rem;margin:2rem auto;padding:1.5rem;background:white;border-radius:16px}
+label,fieldset{display:block;margin:1.2rem 0}input,textarea,select,button{font:inherit}
+input:not([type=checkbox]),textarea,select{display:block;box-sizing:border-box;width:100%;padding:.55rem;border:1px solid #657895;border-radius:6px}
+textarea{min-height:4.5rem}small{display:block;margin:.35rem 0;color:#40516d}
+button{background:#264f8e;color:white;border:0;border-radius:6px;padding:.7rem 1.1rem;cursor:pointer}
+fieldset{border:1px solid #657895;border-radius:6px}
+</style>
+<main>
+<h1>论文日报 · 个人订阅单</h1>
+<p>每人填一份。表单只在浏览器里生成配置，不上传数据。下载后通过私聊交给维护者；不要填写邮箱密码或授权码。</p>
+<form id="sheet">
+<label>个人代号
+<input name="member" pattern="[a-z][a-z0-9\-]{1,30}[a-z0-9]" minlength="3" maxlength="32" required placeholder="例如 li-ming">
+<small>用小写英文字母、数字或连字符。修改订阅时沿用同一个代号。</small></label>
+<label>关注的英文关键词
+<textarea name="keywords" placeholder="particle resuspension&#10;particle collision&#10;discrete element method"></textarea>
+<small>每行一个词组，最多 6 个。推荐用英文术语，不用写完整句子。</small></label>
+<label>关注期刊
+<textarea name="journals" placeholder="Journal of Fluid Mechanics&#10;Nature&#10;Science"></textarea>
+<small>每行一本，最多 5 本。可填目录中的正式刊名；其他期刊填 ISSN。</small></label>
+<label>筛选方式
+<select name="match"><option value="any">命中关键词或关注期刊即可</option><option value="both">仅收关注期刊中命中关键词的论文</option></select></label>
+<label>不关注的英文关键词（可选）
+<textarea name="exclude_keywords" placeholder="每行一个，最多 6 个"></textarea></label>
+<fieldset><legend>邮件推送</legend>
+<label>收件邮箱<input type="email" name="email" maxlength="254" required></label>
+<label>每期最多收几篇<select name="max_papers"><option>3</option><option>2</option><option>1</option></select></label>
+<label><input type="checkbox" name="email_enabled"> 我希望把日报发到这个邮箱（仍需维护者核实并启用）</label>
+</fieldset>
+<button type="submit">下载我的订阅配置</button><p id="status" aria-live="polite"></p>
+</form>
+</main>
+<script>
+"use strict";
+const sheet = document.getElementById("sheet");
+sheet.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const form = new FormData(sheet);
+  const status = document.getElementById("status");
+  const member = form.get("member");
+  const config = {email: form.get("email").trim(), match: form.get("match"),
+    max_papers: Number(form.get("max_papers")), email_enabled: form.has("email_enabled")};
+  if (member === "all") {status.textContent = "请换一个个人代号，all 是保留名称。"; return;}
+  for (const [key, max] of [["keywords", 6], ["journals", 5], ["exclude_keywords", 6]]) {
+    config[key] = [...new Set(form.get(key).split(/\r?\n/).map(x => x.trim()).filter(Boolean))];
+    if (config[key].length > max || config[key].some(x => x.length > 120 || /[\x00-\x1f]/.test(x))) {
+      status.textContent = "请检查关键词或期刊：每行最多 120 字，且不要超过栏位的条数上限。"; return;
+    }
+  }
+  if ((!config.keywords.length && !config.journals.length) ||
+      (config.match === "both" && (!config.keywords.length || !config.journals.length))) {
+    status.textContent = "请至少填写关键词或期刊；选择「仅收关注期刊中命中关键词」时，两栏都要填。"; return;
+  }
+  const url = URL.createObjectURL(new Blob([JSON.stringify(config, null, 2) + "\n"], {type:"application/json"}));
+  const a = document.createElement("a");
+  a.href = url; a.download = member + ".json"; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  status.textContent = "已生成 " + a.download + "。请把文件私下交给维护者。";
+});
+</script>
+</html>
