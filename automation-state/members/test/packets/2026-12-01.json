@@ -1,0 +1,15 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2026-12-01",
+  "status": "empty",
+  "items": [],
+  "subscription_sha": "a9a45ee7ac818aaf68dd05562613789ff14ac4f61f92905c8c15821665f2f83e",
+  "coverage": {
+    "incomplete_or_failed": false,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 0
+  }
+}
