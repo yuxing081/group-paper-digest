@@ -66,9 +66,15 @@ jobs:
       - if: env.STAGE == 'collect'
         env:
           GH_TOKEN: ${{ github.token }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          PUSH_AFTER: ${{ github.sha }}
           OPENALEX_API_KEY: ${{ secrets.OPENALEX || secrets.OPENALEX_API_KEY }}
           CROSSREF_MAILTO: ${{ vars.CROSSREF_MAILTO }}
         run: |
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            python cloud/github_digest.py collect --onboarding-before="$PUSH_BEFORE" --onboarding-after="$PUSH_AFTER"
+            exit
+          fi
           if [ -n "$MEMBER" ]; then
             python cloud/github_digest.py collect --member="$MEMBER"
             exit

@@ -263,3 +263,19 @@ class PersonalSubscriptions(unittest.TestCase):
         with patch.object(runner.subprocess, "run", return_value=SimpleNamespace(stdout=diff)) as call:
             self.assertEqual(runner.added_members("1" * 40, "2" * 40), {"good"})
         self.assertIn("--diff-filter=A", call.call_args.args[0])
+
+
+    def test_existing_profile_cannot_block_new_onboarding_collection(self):
+        profiles = {name: self.profile(name, f"{name}@example.invalid")
+                    for name in ("exists", "first", "second", "unapproved")}
+        approvals = '{"exists":"exists@example.invalid","first":"first@example.invalid","second":"second@example.invalid"}'
+        with patch.object(runner, "added_members", return_value={"first", "second", "unapproved"}):
+            selected = runner.onboarding_profiles(profiles, "before", "after", approvals)
+        attempts = []
+        def fake_collect(_state, _day, profile):
+            attempts.append(profile.member)
+            if profile.member != "second":
+                raise RuntimeError("provider incomplete")
+        with patch.object(runner, "collect", side_effect=fake_collect):
+            runner.collect_onboarding(State(), DAY, selected)
+        self.assertEqual(attempts, ["first", "second"])

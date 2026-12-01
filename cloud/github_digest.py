@@ -346,6 +346,22 @@ def added_members(before, after):
     return members
 
 
+def onboarding_profiles(configured, before, after, approvals):
+    """Only new, explicitly approved profiles belong in the immediate run."""
+    return [configured[k] for k in sorted(added_members(before, after))
+            if k in configured and configured[k].email != RECIPIENT
+            and is_approved(configured[k], approvals)]
+
+
+def collect_onboarding(state, day, profiles):
+    # A failure in one new profile must not prevent already-ready siblings.
+    for member in profiles:
+        try:
+            collect(MemberState(state, member.member), day, member)
+        except Exception as exc:
+            print(f"::error::New profile {member.member} collection stopped ({type(exc).__name__}).", file=sys.stderr)
+
+
 def onboard(state, day, profiles, approvals, timeout=720, interval=15):
     """Wait briefly for Dot, then use the same delivery and deduplication path as a daily send."""
     pending = {p.member: p for p in profiles if p.email != RECIPIENT and is_approved(p, approvals)}
@@ -394,7 +410,9 @@ def main():
     if is_onboarding and not (args.onboarding_before and args.onboarding_after):
         p.error("onboarding requires both push revisions")
     selectors = sum((bool(args.member), args.owner_only, args.approved_members_only, is_onboarding))
-    if selectors > 1 or ((args.owner_only or args.approved_members_only or is_onboarding) and args.mode != "send"):
+    if (selectors > 1
+            or ((args.owner_only or args.approved_members_only) and args.mode != "send")
+            or (is_onboarding and args.mode not in {"collect", "send"})):
         p.error("invalid or incompatible profile selector")
     configured = load_subscriptions(ROOT / "subscriptions" / "members")
     if args.validate_members:
@@ -413,8 +431,12 @@ def main():
     day = datetime.now(ZONE).date().isoformat()
     state = State()
     if is_onboarding:
-        added = added_members(args.onboarding_before, args.onboarding_after)
-        onboard(state, day, [configured[k] for k in sorted(added) if k in configured], versioned_approvals())
+        approvals = versioned_approvals()
+        selected = onboarding_profiles(configured, args.onboarding_before, args.onboarding_after, approvals)
+        if args.mode == "collect":
+            collect_onboarding(state, day, selected)
+        else:
+            onboard(state, day, selected, approvals)
     elif args.approved_members_only:
         approval = versioned_approvals()
         failed = False

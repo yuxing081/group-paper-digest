@@ -1,0 +1,15 @@
+name: Isolated onboarding smoke
+on:
+  push:
+    branches: [test/digest-isolated-onboarding]
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s cloud/tests -v
+      - run: python3 cloud/github_digest.py --validate-members
