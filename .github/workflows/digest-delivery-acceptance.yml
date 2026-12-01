@@ -55,6 +55,16 @@ jobs:
           missing = [name for name in required if not os.environ.get(name, "").strip()]
           if missing:
               raise SystemExit("Missing GitHub SMTP configuration: " + ", ".join(missing) + ". Nothing sent.")
+          if os.environ["SMTP_HOST"].strip().lower() != "smtp.163.com" or os.environ["SMTP_PORT"].strip() != "465":
+              raise SystemExit("Expected smtp.163.com on SSL port 465; nothing sent.")
+          if (not os.environ["SMTP_USER"].strip().lower().endswith("@163.com")
+                  or os.environ["SMTP_FROM"].strip().lower() != os.environ["SMTP_USER"].strip().lower()
+                  or any(ch in os.environ["SMTP_FROM"] for ch in "\r\n,<>")):
+              raise SystemExit("SMTP_USER and SMTP_FROM must match the configured personal 163 mailbox; nothing sent.")
+          os.environ["SMTP_HOST"] = "smtp.163.com"
+          os.environ["SMTP_PORT"] = "465"
+          os.environ["SMTP_USER"] = os.environ["SMTP_USER"].strip()
+          os.environ["SMTP_FROM"] = os.environ["SMTP_FROM"].strip()
           try:
               delivery(state, day, "send", Path("unused"))
           except Exception as exc:
