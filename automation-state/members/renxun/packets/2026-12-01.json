@@ -1,0 +1,61 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2026-12-01",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.64540/jyrkxj90",
+      "title": "From Fabricated Citations to Unverified Journal Matches: Problems and Solutions in LLM Assisted Manuscript Generation",
+      "journal": "INNOVASI JURNAL INOVASI PENDIDIKAN",
+      "publication_label": "2026-12-01",
+      "published_at": "2026-12-01",
+      "abstract": "The growing use of large language models (LLMs) in scholarly writing introduces risks of fabricated references, unsupported claims, and unreliable journal recommendations. Evidence gating addresses these risks by allowing outputs only when verifiable conditions are met and requiring explicit abstention otherwise. This study evaluates evidence gating through a design science research approach, examining scopus-jurnal, an open-source Python multi-agent pipeline that retrieves literature, drafts IMRaD sections, validates citations, reviews manuscripts, and recommends journals. Five evaluation episodes combined traceability audits and white-box experiments covering 46 in-text citations, 122 verification cases, 14 reviewer output formats, and 40 journal-matching probes. Results show that although the pipeline abstained when evidence was absent, weaknesses emerged between LLM outputs and deterministic code. Two of 17 specified phases lacked implementation, restricting the pipeline to drafting framing sections. Citation detection resolved only 31.6% of valid APA citations, while fabricated citations were sometimes accepted. Title matching accepted all 14 fabricated near-miss titles and rejected eight of nine legitimate short titles. Reviewer-score parsing failed on seven of ten plausible formats. A revised verification rule reduced false acceptance from 33.3% to 2.4% and false rejection from 43.1% to 0%. Journal-matching experiments showed that scope evidence without a score threshold enabled safe abstention, whereas introducing a threshold eliminated abstention. These findings emphasize tool-level evaluation and contribute an audit protocol, seven design principles, a reference architecture, eight integrity-preserving solutions, and five future research priorities.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：LLM",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.64540/jyrkxj90",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.11591/ijict.v15i4.pp1861-1870",
+      "title": "A muzzle-based self-enhancing cow recognition method using YOLO and LLM",
+      "journal": "International Journal of Informatics and Communication Technology (IJ-ICT)",
+      "publication_label": "2026-12-01",
+      "published_at": "2026-12-01",
+      "abstract": "In the modern era, using the technology of image processing, people are being facilitated in many sectors. Therefore, we have decided to do research on cow recognition using the methods of image processing. Because cows are pretty essential for human beings, and people from the entire world are being facilitated by cows. Because of that reason, many technologies have been invented till now for the cow. Here we have presented an approach to identify the cow. Like the fingerprint of a human, the cow muzzle is also unique. Due to this reason, we can recognize the cow based on the muzzle. To recognize muzzles, we have used Yolo and the Structural Similarity Index (SSI). Image processing is a sector of Artificial Intelligence and data is quite important to train models. Moreover, to train a model for image processing, it is needed to manage a high-configuration computer. But there are many regions in the world where people hardly get such powerful machines. To mitigate this issue, we have introduced a unique method where we do not need a large amount of data for the image processing task. To eliminate the necessity of collecting a huge amount of data, we included a self- enhancing feature, which helps the model to predict accurately and also helps to improve performance by increasing the amount of data. However, without a large amount of data, it will be possible to predict appropriately because of the presence of self-enhancing features. This certain program helps the model to improve its capability for delivering faster responses. LLM is responsible to add the self-enhancing feature. On the other hand, to find out the most suitable Yolo model for our research, we have trained data with three different versions of Yolo: Yolo v7, v8, and v9. We evaluated the performances of these three versions in terms of Precision, Recall, mAP50, and mAP50-95 and found Yolo v9 to be the best among them. It excels with a precision of 0.391, a recall of 0.916, a mAP50 of 0.559, and a mAP50-95 of 0.307.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：LLM",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.11591/ijict.v15i4.pp1861-1870",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.3389/fpubh.2026.1959070",
+      "title": "Neuro-symbolic human-AI scheduling and occupational health of operating-room nurses: a quasi-experimental evaluation of LLM intent translation with dynamic rotation optimization",
+      "journal": "Frontiers in Public Health",
+      "publication_label": "2026-12-01",
+      "published_at": "2026-12-01",
+      "abstract": "Introduction Operating-room (OR) nurses face circadian disruption, uneven workload, and recurrent skill-task mismatch. We treat inequitable rostering—consecutive night shifts, insufficient post-night rest, and excessive weekly hours—as a modifiable occupational exposure contributing to burnout, turnover, and patient-safety events. Existing tools remain difficult to adopt: manual scheduling depends on tacit head-nurse knowledge and may violate regulations, whereas mixed-integer programming (MIP) and constraint programming require operations-research expertise. We therefore present NS-LAHC (Neuro-Symbolic Late Acceptance Hill Climbing), a manager-facing scheduling tool. Methods A large language model converts natural-language rules into a JSON-Schema-backed domain-specific language; validated rules and roster data then enter a five-stage solver for slot construction, fixed-assignment preallocation, LAHC search, residual-slot post-processing, and final schedule generation. We evaluated NS-LAHC using 12 months of real OR rostering data from a Chinese tertiary-A hospital, including approximately 125 nurses, six night-shift groups, four on-call groups, 13 operational rules, and 3%–8% monthly natural unavailability. Comparators were Gurobi MIP with 600-s and 1,800-s budgets and a genetic algorithm, each tested in 10 runs. Results NS-LAHC eliminated all hard-constraint violations, compared with 11 in the manual roster, and reduced the soft-penalty score from 67.3 to 23.4 (65.2%; p &lt; 0.001). The workload Gini coefficient fell from 0.28 to 0.12, while the Jain fairness index increased from 0.71 to 0.87. Solution quality matched MIP at 1,800 s ( p = 0.057), but NS-LAHC was about 26 times faster (68.5 s vs. 1,798 s) and outperformed MIP at 600 s and the genetic algorithm. Performance remained robust under a 30% demand surge and 15% staff shortage, although hard violations emerged at 20% shortage. LLM rule-translation accuracy was 96.5%, and validation blocked all residual errors. Ablation results showed that institutional rotation combined with optimization achieved greater fairness than either alone. Discussion NS-LAHC therefore provides a reusable “policy + technology” approach to equitable nurse rostering, warranting prospective validation. The occupational-health benefit remains theoretical, however: no health endpoint was measured, and the effect-size extrapolations in Section 4.3 are hypothesis-generating only.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：LLM",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.3389/fpubh.2026.1959070",
+      "sources": [
+        "crossref"
+      ]
+    }
+  ],
+  "subscription_sha": "be2e20a244de0413a13906e269e08f30e3d659d25d6a5ab1152e58e0e93e89dc",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 1
+  }
+}
