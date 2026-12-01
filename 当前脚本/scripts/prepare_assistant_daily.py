@@ -78,6 +78,8 @@ def configure_environment(state_dir: Path) -> None:
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="准备每日论文助理解读数据包")
     parser.add_argument("--offline-export", action="store_true", help="跳过真实采集，仅导出当前私有库")
+    parser.add_argument("--providers", nargs="+", choices=("crossref", "openalex"),
+                        help="仅采集指定来源；不影响默认的本地工作流")
     return parser.parse_args(argv)
 
 
@@ -376,7 +378,7 @@ def run(argv: list[str] | None = None) -> dict:
     profile = user.research_profile
     paused = not user.is_active or not profile.daily_enabled
     if not args.offline_export and not paused:
-        collection = collect_papers(now=now)
+        collection = collect_papers(now=now, allowed_providers=args.providers)
 
     records = [] if paused else balanced_records(candidate_records(user=user, now=now, ledger=ledger), limit=DAILY_CAP)
     # Keep the abstract-enrichment budget separate from provider pagination.

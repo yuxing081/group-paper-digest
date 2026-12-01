@@ -58,13 +58,18 @@ jobs:
       - if: env.STAGE == 'preview'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python cloud/github_digest.py preview
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            python cloud/github_digest.py preview --require-preview
+          else
+            python cloud/github_digest.py preview
+          fi
       - if: env.STAGE == 'preview'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: paper-digest-preview-${{ github.run_id }}
           path: digest-preview.eml
-          if-no-files-found: ignore
+          if-no-files-found: ${{ github.event_name == 'workflow_dispatch' && 'error' || 'ignore' }}
           retention-days: 3
       - if: env.STAGE == 'send' && github.event_name == 'schedule' && github.ref_name == github.event.repository.default_branch
         env:

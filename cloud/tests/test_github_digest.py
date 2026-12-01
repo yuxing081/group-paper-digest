@@ -106,6 +106,18 @@ class Bridge(unittest.TestCase):
             "2026-11-30": {"status": "uncertain", "dois": [DOI]}}}, "other")
         self.assertEqual(self.mail(state), 0)
 
+    def test_provider_selection_never_paginate_anonymous_openalex(self):
+        self.assertEqual(runner.active_providers({"OPENALEX_API_KEY": " "}), ["crossref"])
+        self.assertEqual(runner.active_providers({"OPENALEX_API_KEY": "fixture"}),
+                         ["crossref", "openalex"])
+
+    def test_manual_preview_requires_real_render(self):
+        for path in (f"packets/{DAY}.json", f"summaries/{DAY}.json"):
+            state = State()
+            del state.data[path]
+            with self.assertRaisesRegex(RuntimeError, "could not be rendered"):
+                runner.delivery(state, DAY, "preview", Path("unused"), require_preview=True)
+
     def test_coverage(self):
         self.assertTrue(runner.coverage_counts({"partial_sources": 9})["incomplete_or_failed"])
         self.assertFalse(runner.coverage_counts({"created": 0, "failed_sources": 0})["incomplete_or_failed"])

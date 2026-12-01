@@ -106,6 +106,10 @@ def read_ledger(state):
     return ledger, sha
 
 
+def active_providers(env):
+    return ["crossref", "openalex"] if env.get("OPENALEX_API_KEY", "").strip() else ["crossref"]
+
+
 def collect(state, day):
     if state.get(f"packets/{day}.json")[1]:
         print("Packet already exists; left unchanged.")
@@ -121,7 +125,10 @@ def collect(state, day):
         # Rotate the first direction deterministically by the Beijing calendar date.
         start = (datetime.fromisoformat(day).date().toordinal() % 4)
         source = ROOT / "当前脚本"
-        result = subprocess.run([sys.executable, "scripts/prepare_assistant_daily.py"],
+        providers = active_providers(os.environ)
+        print("Requested sources:", ", ".join(providers), flush=True)
+        result = subprocess.run([sys.executable, "scripts/prepare_assistant_daily.py",
+                                 "--providers", *providers],
                                 cwd=source, check=True, capture_output=True, text=True,
                                 env={**os.environ, "ASSISTANT_DAILY_STATE_DIR": td,
                                      "DIGEST_DIRECTION_START": str(start)})
@@ -137,6 +144,9 @@ def collect(state, day):
             print(f"{key}: {value}")
     # Store the sanitizer's output only, never raw provider error text or URL query strings.
     coverage = coverage_counts(stats)
+    coverage["providers"] = providers
+    coverage["metadata_only"] = len(packet.get("metadata_only", []))
+    print("Collection coverage:", json.dumps(coverage), flush=True)
     clean["coverage"] = coverage
     if not clean["items"] and coverage["incomplete_or_failed"]:
         raise RuntimeError("incomplete collection with no eligible evidence; leave date open for retry")
@@ -180,18 +190,23 @@ def message(rows, zh, day, sender):
     return email
 
 
-def delivery(state, day, mode, output):
+def delivery(state, day, mode, output, *, require_preview=False):
+    def unavailable(reason):
+        print(reason, flush=True)
+        if mode == "preview" and require_preview:
+            raise RuntimeError("requested preview could not be rendered")
+
     packet, packet_sha = state.get(f"packets/{day}.json")
     if not packet_sha:
-        print("No packet today; no mail.")
+        unavailable("No packet today; no mail.")
         return
     rows = items(packet, day)
     if not rows:
-        print("No eligible items in packet; no mail.")
+        unavailable("No eligible items in packet; no mail.")
         return
     response, summary_sha = state.get(f"summaries/{day}.json")
     if not summary_sha:
-        print("Summary not ready; no mail.")
+        unavailable("Summary not ready; no mail.")
         return
     zh = summaries(response, packet_sha, day, rows)
     if mode == "preview":
@@ -249,13 +264,16 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("mode", choices=["collect", "preview", "send"])
     p.add_argument("--output", type=Path, default=Path("digest-preview.eml"))
+    p.add_argument("--require-preview", action="store_true")
     args = p.parse_args()
+    if args.require_preview and args.mode != "preview":
+        p.error("--require-preview needs preview mode")
     day = datetime.now(ZONE).date().isoformat()
     state = State()
     if args.mode == "collect":
         collect(state, day)
     else:
-        delivery(state, day, args.mode, args.output)
+        delivery(state, day, args.mode, args.output, require_preview=args.require_preview)
 
 
 if __name__ == "__main__":
