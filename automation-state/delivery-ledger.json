@@ -1,7 +1,7 @@
 {
   "batches": {
     "2026-12-01": {
-      "status": "sending",
+      "status": "sent",
       "dois": [
         "10.1177/1478422x261510607"
       ],
