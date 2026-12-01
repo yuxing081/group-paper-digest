@@ -314,8 +314,11 @@ def main():
     p.add_argument("--require-preview", action="store_true")
     p.add_argument("--member", help="Personal profile ID, or all for each configured member")
     p.add_argument("--validate-members", action="store_true")
+    p.add_argument("--owner-only", action="store_true")
 
     args = p.parse_args()
+    if args.owner_only and (args.mode != "send" or args.member):
+        p.error("--owner-only needs send mode and no --member")
     configured = load_subscriptions(ROOT / "subscriptions" / "members")
     if args.validate_members:
         if args.member:
@@ -328,7 +331,15 @@ def main():
         p.error("--require-preview needs preview mode")
     day = datetime.now(ZONE).date().isoformat()
     state = State()
-    if args.member:
+    if args.owner_only:
+        owners = [p for p in configured.values() if p.email == RECIPIENT and p.email_enabled]
+        if len(owners) != 1:
+            print("No enabled owner profile; no mail.")
+            return
+        member = owners[0]
+        isolated = MemberState(state, member.member, use_existing_ledger=True)
+        delivery(isolated, day, "send", args.output, member=member)
+    elif args.member:
         if args.member != "all" and args.member not in configured:
             p.error("unknown member")
         selected = configured.values() if args.member == "all" else [configured[args.member]]

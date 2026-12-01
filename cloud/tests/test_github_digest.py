@@ -226,3 +226,14 @@ class PersonalSubscriptions(unittest.TestCase):
             smtp.assert_not_called()
         self.assertEqual(store.get("delivery-ledger.json")[1], "old")
         self.assertEqual(store.get("members/test/delivery-ledger.json"), (None, None))
+
+    def test_scheduled_owner_entrypoint_never_sends_to_other_profiles(self):
+        owner = self.profile("test", runner.RECIPIENT)
+        other = self.profile("other", "other@example.invalid")
+        with patch.object(runner, "load_subscriptions", return_value={"test": owner, "other": other}), \
+             patch.object(runner, "State", return_value=State()), patch.object(runner, "delivery") as send, \
+             patch("sys.argv", ["github_digest.py", "send", "--owner-only"]):
+            runner.main()
+        self.assertEqual(send.call_count, 1)
+        self.assertEqual(send.call_args.kwargs["member"], owner)
+        self.assertTrue(send.call_args.args[0].use_existing_ledger)
