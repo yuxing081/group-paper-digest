@@ -1,0 +1,15 @@
+{
+  "email": "2427442995@qq.com",
+  "match": "any",
+  "max_papers": 3,
+  "email_enabled": true,
+  "keywords": [
+    "LLM"
+  ],
+  "journals": [
+    "Nature",
+    "Science",
+    "Nature Communications"
+  ],
+  "exclude_keywords": []
+}
