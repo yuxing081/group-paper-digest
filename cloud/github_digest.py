@@ -79,8 +79,8 @@ class State:
             raise
         return json.loads(base64.b64decode(obj["content"])), obj["sha"]
 
-    def still_authorized(self, profile):
-        """A queued first issue must not outlive a revocation on the main branch."""
+    def still_authorized(self, profile, *, allow_owner=False):
+        """Queued mail must not outlive a revocation on the main branch."""
         def get_named_file(relative):
             url = f"https://api.github.com/repos/{self.repo}/contents/" + quote(relative, safe="/") + "?ref=main"
             req = Request(url, headers={"Authorization": f"Bearer {self.token}",
@@ -91,12 +91,16 @@ class State:
         try:
             current = parse_subscription(profile.member, json.loads(
                 get_named_file(f"subscriptions/members/{profile.member}.json"), object_pairs_hook=unique_fields))
+            if profile.fingerprint != current.fingerprint or not current.email_enabled:
+                return False
+            if current.email == RECIPIENT:
+                return allow_owner
             approvals = get_named_file("subscriptions/approved-recipients.json")
         except HTTPError as exc:
             if exc.code == 404:
                 return False
             raise
-        return profile.fingerprint == current.fingerprint and is_approved(current, approvals)
+        return is_approved(current, approvals)
 
     def put(self, path, obj, sha=None):
         raw = json.dumps(obj, ensure_ascii=False, indent=2).encode() + b"\n"
@@ -437,6 +441,9 @@ def main():
             print("No enabled owner profile; no mail.")
             return
         member = owners[0]
+        if not state.still_authorized(member, allow_owner=True):
+            print("Owner subscription changed or was paused; no mail.")
+            return
         isolated = MemberState(state, member.member, use_existing_ledger=True)
         delivery(isolated, day, "send", args.output, member=member)
     elif args.member:
