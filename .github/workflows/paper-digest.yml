@@ -3,7 +3,7 @@ on:
   pull_request:
   push:
     branches: [main]
-    paths: ["subscriptions/members/*.json"]
+    paths: ["subscriptions/members/*.json", ".github/workflows/paper-digest.yml"]
   repository_dispatch:
     types: [digest-summary-ready]
   workflow_dispatch:
@@ -18,10 +18,11 @@ on:
         required: false
         type: string
   schedule:
-    # All scheduled slots collect only. Publication is driven by summary readiness.
+    # Readiness events are primary; scheduled runs collect and reconcile missed notifications.
     - cron: "7 0 * * *"
     - cron: "47 0 * * *"
     - cron: "27 1 * * *"
+    - cron: "17 4,8,12 * * *"
 
 permissions:
   contents: read
@@ -81,7 +82,7 @@ jobs:
           python cloud/github_digest.py collect --member all
           exit "${owner_status:-0}"
       - name: Collect flagship-journal research
-        if: "${{ !cancelled() && (github.event_name == 'schedule' || env.STAGE == 'top-journals-collect') }}"
+        if: "${{ !cancelled() && (github.event_name == 'schedule' || github.event_name == 'push' || env.STAGE == 'top-journals-collect') }}"
         env:
           GH_TOKEN: ${{ github.token }}
           OPENALEX_API_KEY: ${{ secrets.OPENALEX || secrets.OPENALEX_API_KEY }}
@@ -117,7 +118,7 @@ jobs:
           if-no-files-found: ${{ github.event_name == 'workflow_dispatch' && 'error' || 'ignore' }}
           retention-days: 3
       - name: Send only the authorized personal digest
-        if: env.STAGE == 'owner-send' && github.event_name == 'repository_dispatch' && github.ref_name == github.event.repository.default_branch
+        if: "!cancelled() && (github.event_name == 'repository_dispatch' || github.event_name == 'schedule') && vars.DIGEST_OWNER_PAUSE != 'yes' && github.ref_name == github.event.repository.default_branch"
         env:
           GH_TOKEN: ${{ github.token }}
           SMTP_HOST: ${{ vars.SMTP_HOST || secrets.SMTP_HOST }}
@@ -139,7 +140,7 @@ jobs:
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
         run: python cloud/github_digest.py send --onboarding-before="$PUSH_BEFORE" --onboarding-after="$PUSH_AFTER"
       - name: Send daily digests to individually opted-in members
-        if: "!cancelled() && env.STAGE == 'owner-send' && github.event_name == 'repository_dispatch' && github.ref_name == github.event.repository.default_branch"
+        if: "!cancelled() && (github.event_name == 'repository_dispatch' || github.event_name == 'schedule') && vars.DIGEST_OWNER_PAUSE != 'yes' && github.ref_name == github.event.repository.default_branch"
         env:
           GH_TOKEN: ${{ github.token }}
           SMTP_HOST: ${{ vars.SMTP_HOST || secrets.SMTP_HOST }}
@@ -149,7 +150,7 @@ jobs:
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
         run: python cloud/github_digest.py send --approved-members-only
       - name: Send enabled and separately approved group subscriptions
-        if: "!cancelled() && env.STAGE == 'owner-send' && github.event_name == 'repository_dispatch' && github.ref_name == github.event.repository.default_branch && vars.DIGEST_GROUP_LIVE == 'yes' && vars.DIGEST_AUTOMATION == 'live' && vars.DIGEST_LIVE_APPROVED == 'yes'"
+        if: "!cancelled() && (github.event_name == 'repository_dispatch' || github.event_name == 'schedule') && vars.DIGEST_OWNER_PAUSE != 'yes' && github.ref_name == github.event.repository.default_branch && vars.DIGEST_GROUP_LIVE == 'yes' && vars.DIGEST_AUTOMATION == 'live' && vars.DIGEST_LIVE_APPROVED == 'yes'"
         env:
           GH_TOKEN: ${{ github.token }}
           DIGEST_APPROVED_RECIPIENTS: ${{ secrets.DIGEST_APPROVED_RECIPIENTS }}
@@ -160,7 +161,7 @@ jobs:
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
         run: python cloud/github_digest.py send --member all
       - name: Send the flagship-journal edition only to approved recipients
-        if: "!cancelled() && env.STAGE == 'owner-send' && github.event_name == 'repository_dispatch' && github.ref_name == github.event.repository.default_branch"
+        if: "!cancelled() && (github.event_name == 'repository_dispatch' || github.event_name == 'schedule' || github.event_name == 'push') && vars.DIGEST_OWNER_PAUSE != 'yes' && github.ref_name == github.event.repository.default_branch"
         env:
           GH_TOKEN: ${{ github.token }}
           SMTP_HOST: ${{ vars.SMTP_HOST || secrets.SMTP_HOST }}
