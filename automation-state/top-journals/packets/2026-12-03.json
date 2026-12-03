@@ -1,0 +1,20 @@
+{
+  "kind": "assistant_top_journals_packet",
+  "date": "2026-12-03",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1016/j.cell.2026.11.004",
+      "title": "A BRINP3-derived peptide suppresses food ingestion without taste aversion",
+      "journal": "Cell",
+      "abstract": "Energy balance is controlled by neural and endocrine pathways, yet the circuits that selectively suppress food ingestion without causing aversive responses remain incompletely defined. Here, we identify BRP3, a 26-mer peptide cleaved from the BMI-associated gene BRINP3 (BMP/retinoic acid inducible neural specific 3). Pharmacological administration of BRP3 to mice induced rapid, dose-dependent suppression of food intake, delayed gastric emptying, and caused weight loss in diet-induced obese and leptin-deficient mice. BRP3 reduced feeding without taste aversion or major locomotor suppression. Brain activity mapping showed activity in the paraventricular hypothalamus, and BRP3 increased firing of neurons in hypothalamic slices. FosTRAP-guided chemogenetic inhibition of BRP3-responsive hypothalamic neurons abolished BRP3-induced feeding suppression while preserving semaglutide-induced suppression, revealing distinct neuronal pathways. BRP3 was detected in mouse and human tissues and circulation, and whole-body Brinp3 deficiency increased susceptibility to hyperphagia and obesity. Together, these findings identify BRP3 as a pharmacological peptide that suppresses feeding through hypothalamic circuits that are independent of GLP-1 signaling.",
+      "publication_date": "2026-12-01",
+      "evidence_source": "OpenAlex abstract"
+    }
+  ],
+  "coverage": {
+    "Nature": "queried",
+    "Science": "queried",
+    "Cell": "queried"
+  }
+}
