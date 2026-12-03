@@ -1,5 +1,6 @@
 import copy
 from datetime import datetime
+from types import SimpleNamespace
 from email import policy
 from email.parser import BytesParser
 import json
@@ -18,6 +19,10 @@ SHA = "a" * 40
 SUMMARY = "该工作围绕一个明确的问题构建了对照与比较框架，摘要报告了观察到的现象以及主要证据，同时保留了不能由现有信息确认的细节。"
 RECIPIENT = "first@example.invalid"
 OTHER = "second@example.invalid"
+FIRST = SimpleNamespace(member="first", email=RECIPIENT, email_enabled=True)
+SECOND = SimpleNamespace(member="second", email=OTHER, email_enabled=True)
+OWNER = SimpleNamespace(member="owner", email=edition.RECIPIENT, email_enabled=True)
+DISABLED = SimpleNamespace(member="disabled", email="disabled@example.invalid", email_enabled=False)
 ENV = dict(SMTP_HOST="example.invalid", SMTP_PORT="465", SMTP_USER="tester",
            SMTP_PASSWORD="fixture", SMTP_FROM="sender@example.invalid")
 
@@ -46,6 +51,7 @@ class MemoryState:
     def __init__(self, ready=False):
         self.data = {}
         self.writes = []
+        self.still_authorized = Mock(return_value=True)
         if ready:
             self.data.update({f"{edition.PREFIX}packets/{DAY}.json": (packet_ready(), SHA),
                               f"{edition.PREFIX}summaries/{DAY}.json": (explained(), "b" * 40)})
@@ -94,16 +100,15 @@ class TopJournals(unittest.TestCase):
     def test_cli_routes_collect_preview_send_and_does_not_eagerly_access_state(self):
         fake = MemoryState()
         with patch.object(edition, "State", return_value=fake) as state, \
-             patch.object(edition, "approved_local", return_value=set()) as local, \
+             patch.object(edition, "approved_profiles", return_value=[]) as local, \
              patch.object(edition, "collect") as collect, patch.object(edition, "delivery") as delivery:
             edition.main(["validate"])
-            edition.main(["send"])
             state.assert_not_called()
             edition.main(["preview", "--output", "fixture.eml"])
             self.assertEqual(delivery.call_args.kwargs["output"], Path("fixture.eml"))
             edition.main(["collect"])
             self.assertIs(collect.call_args.args[0], fake)
-            local.return_value = {RECIPIENT}
+            local.return_value = [FIRST]
             edition.main(["send"])
             self.assertIsNone(delivery.call_args.kwargs["output"])
 
@@ -127,14 +132,15 @@ class TopJournals(unittest.TestCase):
                 edition.collect(state, DAY, "fixture")
         self.assertEqual(state.writes, [])
 
-    def test_recipient_config_fails_closed(self):
-        self.assertEqual(edition.approved('{"enabled":false,"recipients":[]}'), set())
-        self.assertEqual(edition.approved('{"enabled":true,"recipients":["Test@example.invalid"]}'), {"test@example.invalid"})
-        for invalid in ('{"enabled":true,"recipients":["x@example.invalid","X@example.invalid"]}',
-                        '{"enabled":true,"recipients":[],"enabled":false}',
-                        '{"enabled":true,"recipients":["A <a@example.invalid>"]}'):
-            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
-                edition.approved(invalid)
+    def test_roster_includes_enabled_owner_and_approved_members_only(self):
+        profiles = {p.member: p for p in (OWNER, FIRST, SECOND, DISABLED)}
+        yes = json.dumps({FIRST.member: FIRST.email, DISABLED.member: DISABLED.email})
+        with patch.object(edition, "load_subscriptions", return_value=profiles), \
+             patch.object(edition, "versioned_approvals", return_value=yes) as approvals:
+            self.assertEqual(edition.approved_profiles(), [OWNER, FIRST])
+            approvals.return_value = '{"first":"first@example.invalid","first":"second@example.invalid"}'
+            with self.assertRaises(ValueError):
+                edition.approved_profiles()
 
     def test_wrong_packet_sha_and_missing_sections_fail(self):
         state = MemoryState(ready=True)
@@ -164,23 +170,24 @@ class TopJournals(unittest.TestCase):
     def test_no_smtp_without_summary_or_matching_live_approval(self):
         state = MemoryState(ready=True)
         del state.data[f"{edition.PREFIX}summaries/{DAY}.json"]
-        with patch.object(edition.smtplib, "SMTP_SSL") as smtp, patch.object(edition, "approved_local") as check:
+        with patch.object(edition.smtplib, "SMTP_SSL") as smtp, patch.object(edition, "approved_profiles") as check:
             edition.delivery(state, DAY)
         check.assert_not_called()
         smtp.assert_not_called()
         state = MemoryState(ready=True)
-        with patch.object(edition, "approved_local", return_value={RECIPIENT}), \
-             patch.object(edition, "approved_current", return_value={OTHER}), \
-             patch.object(edition.smtplib, "SMTP_SSL") as smtp:
+        state.still_authorized.return_value = False
+        with patch.object(edition, "approved_profiles", return_value=[FIRST]), \
+             patch.object(edition, "datetime") as clock, patch.object(edition.smtplib, "SMTP_SSL") as smtp:
+            clock.now.return_value = datetime.fromisoformat(DAY)
             edition.delivery(state, DAY)
         smtp.assert_not_called()
+        state.still_authorized.assert_called_once_with(FIRST, allow_owner=True)
         self.assertEqual(state.writes, [])
 
     def test_lease_private_individual_deliveries_and_dedup(self):
         state = MemoryState(ready=True)
         with patch.dict(os.environ, ENV), patch.object(edition, "datetime") as clock, \
-             patch.object(edition, "approved_local", return_value={RECIPIENT, OTHER}), \
-             patch.object(edition, "approved_current", return_value={RECIPIENT, OTHER}), \
+             patch.object(edition, "approved_profiles", return_value=[FIRST, SECOND]), \
              patch.object(edition.smtplib, "SMTP_SSL") as smtp:
             clock.now.return_value = datetime.fromisoformat(DAY)
             smtp.return_value.send_message.return_value = {}
@@ -196,19 +203,29 @@ class TopJournals(unittest.TestCase):
         self.assertTrue(all(x[DAY]["status"] == "sent" for x in ledger["by_recipient"].values()))
         self.assertNotIn(RECIPIENT, json.dumps(ledger))
 
+    def test_revocation_after_smtp_login_prevents_lease_and_send(self):
+        state = MemoryState(ready=True)
+        state.still_authorized.side_effect = [True, False]
+        rows = edition.rows_by_doi(packet_ready(), DAY)
+        zh = edition.explanations(explained(), SHA, DAY, rows)
+        with patch.dict(os.environ, ENV), patch.object(edition.smtplib, "SMTP_SSL") as smtp:
+            self.assertFalse(edition.deliver_one(state, DAY, rows, zh, SHA, "b" * 40, FIRST))
+        smtp.return_value.login.assert_called_once()
+        smtp.return_value.send_message.assert_not_called()
+        self.assertEqual(state.writes, [])
+
     def test_uncertain_is_not_resent_and_lease_conflict_stops_smtp(self):
         state = MemoryState(ready=True)
         psha, ssha = SHA, "b" * 40
         rows = edition.rows_by_doi(packet_ready(), DAY)
         zh = edition.explanations(explained(), SHA, DAY, rows)
-        with patch.dict(os.environ, ENV), patch.object(edition, "approved_current", return_value={RECIPIENT}), \
-             patch.object(edition.smtplib, "SMTP_SSL") as smtp:
+        with patch.dict(os.environ, ENV), patch.object(edition.smtplib, "SMTP_SSL") as smtp:
             smtp.return_value.send_message.side_effect = smtplib.SMTPServerDisconnected
             with self.assertRaises(RuntimeError):
-                edition.deliver_one(state, DAY, rows, zh, psha, ssha, RECIPIENT)
-            self.assertFalse(edition.deliver_one(state, DAY, rows, zh, psha, ssha, RECIPIENT))
+                edition.deliver_one(state, DAY, rows, zh, psha, ssha, FIRST)
+            self.assertFalse(edition.deliver_one(state, DAY, rows, zh, psha, ssha, FIRST))
             with self.assertRaises(RuntimeError):
-                edition.deliver_one(MemoryStateWithConflict(), DAY, rows, zh, psha, ssha, RECIPIENT)
+                edition.deliver_one(MemoryStateWithConflict(), DAY, rows, zh, psha, ssha, FIRST)
         smtp.return_value.send_message.assert_called_once()
         ledger, _ = edition.ledger_snapshot(state)
         self.assertEqual(next(iter(ledger["by_recipient"].values()))[DAY]["status"], "uncertain")
