@@ -387,6 +387,7 @@ def run(argv: list[str] | None = None) -> dict:
         if missing_abstract:
             records = candidate_records(user=user, now=now)
 
+    collection["ranked_before_dedup"] = min(daily_cap, sum(bool(row["paper"].abstract and row["paper"].abstract.strip()) for row in records))
     items = [paper_payload(row) for row in shortlist(records, ledger, daily_cap)]
     metadata_only = [paper_payload(row) for row in records if not row["paper"].abstract][:10]
     packet_path = write_packet(
