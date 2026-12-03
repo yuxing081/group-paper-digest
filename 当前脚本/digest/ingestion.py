@@ -85,23 +85,36 @@ def upsert_paper(candidate, *, journal=None, now=None):
             paper.save()
     return paper, created
 
-def collection_queries():
+def collection_queries(*, historical=False):
     journal_ids = set(Subscription.objects.filter(enabled=True, owner__is_active=True,
         mode__in=[Subscription.Mode.JOURNALS, Subscription.Mode.COMBINED]).values_list("journals__pk", flat=True))
     journals = Journal.objects.filter(enabled=True).filter(Q(pk__in=journal_ids) | Q(is_top=True))
     queries = [(journal, ()) for journal in journals]
+    if historical:
+        # Search AND profiles in their journals by topic, not just the first pages of all journal content.
+        combined = {}
+        for sub in Subscription.objects.filter(enabled=True, owner__is_active=True, mode=Subscription.Mode.COMBINED).prefetch_related('journals'):
+            words = tuple(sorted({str(v).strip() for v in sub.keywords if str(v).strip()}))
+            if words:
+                for journal in sub.journals.filter(enabled=True):
+                    combined[(journal.pk, words)] = (journal, words)
+        journal_only = set(Subscription.objects.filter(enabled=True, owner__is_active=True,
+            mode=Subscription.Mode.JOURNALS).values_list('journals__pk', flat=True))
+        combined_ids = {key[0] for key in combined}
+        queries = [(j, words) for j, words in queries if j.pk not in combined_ids or j.pk in journal_only or j.is_top]
+        queries.extend(combined.values())
     phrases = set()
     for sub in Subscription.objects.filter(enabled=True, owner__is_active=True, mode=Subscription.Mode.KEYWORDS):
         phrases.update(str(v).strip() for v in sub.keywords if str(v).strip())
     queries += [(None, (phrase,)) for phrase in sorted(phrases)]
     return queries
 
-def collect_papers(*, now=None, client=None, allowed_providers=None):
+def collect_papers(*, now=None, client=None, allowed_providers=None, historical_since=None):
     now = now or timezone.now()
     client = client or make_client()
     totals = {"created": 0, "updated": 0, "failed_sources": 0, "partial_sources": 0, "skipped_sources": 0, "requests": 0}
     blocked = set()
-    for journal, keywords in collection_queries():
+    for journal, keywords in collection_queries(historical=historical_since is not None):
         providers = journal.providers if journal else ["crossref", "openalex", "scopus"]
         for provider in providers:
             if allowed_providers is not None and provider not in allowed_providers:
@@ -114,11 +127,11 @@ def collect_papers(*, now=None, client=None, allowed_providers=None):
             if connection_key in blocked:
                 totals["skipped_sources"] += 1
                 continue
-            signature = json.dumps([journal.pk if journal else None, list(keywords)], ensure_ascii=False)
+            signature = json.dumps([journal.pk if journal else None, list(keywords), "historical"], ensure_ascii=False) if historical_since is not None else json.dumps([journal.pk if journal else None, list(keywords)], ensure_ascii=False)
             key = hashlib.sha256(signature.encode()).hexdigest()
             checkpoint, _ = SourceCheckpoint.objects.get_or_create(source=provider, query_key=key,
                 defaults={"query_label": journal.name if journal else "; ".join(keywords)})
-            since = (checkpoint.last_success_at or now) - timedelta(days=7)
+            since = historical_since if historical_since is not None else (checkpoint.last_success_at or now) - timedelta(days=7)
             checkpoint.last_attempt_at = now
             checkpoint.save(update_fields=["last_attempt_at"])
             log = RunLog.objects.create(operation="collect", source=provider)
@@ -127,8 +140,10 @@ def collect_papers(*, now=None, client=None, allowed_providers=None):
                 common = dict(client=client, since=since, until=now)
                 args = dict(issn=journal.issn if journal else "", keywords=keywords, max_pages=settings.DIGEST_PROVIDER_MAX_PAGES)
                 if provider == "crossref":
+                    publication_since = historical_since if historical_since is not None else now-timedelta(days=settings.DIGEST_MAX_PUBLICATION_AGE_DAYS)
+                    historical_options = {"historical": True} if historical_since is not None else {}
                     result = sources.fetch_crossref(**common, **args, mailto=settings.CROSSREF_MAILTO,
-                        publication_since=now-timedelta(days=settings.DIGEST_MAX_PUBLICATION_AGE_DAYS))
+                        publication_since=publication_since, **historical_options)
                 elif provider == "openalex":
                     result = sources.fetch_openalex(**common, **args, api_key=settings.OPENALEX_API_KEY)
                 elif provider == "scopus":
