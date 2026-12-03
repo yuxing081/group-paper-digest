@@ -6,13 +6,14 @@ from pathlib import Path
 import tempfile
 import subprocess
 import sys
+from datetime import date, datetime, time
 
 if len(sys.argv) == 1:
-    for match_mode in ('both', 'any'):
+    for match_mode in ('both', 'any', 'history'):
         subprocess.run([sys.executable, __file__, match_mode], check=True)
     raise SystemExit(0)
 mode = sys.argv[1]
-assert mode in ('both', 'any')
+assert mode in ('both', 'any', 'history')
 
 root = Path(__file__).resolve().parents[2]
 example = json.loads((root / "subscriptions/example.json").read_text())
@@ -21,6 +22,62 @@ spec = importlib.util.spec_from_file_location("pilot_collector", script)
 collector = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(collector)
 with tempfile.TemporaryDirectory() as tmp:
+    if mode == "history":
+        today = date(2026, 12, 3)
+        now = datetime.combine(today, time(9), tzinfo=collector.local_zone)
+        collector.local_now = lambda: now
+        assert collector.lookback_start(date(2024, 2, 29)) == date(2019, 2, 28)
+        os.environ["ASSISTANT_DAILY_STATE_DIR"] = tmp
+        os.environ["DIGEST_MEMBER_FILTER"] = json.dumps({
+            **example, "journals": ["Nature"], "keywords": ["particle collision", "discrete element"],
+            "match": "both", "max_papers": 3,
+        })
+        collector.ensure_django(Path(tmp))
+        from digest.ingestion import collection_queries
+        from digest.models import Journal, Paper
+        from digest.sources import fetch_crossref, fetch_openalex
+        j = Journal.objects.get(name="Nature")
+        def add(key, day, title, abstract="Experimental evidence"):
+            Paper.objects.create(doi=f"10.9999/{key}", identity_key=f"10.9999/{key}", title=title,
+                                 journal=j, journal_name=j.name, issns=[j.issn], abstract=abstract,
+                                 published_at=day)
+        add("leader-sent", date(2022, 6, 1), "Particle collision and discrete element")
+        add("second-uncertain", date(2024, 1, 1), "Particle collision", abstract="A discrete element study.")
+        add("third-boundary", date(2021, 12, 3), "Particle collision")
+        add("fourth-newer", today, "Granular experiments", abstract="A particle collision study.")
+        add("outside-window", date(2021, 12, 2), "Particle collision and discrete element")
+        add("future", date(2026, 12, 4), "Particle collision and discrete element")
+        add("unknown", None, "Particle collision and discrete element")
+        Path(tmp, "sent-ledger.json").write_text(json.dumps({
+            "sent_dois": ["10.9999/leader-sent"], "uncertain_dois": ["10.9999/second-uncertain"],
+        }))
+        result = collector.run(["--offline-export"])
+        packet = json.loads(Path(result["packet_path"]).read_text())
+        assert packet["collection"]["ranked_before_dedup"] == 3, packet
+        assert [item["doi"] for item in packet["items"]] == ["10.9999/third-boundary"], packet
+        assert [(journal.name, terms) for journal, terms in collection_queries(historical=True)] == [
+            ("Nature", ("discrete element", "particle collision")),
+        ]
+
+        class FakeClient:
+            def __init__(self):
+                self.params = []
+            def get_json(self, url, params):
+                self.params.append(params)
+                return {"message": {"items": []}, "results": []}
+
+        since = now.replace(year=now.year - 5)
+        client = FakeClient()
+        fetch_crossref(client=client, since=since, until=now, keywords=("particle collision",), historical=True)
+        fetch_openalex(client=client, since=since, until=now, keywords=("particle collision",))
+        fetch_crossref(client=client, since=since, until=now)
+        cr, oa, incremental = [p["filter"] for p in client.params]
+        assert "from-pub-date:2021-12-03" in cr and "until-pub-date:2026-12-03" in cr and "index-date" not in cr
+        assert "from_publication_date:2021-12-03" in oa and "to_publication_date:2026-12-03" in oa
+        assert "from-index-date" in incremental
+        print("Five-year window, relevance, deduplication and provider query policy passed.")
+        raise SystemExit(0)
+
     os.environ["ASSISTANT_DAILY_STATE_DIR"] = tmp
     os.environ["DIGEST_MEMBER_FILTER"] = json.dumps({**example, "match": mode, "max_papers": 3})
     collector.ensure_django(Path(tmp))
