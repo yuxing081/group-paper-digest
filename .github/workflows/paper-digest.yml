@@ -4,21 +4,24 @@ on:
   push:
     branches: [main]
     paths: ["subscriptions/members/*.json"]
+  repository_dispatch:
+    types: [digest-summary-ready]
   workflow_dispatch:
     inputs:
       stage:
-        description: "collect (live sources, no mail) or preview (render existing summaries, no mail)"
+        description: "Collect or preview a digest; manual runs never send mail"
         required: true
         type: choice
-        options: [collect, preview]
+        options: [collect, preview, top-journals-collect, top-journals-preview]
       member:
-        description: "Optional personal profile ID (blank previews the existing pilot and all members)"
+        description: "Optional personal profile ID (use only with collect or preview)"
         required: false
         type: string
   schedule:
-    - cron: "0 0 * * *"
-    - cron: "45 0 * * *"
-    - cron: "45 1 * * *"
+    # All scheduled slots collect only. Publication is driven by summary readiness.
+    - cron: "7 0 * * *"
+    - cron: "47 0 * * *"
+    - cron: "27 1 * * *"
 
 permissions:
   contents: read
@@ -42,7 +45,8 @@ jobs:
     if: >-
       github.event_name == 'workflow_dispatch' ||
       (github.event_name == 'push' && vars.DIGEST_AUTOMATION != 'off') ||
-      (github.event_name == 'schedule' && vars.DIGEST_AUTOMATION != 'off')
+      (github.event_name == 'schedule' && vars.DIGEST_AUTOMATION != 'off') ||
+      (github.event_name == 'repository_dispatch' && vars.DIGEST_AUTOMATION != 'off' && vars.DIGEST_OWNER_PAUSE != 'yes')
     runs-on: ubuntu-latest
     timeout-minutes: 65
     concurrency:
@@ -52,7 +56,7 @@ jobs:
       contents: write
     env:
       MEMBER: ${{ github.event_name == 'workflow_dispatch' && inputs.member || '' }}
-      STAGE: ${{ github.event_name == 'workflow_dispatch' && inputs.stage || ((github.event_name == 'push' || github.event.schedule == '0 0 * * *') && 'collect' || (vars.DIGEST_OWNER_PAUSE == 'yes' && 'idle' || 'owner-send')) }}
+      STAGE: ${{ github.event_name == 'workflow_dispatch' && inputs.stage || ((github.event_name == 'push' || github.event_name == 'schedule') && 'collect' || (vars.DIGEST_OWNER_PAUSE == 'yes' && 'idle' || 'owner-send')) }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -61,7 +65,7 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: "3.12"
-      - if: env.STAGE == 'collect'
+      - if: env.STAGE == 'collect' || env.STAGE == 'top-journals-collect'
         run: python -m pip install -r '当前脚本/requirements.lock'
       - if: env.STAGE == 'collect'
         env:
@@ -76,6 +80,18 @@ jobs:
           python cloud/github_digest.py collect || owner_status=$?
           python cloud/github_digest.py collect --member all
           exit "${owner_status:-0}"
+      - name: Collect flagship-journal research
+        if: "${{ !cancelled() && (github.event_name == 'schedule' || env.STAGE == 'top-journals-collect') }}"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX || secrets.OPENALEX_API_KEY }}
+          CROSSREF_MAILTO: ${{ vars.CROSSREF_MAILTO }}
+        run: python cloud/github_top_journals.py collect
+      - name: Render the flagship-journal edition without sending
+        if: env.STAGE == 'top-journals-preview'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python cloud/github_top_journals.py preview
       - if: env.STAGE == 'preview' && env.MEMBER == ''
         env:
           GH_TOKEN: ${{ github.token }}
@@ -90,17 +106,18 @@ jobs:
           else
             python cloud/github_digest.py preview --member all
           fi
-      - if: "!cancelled() && env.STAGE == 'preview'"
+      - if: "!cancelled() && (env.STAGE == 'preview' || env.STAGE == 'top-journals-preview')"
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: paper-digest-preview-${{ github.run_id }}
           path: |
             digest-preview.eml
+            top-journals-preview.eml
             member-previews/*.eml
           if-no-files-found: ${{ github.event_name == 'workflow_dispatch' && 'error' || 'ignore' }}
           retention-days: 3
       - name: Send only the authorized personal digest
-        if: env.STAGE == 'owner-send' && github.event_name == 'schedule' && github.ref_name == github.event.repository.default_branch
+        if: env.STAGE == 'owner-send' && github.event_name == 'repository_dispatch' && github.ref_name == github.event.repository.default_branch
         env:
           GH_TOKEN: ${{ github.token }}
           SMTP_HOST: ${{ vars.SMTP_HOST || secrets.SMTP_HOST }}
@@ -122,7 +139,7 @@ jobs:
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
         run: python cloud/github_digest.py send --onboarding-before="$PUSH_BEFORE" --onboarding-after="$PUSH_AFTER"
       - name: Send daily digests to individually opted-in members
-        if: "!cancelled() && env.STAGE == 'owner-send' && github.event_name == 'schedule' && github.ref_name == github.event.repository.default_branch"
+        if: "!cancelled() && env.STAGE == 'owner-send' && github.event_name == 'repository_dispatch' && github.ref_name == github.event.repository.default_branch"
         env:
           GH_TOKEN: ${{ github.token }}
           SMTP_HOST: ${{ vars.SMTP_HOST || secrets.SMTP_HOST }}
@@ -132,7 +149,7 @@ jobs:
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
         run: python cloud/github_digest.py send --approved-members-only
       - name: Send enabled and separately approved group subscriptions
-        if: "!cancelled() && env.STAGE == 'owner-send' && github.event_name == 'schedule' && github.ref_name == github.event.repository.default_branch && vars.DIGEST_GROUP_LIVE == 'yes' && vars.DIGEST_AUTOMATION == 'live' && vars.DIGEST_LIVE_APPROVED == 'yes'"
+        if: "!cancelled() && env.STAGE == 'owner-send' && github.event_name == 'repository_dispatch' && github.ref_name == github.event.repository.default_branch && vars.DIGEST_GROUP_LIVE == 'yes' && vars.DIGEST_AUTOMATION == 'live' && vars.DIGEST_LIVE_APPROVED == 'yes'"
         env:
           GH_TOKEN: ${{ github.token }}
           DIGEST_APPROVED_RECIPIENTS: ${{ secrets.DIGEST_APPROVED_RECIPIENTS }}
@@ -142,3 +159,13 @@ jobs:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
         run: python cloud/github_digest.py send --member all
+      - name: Send the flagship-journal edition only to approved recipients
+        if: "!cancelled() && env.STAGE == 'owner-send' && github.event_name == 'repository_dispatch' && github.ref_name == github.event.repository.default_branch"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SMTP_HOST: ${{ vars.SMTP_HOST || secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ vars.SMTP_PORT || secrets.SMTP_PORT }}
+          SMTP_FROM: ${{ vars.SMTP_FROM || secrets.SMTP_FROM }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+        run: python cloud/github_top_journals.py send
