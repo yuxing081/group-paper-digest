@@ -13,8 +13,9 @@ import contextlib
 import io
 import json
 import os
+import re
 import sys
-from datetime import date, datetime, timedelta
+from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -218,88 +219,90 @@ def read_ledger(state_dir: Path) -> dict:
     }
 
 
-def paper_date_window(now: datetime):
-    from digest.publication_dates import publication_window
+def lookback_start(day: date) -> date:
+    """Five calendar years, clamping Feb 29 when the boundary is not a leap year."""
+    try:
+        return day.replace(year=day.year - 5)
+    except ValueError:
+        return day.replace(year=day.year - 5, day=28)
 
-    oldest = now.date() - timedelta(days=6)
-    return oldest, now.date(), publication_window
 
+def dated_within(paper, oldest: date, today: date):
+    """Accept partial dates only if the entire evidenced interval fits."""
+    from calendar import monthrange
+    from digest.publication_dates import effective_date, partial_evidence
 
-def candidate_records(*, user, now: datetime, ledger: dict) -> list[dict]:
-    """Return fresh subscription matches plus recent unsent report items."""
-    from django.utils import timezone
-    from digest.matching import match_subscription
-    from digest.models import Paper, Report, ReportItem
-
-    blocked = set(ledger["sent_dois"]) | set(ledger["uncertain_dois"])
-    oldest, today, publication_window = paper_date_window(now)
-    records: dict[int, dict] = {}
-
-    def add(paper, score: float, reason: str) -> None:
-        if paper.metadata.get("is_demo") or paper.fulltext_status == Paper.FulltextStatus.MISMATCH:
-            return
-        if paper.doi and paper.doi.lower() in blocked:
-            return
-        current = records.get(paper.pk)
-        if current is None:
-            records[paper.pk] = {"paper": paper, "score": score, "reasons": [reason]}
+    exact = effective_date(paper.published_at, paper.metadata)
+    if exact:
+        return oldest <= exact <= today, exact, ""
+    evidence = partial_evidence(paper.metadata)
+    precision = evidence.get("precision")
+    try:
+        if precision == "month":
+            year, month = map(int, evidence["value"].split("-"))
+            start = date(year, month, 1)
+            end = date(year, month, monthrange(year, month)[1])
+        elif precision == "year":
+            year = int(evidence["value"])
+            start, end = date(year, 1, 1), date(year, 12, 31)
         else:
-            current["score"] = max(current["score"], score)
-            if reason not in current["reasons"]:
-                current["reasons"].append(reason)
+            return False, date.min, ""
+    except (TypeError, ValueError, KeyError):
+        return False, date.min, ""
+    return oldest <= start <= end <= today, start, "出版日期仅精确到" + ("月份" if precision == "month" else "年份")
 
-    # Existing reports are a recovery source: a failed/never-started delivery
-    # must remain eligible on the following day until the parent writes ledger.
-    since = now - timedelta(days=7)
-    old_items = ReportItem.objects.filter(
-        report__owner=user,
-        report__kind=Report.Kind.DAILY,
-        report__period_end__gte=since,
-        report__period_end__lte=timezone.now(),
-    ).select_related("paper", "paper__journal")
-    for item in old_items:
-        add(item.paper, 100.0, item.personal_reason or "上一期日报候选，尚未记录为已发送")
 
-    papers = Paper.objects.filter(first_seen_at__gte=since, first_seen_at__lte=timezone.now()).exclude(
-        fulltext_status=Paper.FulltextStatus.MISMATCH,
-    ).select_related("journal")
-    for subscription in user.subscriptions.filter(enabled=True).prefetch_related("journals"):
-        journals = list(subscription.journals.filter(enabled=True))
-        journal_ids = {journal.pk for journal in journals}
-        journal_issns = {issn for journal in journals for issn in [journal.issn, *journal.issn_aliases]}
-        matches = []
-        for paper in papers:
-            if paper.metadata.get("is_demo") or (paper.doi and paper.doi.strip().lower() in blocked):
-                continue
+def candidate_records(*, user, now: datetime) -> list[dict]:
+    """Compute relevance from the actual title, abstract and journal for this subscription."""
+    from digest.domain import normalize_doi
+    from digest.matching import match_subscription
+    from digest.models import Paper
+
+    today = now.date()
+    oldest = lookback_start(today)
+    records: dict[int, dict] = {}
+    subscriptions = []
+    for sub in user.subscriptions.filter(enabled=True).prefetch_related("journals"):
+        journals = list(sub.journals.filter(enabled=True))
+        subscriptions.append((sub, {j.pk for j in journals}, {x for j in journals for x in [j.issn, *j.issn_aliases]}))
+
+    papers = Paper.objects.exclude(fulltext_status=Paper.FulltextStatus.MISMATCH).select_related("journal")
+    for paper in papers.iterator(chunk_size=250):
+        if paper.metadata.get("is_demo"):
+            continue
+        doi = normalize_doi(paper.doi or "")
+        if not re.fullmatch(r"10\.\d{4,9}/[^\s]+", doi):
+            continue
+        accepted_date, rank_date, date_note = dated_within(paper, oldest, today)
+        if not accepted_date:
+            continue
+        for sub, journal_ids, journal_issns in subscriptions:
             accepted, score, reason = match_subscription(
-                title=paper.title,
-                abstract=paper.abstract,
-                paper_issns=paper.issns,
-                paper_journal_id=paper.journal_id,
-                mode=subscription.mode,
-                journal_ids=journal_ids,
-                journal_issns=journal_issns,
-                keywords=subscription.keywords,
-                excluded_keywords=subscription.excluded_keywords,
+                title=paper.title, abstract=paper.abstract, paper_issns=paper.issns,
+                paper_journal_id=paper.journal_id, mode=sub.mode,
+                journal_ids=journal_ids, journal_issns=journal_issns,
+                keywords=sub.keywords, excluded_keywords=sub.excluded_keywords,
             )
             if not accepted:
                 continue
-            in_window, date_note = publication_window(
-                published_at=paper.published_at,
-                metadata=paper.metadata,
-                since=oldest,
-                until=today,
-            )
-            if not in_window:
-                continue
-            reason = f"{subscription.name}：{reason}"
-            if date_note:
-                reason += "；" + date_note
-            matches.append((paper, score, reason))
-        matches.sort(key=lambda item: (item[1], item[0].published_at or date.min, item[0].pk), reverse=True)
-        for paper, score, reason in matches[: subscription.max_papers]:
-            add(paper, score, reason)
-    return sorted(records.values(), key=lambda item: (bool(item["paper"].abstract), item["score"], item["paper"].first_seen_at), reverse=True)
+            reason = f"{sub.name}：{reason}" + ("；" + date_note if date_note else "")
+            record = records.setdefault(paper.pk, {"paper": paper, "doi": doi, "score": 0.0, "rank_date": rank_date, "reasons": []})
+            record["score"] = max(record["score"], score)
+            if reason not in record["reasons"]:
+                record["reasons"].append(reason)
+    return sorted(records.values(), key=lambda row: (-row["score"], -row["rank_date"].toordinal(), row["doi"]))
+
+
+def shortlist(records: list[dict], ledger: dict, limit: int) -> list[dict]:
+    """Pick the relevance leaders first, then deduplicate without promoting lower ranks."""
+    eligible = [row for row in records if row["paper"].abstract and row["paper"].abstract.strip()]
+    used = set(ledger["sent_dois"]) | set(ledger["uncertain_dois"])
+    selected = []
+    for row in eligible[:min(limit, DAILY_CAP)]:
+        if row["doi"] not in used:
+            used.add(row["doi"])
+            selected.append(row)
+    return selected
 
 
 def paper_payload(record: dict) -> dict:
@@ -307,7 +310,7 @@ def paper_payload(record: dict) -> dict:
     status = paper.fulltext_status
     evidence = "abstract" if paper.abstract else "metadata"
     return {
-        "doi": paper.doi or "",
+        "doi": record["doi"],
         "title": paper.title,
         "journal": paper.journal_name or (paper.journal.name if paper.journal else ""),
         "publication_label": paper.publication_label,
@@ -319,55 +322,6 @@ def paper_payload(record: dict) -> dict:
         "url": paper.url,
         "sources": list(paper.sources),
     }
-
-
-def balanced_records(records: list[dict], limit: int = DAILY_CAP) -> list[dict]:
-    """Take a DOI-unique, direction-round-robin shortlist.
-
-    The existing score remains the ordering within each direction, while the
-    rotation prevents a high-volume area from consuming the whole packet.
-    """
-    buckets = {area["name"]: [] for area in directions}
-    other = []
-    for record in records:
-        names = [
-            area["name"]
-            for area in directions
-            if any(area["name"] in reason for reason in record["reasons"])
-        ]
-        if names:
-            buckets[names[0]].append(record)
-        else:
-            other.append(record)
-    names_in_order = list(buckets)
-    start = int(os.environ.get("DIGEST_DIRECTION_START", "0")) % len(names_in_order)
-    names_in_order = names_in_order[start:] + names_in_order[:start]
-    selected, used = [], set()
-    while len(selected) < limit:
-        progressed = False
-        for name in names_in_order:
-            while buckets[name] and buckets[name][0]["paper"].pk in used:
-                buckets[name].pop(0)
-            if not buckets[name]:
-                continue
-            record = buckets[name].pop(0)
-            paper_id = record["paper"].pk
-            if paper_id in used:
-                continue
-            used.add(paper_id)
-            selected.append(record)
-            progressed = True
-            if len(selected) >= limit:
-                break
-        if not progressed:
-            break
-    for record in other:
-        if len(selected) >= limit:
-            break
-        if record["paper"].pk not in used:
-            selected.append(record)
-            used.add(record["paper"].pk)
-    return selected
 
 
 def write_packet(*, state_dir: Path, now: datetime, items: list[dict], metadata_only: list[dict], ledger: dict, collection: dict, user) -> Path:
@@ -421,28 +375,21 @@ def run(argv: list[str] | None = None) -> dict:
     profile = user.research_profile
     paused = not user.is_active or not profile.daily_enabled
     if not args.offline_export and not paused:
-        collection = collect_papers(now=now, allowed_providers=args.providers)
+        historical_since = datetime.combine(lookback_start(now.date()), datetime.min.time(), tzinfo=now.tzinfo)
+        collection = collect_papers(now=now, allowed_providers=args.providers, historical_since=historical_since)
 
-    records = [] if paused else balanced_records(candidate_records(user=user, now=now, ledger=ledger), limit=daily_cap)
-    # Keep the abstract-enrichment budget separate from provider pagination.
+    records = [] if paused else candidate_records(user=user, now=now)
+    # Enrich a bounded set of leading matches, then rescore on the available abstract.
     if not args.offline_export and not paused:
-        attempts = 0
-        for record in records[:daily_cap]:
-            paper = record["paper"]
-            if paper.abstract or not paper.doi or attempts >= 10:
-                continue
-            ensure_abstract(paper)
-            attempts += 1
-        records = balanced_records(candidate_records(user=user, now=now, ledger=ledger), limit=10)
+        missing_abstract = [r for r in records if not r["paper"].abstract]
+        for record in missing_abstract[:10]:
+            ensure_abstract(record["paper"])
+        if missing_abstract:
+            records = candidate_records(user=user, now=now)
 
-    items, metadata_only = [], []
-    for record in records:
-        paper = record["paper"]
-        payload = paper_payload(record)
-        if paper.doi and paper.abstract:
-            items.append(payload)
-        else:
-            metadata_only.append(payload)
+    collection["ranked_before_dedup"] = min(daily_cap, sum(bool(row["paper"].abstract and row["paper"].abstract.strip()) for row in records))
+    items = [paper_payload(row) for row in shortlist(records, ledger, daily_cap)]
+    metadata_only = [paper_payload(row) for row in records if not row["paper"].abstract][:10]
     packet_path = write_packet(
         state_dir=state_dir,
         now=now,

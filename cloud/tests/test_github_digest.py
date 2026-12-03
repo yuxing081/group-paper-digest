@@ -131,16 +131,13 @@ def load(name, path):
 
 
 class Collector(unittest.TestCase):
-    def test_four_days_one_per_topic(self):
+    def test_shortlist_then_dedup_does_not_promote_the_fourth_paper(self):
         mod = load("collector", "当前脚本/scripts/prepare_assistant_daily.py")
-        rows = [{"paper": SimpleNamespace(pk=i), "reasons": [a["name"]]}
-                for i, a in enumerate(mod.directions)]
-        totals = [0] * 4
-        for i in range(4):
-            with patch.dict(os.environ, {"DIGEST_DIRECTION_START": str(i)}):
-                for r in mod.balanced_records(rows):
-                    totals[r["paper"].pk] += 1
-        self.assertEqual(totals, [3, 3, 3, 3])
+        rows = [{"paper": SimpleNamespace(abstract="verified"), "doi": f"10.9999/{i}"}
+                for i in range(1, 5)]
+        ledger = {"sent_dois": ["10.9999/1"], "uncertain_dois": ["10.9999/2"]}
+        self.assertEqual(mod.shortlist(rows, ledger, 3), [rows[2]])
+        self.assertEqual(mod.shortlist(rows, ledger, 2), [])
 
     def test_exact_first_of_month_survives_coarse_reindex(self):
         mod = load("dates", "当前脚本/digest/publication_dates.py")
