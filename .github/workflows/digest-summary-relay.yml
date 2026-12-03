@@ -1,0 +1,19 @@
+name: Digest summary relay smoke
+on:
+  push:
+    branches: [test/digest-summary-relay]
+    paths:
+      - 'automation-state/summaries/*.json'
+      - 'automation-state/members/*/summaries/*.json'
+      - 'automation-state/top-journals/summaries/*.json'
+permissions:
+  contents: write
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Notify the default branch that a summary changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/dispatches" -f event_type=digest-relay-smoke
