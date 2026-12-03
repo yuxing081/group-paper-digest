@@ -1,0 +1,15 @@
+{
+  "by_recipient": {
+    "05576923706339fb21ad4fb7ba4c19fe5dba2c34eb7e930e9e3d2d5c96c4ac0a": {
+      "2026-12-03": {
+        "status": "sending",
+        "dois": [
+          "10.1016/j.cell.2026.11.004"
+        ],
+        "packet_sha": "ce6535c64141a1b4179f3becfff25572e0ed41ac",
+        "summary_sha": "d63cbb6950874e5701bebd3c61c170c2fa951bc5",
+        "message_id": "<179626853007.2118.13036308826933339310@group-paper-digest.local>"
+      }
+    }
+  }
+}
