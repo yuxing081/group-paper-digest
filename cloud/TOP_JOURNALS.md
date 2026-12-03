@@ -6,8 +6,8 @@
 - 只选 OpenAlex 标记为 article、非撤稿、非附属内容、日期精确到日且有实质性英文摘要的记录；另外排除元数据或标题明确为综述、社论、勘误、评论等的条目。分类依赖索引，不能保证发现所有新论文或识别每篇的出版社原始类别，未检出的文章不是不存在。日期是 OpenAlex 记录日期，不等于已核实的出版社首次上线时间。
 - 中文解读按研究背景、具体研究方法、研究内容、结果与结论分段，写明摘要没有披露的细节，不补猜实验条件、样本量或结果。邮件只展示可阅读的解读和标准 DOI 链接；不包含原始证据包和收件名单。对存在现实滥用风险的研究，只能做非操作性的高层概述。
 - 不确定的索引结果不当成“全部覆盖”：每刊查询最多检查 100 条并记录状态。部分刊查询不可用但查到合格材料时，只发布有证据的条目；完全没有条目且覆盖不完整时不写空包，以便稍后恢复。
-- GitHub 私有仓库内的 `subscriptions/top-journals-recipients.json` 使用 `{"enabled": false, "recipients": []}`。请管理员从确认获准的成员名单填写邮箱或一个已确认的课题组邮件列表地址，并只在实际接收范围确认后打开开关。不要从个人订阅推断群发许可。实际发送时以工作流签出的配置和 `main` 的最新配置交集为准，SMTP 登录后、写入发信占位前再读一次最新许可；合并名单后无需每日审批。每份邮件单独发送，不共享 To/Cc。
+- 三刊自动沿用现有的个人订阅收件名单：已启用的所有者订阅和已明确批准且启用的成员订阅自动加入，不维护另一份名单。不从未批准或停用的配置里提取地址。发送前由 GitHub 按最新的 `main` 复核个人订阅指纹、启用状态和授权；SMTP 登录后、写入发信占位前再复核一次。每份邮件单独发送，不共享 To/Cc。
 - 审核通过的摘要必须与当天证据包的 SHA 和每个 DOI 完全匹配；空包、摘要未就绪、许可关闭或收件名单为空均不发信。每个收件地址在独立三刊账本上占位，所有状态变更用 SHA 比对；占位结果不确定则不发送，SMTP 接收结果不确定则不重发。已占位 DOI 不进入后续三刊期次，个人日报历史不受影响。新增名单不会自动补发旧期。
-- CLI：`python cloud/github_top_journals.py validate`（配置校验），`collect`（需要现有 OpenAlex 凭证），`preview`（预览，默认写 `top-journals-preview.eml`，无 SMTP），`send`（受工作流和上述收件授权保护）。证据包与摘要分别在状态分支的 `automation-state/top-journals/packets/` 与 `automation-state/top-journals/summaries/`。
+- CLI：`python cloud/github_top_journals.py validate`（现有收件名单校验），`collect`（需要现有 OpenAlex 凭证），`preview`（预览，默认写 `top-journals-preview.eml`，无 SMTP），`send`（受工作流和上述收件授权保护）。证据包与摘要分别在状态分支的 `automation-state/top-journals/packets/` 与 `automation-state/top-journals/summaries/`。
 
 来源接口：[OpenAlex 过滤接口](https://help.openalex.org/api/filtering/)。
