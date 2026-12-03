@@ -230,10 +230,15 @@ class PersonalSubscriptions(unittest.TestCase):
     def test_scheduled_owner_entrypoint_never_sends_to_other_profiles(self):
         owner = self.profile("test", runner.RECIPIENT)
         other = self.profile("other", "other@example.invalid")
+        store = State()
         with patch.object(runner, "load_subscriptions", return_value={"test": owner, "other": other}), \
-             patch.object(runner, "State", return_value=State()), patch.object(runner, "delivery") as send, \
+             patch.object(runner, "State", return_value=store), patch.object(runner, "delivery") as send, \
+             patch.object(store, "still_authorized", return_value=True, create=True) as check, \
              patch("sys.argv", ["github_digest.py", "send", "--owner-only"]):
             runner.main()
+            check.assert_called_once_with(owner, allow_owner=True)
+            check.return_value = False
+            runner.main()  # Revocation on main must not send even if checkout still allows it.
         self.assertEqual(send.call_count, 1)
         self.assertEqual(send.call_args.kwargs["member"], owner)
         self.assertTrue(send.call_args.args[0].use_existing_ledger)
