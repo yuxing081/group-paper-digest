@@ -2,7 +2,7 @@
   "by_recipient": {
     "05576923706339fb21ad4fb7ba4c19fe5dba2c34eb7e930e9e3d2d5c96c4ac0a": {
       "2026-12-03": {
-        "status": "sending",
+        "status": "sent",
         "dois": [
           "10.1016/j.cell.2026.11.004"
         ],
