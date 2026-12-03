@@ -111,7 +111,7 @@ def _crossref_paper(item: dict) -> PaperCandidate:
     )
 
 
-def fetch_crossref(*, client, since: datetime, until: datetime, issn: str = "", keywords: tuple = (), mailto: str = "", max_pages: int = 20, publication_since: datetime | None = None) -> FetchResult:
+def fetch_crossref(*, client, since: datetime, until: datetime, issn: str = "", keywords: tuple = (), mailto: str = "", max_pages: int = 20, publication_since: datetime | None = None, historical: bool = False) -> FetchResult:
     endpoint = f"https://api.crossref.org/journals/{normalize_issn(issn).replace('-', '')}/works" if normalize_issn(issn) else "https://api.crossref.org/works"
     cursor = "*"
     papers: list[PaperCandidate] = []
@@ -120,8 +120,11 @@ def fetch_crossref(*, client, since: datetime, until: datetime, issn: str = "", 
     # Historical metadata can be reindexed in bulk. Limit the daily business
     # window independently of the index checkpoint, so archive updates do not
     # exhaust the page budget ahead of eligible new papers.
-    filters = [f"from-index-date:{_iso_date(since)}", f"until-index-date:{_iso_date(until)}",
-               f"until-pub-date:{_iso_date(until)}", "type:journal-article"]
+    filters = [f"until-pub-date:{_iso_date(until)}", "type:journal-article"]
+    if not historical:
+        filters[:0] = [f"from-index-date:{_iso_date(since)}", f"until-index-date:{_iso_date(until)}"]
+    elif publication_since is None:
+        publication_since = since
     if publication_since is not None:
         filters.append(f"from-pub-date:{_iso_date(publication_since)}")
     # Crossref rejects publication sorting together with cursor pagination.
