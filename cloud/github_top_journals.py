@@ -1,4 +1,4 @@
-"""Independent, explicitly opted-in Nature / Science / Cell edition. No topic filters."""
+"""Independent Nature / Science / Cell edition for authorized personal subscribers."""
 import argparse
 from datetime import date, datetime, timedelta
 from email.message import EmailMessage
@@ -12,17 +12,15 @@ import re
 import smtplib
 import ssl
 import sys
-from urllib.error import HTTPError
 from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
 
 if __package__:
-    from .github_digest import DOI, ROOT, ZONE, State, unique_fields
+    from .github_digest import DOI, RECIPIENT, ROOT, ZONE, State, is_approved, load_subscriptions, versioned_approvals
 else:
-    from github_digest import DOI, ROOT, ZONE, State, unique_fields
+    from github_digest import DOI, RECIPIENT, ROOT, ZONE, State, is_approved, load_subscriptions, versioned_approvals
 
 PREFIX = "top-journals/"
-CONFIG = "subscriptions/top-journals-recipients.json"
 JOURNALS = {
     "Nature": (("0028-0836", "1476-4687"), "10.1038/s41586-"),
     "Science": (("0036-8075", "1095-9203"), "10.1126/science."),
@@ -41,7 +39,6 @@ REJECT_TITLE = re.compile(
 REJECT_TYPE = re.compile(
     r"\b(?:review|editorial|comment(?:ary)?|erratum|corrigendum|"
     r"correction|retraction|news|perspective|obituary|preprint|book)\b", re.I)
-EMAIL = re.compile(r"[a-z0-9.!#$%&'*+/=?^_\x60{|}~-]+@[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?\.[a-z]{2,63}", re.I)
 HEX_SHA = re.compile(r"[0-9a-f]{40}")
 
 
@@ -170,36 +167,12 @@ def explanations(data, packet_sha, day, expected):
     return result
 
 
-def approved(raw):
-    config = json.loads(raw, object_pairs_hook=unique_fields)
-    if not isinstance(config, dict) or set(config) != {"enabled", "recipients"} or type(config["enabled"]) is not bool:
-        raise ValueError("invalid journal approval config")
-    values = config["recipients"]
-    if not isinstance(values, list) or len(values) > 50:
-        raise ValueError("invalid journal recipient list")
-    if any(not isinstance(x, str) or not EMAIL.fullmatch(x) or ".." in x or len(x) > 254 for x in values):
-        raise ValueError("invalid journal email")
-    emails = {x.lower() for x in values}
-    if len(emails) != len(values):
-        raise ValueError("duplicate journal recipient")
-    return emails if config["enabled"] else set()
-
-
-def approved_local():
-    return approved((ROOT / CONFIG).read_text(encoding="utf-8"))
-
-
-def approved_current(state):
-    url = f"https://api.github.com/repos/{state.repo}/contents/{CONFIG}?ref=main"
-    req = Request(url, headers={"Authorization": f"Bearer {state.token}",
-                               "Accept": "application/vnd.github.raw+json"})
-    try:
-        with urlopen(req, timeout=22) as f:
-            return approved(f.read().decode("utf-8"))
-    except HTTPError as exc:
-        if exc.code == 404:
-            return set()
-        raise
+def approved_profiles():
+    """Use exactly the existing approved, enabled named subscriptions."""
+    profiles = load_subscriptions(ROOT / "subscriptions" / "members")
+    approvals = versioned_approvals()
+    return [p for p in profiles.values()
+            if is_approved(p, approvals) or (p.email == RECIPIENT and p.email_enabled)]
 
 
 def ledger_snapshot(state):
@@ -273,7 +246,8 @@ def email_message(rows, detail, day, sender, recipient):
     return msg
 
 
-def deliver_one(state, day, rows, detail, packet_sha, summary_sha, recipient):
+def deliver_one(state, day, rows, detail, packet_sha, summary_sha, profile):
+    recipient = profile.email
     key = sha256(recipient.encode("ascii")).hexdigest()
     ledger, ledger_sha = ledger_snapshot(state)
     days = ledger["by_recipient"].setdefault(key, {})
@@ -282,6 +256,8 @@ def deliver_one(state, day, rows, detail, packet_sha, summary_sha, recipient):
     blocked = {d for b in days.values() for d in b["dois"]}
     rows = {d: row for d, row in rows.items() if d not in blocked}
     if not rows:
+        return False
+    if not state.still_authorized(profile, allow_owner=True):
         return False
     required = ("SMTP_HOST", "SMTP_PORT", "SMTP_USER", "SMTP_PASSWORD", "SMTP_FROM")
     if any(not os.environ.get(k) for k in required):
@@ -298,7 +274,7 @@ def deliver_one(state, day, rows, detail, packet_sha, summary_sha, recipient):
             server.starttls(context=ctx)
         server.login(os.environ["SMTP_USER"], os.environ["SMTP_PASSWORD"])
         # Re-read consent from main immediately before acquiring the send lease.
-        if recipient not in approved_current(state):
+        if not state.still_authorized(profile, allow_owner=True):
             return False
         days[day] = batch = {"status": "sending", "dois": list(rows), "packet_sha": packet_sha,
                              "summary_sha": summary_sha, "message_id": msg["Message-ID"]}
@@ -338,13 +314,13 @@ def delivery(state, day, *, output=None):
         output.write_bytes(email_message(rows, detail, day, "preview@example.invalid",
                                          "recipient@example.invalid").as_bytes())
         return
-    recipients = approved_local() & approved_current(state)
+    profiles = approved_profiles()
     accepted, failures = 0, 0
-    for email in sorted(recipients):
+    for profile in sorted(profiles, key=lambda p: p.member):
         if datetime.now(ZONE).date().isoformat() != day:
             raise RuntimeError("journal send crossed Beijing midnight")
         try:
-            accepted += deliver_one(state, day, rows, detail, packet_sha, summary_sha, email)
+            accepted += deliver_one(state, day, rows, detail, packet_sha, summary_sha, profile)
         except Exception as exc:
             failures += 1
             print(f"::error::Journal delivery stopped for one recipient ({type(exc).__name__}).")
@@ -359,12 +335,9 @@ def main(argv=None):
     parser.add_argument("--output", type=Path, default=Path("top-journals-preview.eml"))
     args = parser.parse_args(argv)
     if args.mode == "validate":
-        approved_local()
+        approved_profiles()
         return
     day = datetime.now(ZONE).date().isoformat()
-    if args.mode == "send" and not approved_local():
-        print("No enabled and approved journal recipients; no mail.")
-        return
     state = State()
     if args.mode == "collect":
         collect(state, day, os.environ.get("OPENALEX_API_KEY", "").strip())
