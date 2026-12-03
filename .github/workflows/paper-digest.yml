@@ -81,13 +81,6 @@ jobs:
           python cloud/github_digest.py collect || owner_status=$?
           python cloud/github_digest.py collect --member all
           exit "${owner_status:-0}"
-      - name: Collect flagship-journal research
-        if: "${{ !cancelled() && (github.event_name == 'schedule' || github.event_name == 'push' || env.STAGE == 'top-journals-collect') }}"
-        env:
-          GH_TOKEN: ${{ github.token }}
-          OPENALEX_API_KEY: ${{ secrets.OPENALEX || secrets.OPENALEX_API_KEY }}
-          CROSSREF_MAILTO: ${{ vars.CROSSREF_MAILTO }}
-        run: python cloud/github_top_journals.py collect
       - name: Render the flagship-journal edition without sending
         if: env.STAGE == 'top-journals-preview'
         env:
@@ -139,6 +132,13 @@ jobs:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
         run: python cloud/github_digest.py send --onboarding-before="$PUSH_BEFORE" --onboarding-after="$PUSH_AFTER"
+      - name: Collect flagship-journal research
+        if: "${{ !cancelled() && (github.event_name == 'schedule' || github.event_name == 'push' || env.STAGE == 'top-journals-collect') }}"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX || secrets.OPENALEX_API_KEY }}
+          CROSSREF_MAILTO: ${{ vars.CROSSREF_MAILTO }}
+        run: python cloud/github_top_journals.py collect
       - name: Send daily digests to individually opted-in members
         if: "!cancelled() && (github.event_name == 'repository_dispatch' || github.event_name == 'schedule') && vars.DIGEST_OWNER_PAUSE != 'yes' && github.ref_name == github.event.repository.default_branch"
         env:
