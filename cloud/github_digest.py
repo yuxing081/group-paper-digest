@@ -174,8 +174,6 @@ def collect(state, day, member=None):
     with tempfile.TemporaryDirectory() as td:
         staging = Path(td)
         (staging / "sent-ledger.json").write_text(json.dumps(blocked), encoding="utf-8")
-        # Rotate the first direction deterministically by the Beijing calendar date.
-        start = (datetime.fromisoformat(day).date().toordinal() % 4)
         source = ROOT / "当前脚本"
         providers = active_providers(os.environ)
         print("Requested sources:", ", ".join(providers), flush=True)
@@ -184,7 +182,6 @@ def collect(state, day, member=None):
                                  "--providers", *providers],
                                 cwd=source, check=True, capture_output=True, text=True, timeout=240 if member else None,
                                 env={**os.environ, "ASSISTANT_DAILY_STATE_DIR": td,
-                                     "DIGEST_DIRECTION_START": str(start),
                                      "DIGEST_MEMBER_FILTER": json.dumps(filters) if member else ""})
         info = json.loads(result.stdout)
         packet = json.loads(Path(info["packet_path"]).read_text(encoding="utf-8"))
@@ -203,8 +200,11 @@ def collect(state, day, member=None):
     coverage["providers"] = providers
     coverage["metadata_only"] = len(packet.get("metadata_only", []))
     print("Collection coverage:", json.dumps(coverage), flush=True)
+    ranked = stats.get("ranked_before_dedup")
+    if type(ranked) is int and len(clean["items"]) <= ranked <= 3:
+        coverage["ranked_before_dedup"] = ranked
     clean["coverage"] = coverage
-    if not clean["items"] and coverage["incomplete_or_failed"]:
+    if not clean["items"] and coverage["incomplete_or_failed"] and not coverage.get("ranked_before_dedup"):
         raise RuntimeError("incomplete collection with no eligible evidence; leave date open for retry")
     state.put(f"packets/{day}.json", clean)
     print(f"Published packet: {len(clean['items'])} eligible items. Coverage: {coverage}.")
