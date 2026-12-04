@@ -1,0 +1,28 @@
+{
+  "kind": "assistant_top_journals_packet",
+  "date": "2026-12-05",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1038/s41586-026-11286-w",
+      "title": "Dopamine reward transients calibrate movement timing via next-trial updates",
+      "journal": "Nature",
+      "abstract": "Dopamine neurons have seemingly distinct roles in reinforcement1-3, motivation4,5 and movement6,7, and dopamine-modulating therapies relieve symptoms across a puzzling spectrum of neurological and psychiatric symptoms8. Yet, the relationship among these roles is unclear. Here we show that the tripartite functions of dopamine in mice are causally linked by a process in which phasic striatal dopamine rapidly and persistently recalibrates the propensity to move, a measure of vigour. Using a self-timed movement task, we found that single exposures to dopamine-reward transients (both endogenous and exogenously induced) exerted next-trial updates to movement timing in an unexpected manner. Rather than reinforce specific movement times, dopamine transients quantitatively changed movement timing on the next trial, 10-60 s later, with larger transients leading to earlier movements (and smaller to later), consistent with a stochastic search process that calibrates the frequency of movement. Both abrupt and gradual changes in external and internal contingencies-such as timing criterion, reward content and satiety state-caused changes in the amplitude of dopamine transients that causally altered movement timing. The rapidity and bidirectionality of the next-trial effects are difficult to reconcile with gradual synaptic plasticity, and instead point to more flexible cellular mechanisms, such as dopamine-dependent modulation of neuronal excitability. Our findings shed light on how natural reinforcement, as well as dopamine-related disorders such as Parkinson's disease, could affect behavioural vigour.",
+      "publication_date": "2026-12-02",
+      "evidence_source": "OpenAlex abstract"
+    },
+    {
+      "doi": "10.1126/science.adp0865",
+      "title": "Mars’ dynamic habitability, past and present",
+      "journal": "Science",
+      "abstract": "For at least 2 billion years after its formation, Mars episodically hosted rivers, lakes, groundwater, and hydrothermal activity. Today, Mars has water ice, signs of geologically recent transient surface meltwater, and potentially aquifers. We review the dynamic habitability of Mars, which derives from large obliquity variations that, along with stochastic events such as impacts and volcanism, cause changes in climate over 10 4 - to 10 6 -year intervals. Episodic clement temperatures and substantial surface water made early Mars’ surface intermittently habitable. Such conditions might exist today in localized niches, but the loss of volatiles to space and the crust has diminished surface habitability. The subsurface is potentially habitable for longer durations. In situ data, analysis of returned samples, and searches for life are required to fully understand Mars’ evolution.",
+      "publication_date": "2026-12-03",
+      "evidence_source": "OpenAlex abstract"
+    }
+  ],
+  "coverage": {
+    "Nature": "queried",
+    "Science": "queried",
+    "Cell": "queried"
+  }
+}
