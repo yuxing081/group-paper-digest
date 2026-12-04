@@ -1,0 +1,32 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2026-12-04",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1038/s41586-025-09099-4",
+      "title": "Energy–speed relationship of quantum particles challenges Bohmian mechanics",
+      "journal": "Nature",
+      "publication_label": "2025-07-02",
+      "published_at": "2025-07-02",
+      "abstract": "Classical mechanics characterizes the kinetic energy of a particle, the energy it holds due to its motion, as consistently positive. By contrast, quantum mechanics describes the motion of particles using wave functions, in which regions of negative local kinetic energy can emerge1. This phenomenon occurs when the amplitude of the wave function experiences notable decay, typically associated with quantum tunnelling. Here, we investigate the quantum mechanical motion of particles in a system of two coupled waveguides, in which the population transfer between the waveguides acts as a clock, allowing particle speeds along the waveguide axis to be determined. By applying this scheme to exponentially decaying quantum states at a reflective potential step, we determine an energy-speed relationship for particles with negative local kinetic energy. We find that the smaller the energy of the particles-in other words, the more negative the local kinetic energy-the higher the measured speed inside the potential step. Our findings contribute to the ongoing tunnelling time debate2-6 and can be viewed as a test of Bohmian trajectories in quantum mechanics7-9. Regarding the latter, we find that the measured energy-speed relationship does not align with the particle dynamics postulated by the guiding equation in Bohmian mechanics.",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：Particle dynamics",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1038/s41586-025-09099-4",
+      "sources": [
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "fdbb1740c91698bd2cc897f29851b1e0897efe1482d61bb2f7553f1ec1f6a3a5",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 2,
+    "ranked_before_dedup": 1
+  }
+}
