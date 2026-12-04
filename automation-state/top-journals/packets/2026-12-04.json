@@ -1,0 +1,28 @@
+{
+  "kind": "assistant_top_journals_packet",
+  "date": "2026-12-04",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1038/s41586-026-11193-0",
+      "title": "The dynamic genomic prehistory of glacial western Europe",
+      "journal": "Nature",
+      "abstract": "Southwestern Europe has long been seen as the exemplar of a glacial refugium where humans have continuously survived climatic challenges 1. Consequently, the rich archaeological record of southwestern France is key to understanding European population dynamics in the Upper Palaeolithic. Here we present a genomic transect (23–13 thousand years (kyr) bp) that shows the persistence of a Franco-Iberian glacial refugium legacy, but one that is punctuated by pulses of non-local ancestry. The earliest, Badegoulian 2, genome contains unexpected Ancient North Eurasian ancestry of Siberian origin during the Last Glacial Maximum and separately provides the earliest evidence of Balko-Italian refugium ancestry. This three-way mix subsequently disappears. However, persistent Franco-Iberian ancestry is later perturbed by two separate influxes of Balko-Italian ancestry, each of which coincides with climate upturns—one during the Middle Magdalenian (around 19.2 kyr bp) and another at around 14.2 kyr bp that was part of a major population turnover at the end of the Upper Palaeolithic. These transient admixtures speak to the long-distance connectivity but ultimate fragility of human populations in glacial Europe. A higher level of Neanderthal ancestry persists in genomes with Franco-Iberian ancestry, suggesting that this refugium avoided a dilution of archaic heritage that affected other ancient Eurasian populations.",
+      "publication_date": "2026-12-02",
+      "evidence_source": "OpenAlex abstract"
+    },
+    {
+      "doi": "10.1016/j.cell.2026.11.005",
+      "title": "Structural basis for broad recognition specificity of an Arabidopsis immune receptor",
+      "journal": "Cell",
+      "abstract": "Plant nucleotide-binding leucine-rich repeat (NLR) immune receptors recognize specific pathogen effectors and activate defense responses. The Arabidopsis NLR WRR4A (white rust resistance 4) defies this paradigm by recognizing multiple sequence-divergent effectors from Albugo candida , conferring resistance to multiple pathogen races. Despite minimal sequence similarity, these effectors share a conserved N-terminal ferredoxin-like fold. Cryo-electron microscopy (cryo-EM) structures of WRR4A resistosomes assembled with two sequence-distinct effectors, together with AlphaFold modeling and functional analyses, reveal a backbone-based recognition mechanism: WRR4A engages structurally conserved backbone features of the effectors in a mostly side-chain-independent manner, enabling recognition of diverse effectors with similar structures. These insights guided the successful engineering of WRR4A with altered recognition specificity. In addition, analysis of the monomeric WRR4A resting state supports a distinct domain arrangement characteristic of C-terminal jelly roll/Ig-like domain (C-JID)-containing Toll/interleukin-1 receptor/resistance protein (TIR)-NLRs and informs their activation mechanism. This work provides insights into NLR-mediated broad-spectrum recognition and the potential for structure-informed engineering of improved crop resistance.",
+      "publication_date": "2026-12-01",
+      "evidence_source": "OpenAlex abstract"
+    }
+  ],
+  "coverage": {
+    "Nature": "queried",
+    "Science": "queried",
+    "Cell": "queried"
+  }
+}
