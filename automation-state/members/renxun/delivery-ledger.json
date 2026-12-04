@@ -21,6 +21,17 @@
       "packet_sha": "357019441703b175f2863b0d0e0cbe7a27356288",
       "summary_sha": "b1b98f7fd82e025f4c80d163149792ac2a45a2ec",
       "message_id": "<179626850214.2129.17608802470885090692@group-paper-digest.local>"
+    },
+    "2026-12-04": {
+      "status": "sending",
+      "dois": [
+        "10.5281/zenodo.24466956",
+        "10.1162/coli.a.652",
+        "10.1007/s10579-026-09955-3"
+      ],
+      "packet_sha": "79ebd0c1e30ad835865706a8e142903d0e2dc839",
+      "summary_sha": "c292d03a95e800e5b0bdb1fec17f125660b026ac",
+      "message_id": "<179636574024.2121.4918599424749111486@group-paper-digest.local>"
     }
   }
 }
