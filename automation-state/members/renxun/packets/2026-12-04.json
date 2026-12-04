@@ -1,0 +1,62 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2026-12-04",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.5281/zenodo.24466956",
+      "title": "Deanonymization With LLM",
+      "journal": "Zenodo (CERN European Organization for Nuclear Research)",
+      "publication_label": "2026-11-23",
+      "published_at": "2026-11-23",
+      "abstract": "This document presents a Proof of Concept (PoC) for an LLM-assisted deanonymization system that combines persona fingerprinting, vector similarity search, and forensic linguistic analysis. It evaluates six model combinations across same-topic and different-topic scenarios to assess authorship attribution and generate structured, evidence-based forensic reports.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：LLM",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.5281/zenodo.24466956",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1162/coli.a.652",
+      "title": "What is the Role of Small Models in the LLM Era: A Survey",
+      "journal": "Computational Linguistics",
+      "publication_label": "2026-11-21",
+      "published_at": "2026-11-21",
+      "abstract": "Large Language Models (LLMs) have demonstrated remarkable capabilities in various reasoning tasks, which leads to the development of increasingly large models. However, scaling up model sizes results in significantly higher computational costs and energy consumption, which makes these models impractical for academic researchers and businesses with limited resources. At the same time, Small Models (SMs) are frequently used in practical settings, although their significance is currently underestimated. This raises important questions about the role of SMs in the era of LLMs, a topic that has received limited attention in prior surveys. In this work, we systematically examine the relationship between LLMs and SMs from two key perspectives: Collaboration and Competition ( or Complementarity ). We hope this survey provides valuable insights for practitioners, fostering a deeper understanding of the contribution of small models and promoting more efficient use of computational resources. Code and additional resources for this survey are available at: https://github.com/tigerchen52/awesome_role_of_small_models.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：LLM",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1162/coli.a.652",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1007/s10579-026-09955-3",
+      "title": "Evaluating LLMs on Italian through multi-prompt: the Evalita-LLM benchmark",
+      "journal": "Language Resources and Evaluation",
+      "publication_label": "2026-11-09",
+      "published_at": "2026-11-09",
+      "abstract": "We present Evalita-LLM, a novel benchmark designed to evaluate Large Language Models (LLMs) on Italian tasks. The key innovation of Evalita-LLM is the use of multiple prompts for each task, which mitigates the model’s sensitivity to specific prompt formulations and ensures a robust and objective performance assessment. We propose an iterative methodology for selecting and validating multiple prompts, and metrics that capture both high performance and stability of a prompt given a set of LLMs. The resulting Evalita-LLM multi-prompt benchmark is based on ten native Italian tasks, eliminating translation issues and potential cultural biases. It includes a mix of multiple-choice and generative tasks, enabling more natural interactions with LLMs. We report experimental results from the benchmark’s development phase, along with performance statistics for several state-of-the-art LLMs. Evalita-LLM is publicly available with a leaderboard hosted on Hugging Face to support transparent evaluation and comparison of LLMs.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：LLM",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1007/s10579-026-09955-3",
+      "sources": [
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "be2e20a244de0413a13906e269e08f30e3d659d25d6a5ab1152e58e0e93e89dc",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10,
+    "ranked_before_dedup": 3
+  }
+}
