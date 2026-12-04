@@ -30,6 +30,16 @@
         "packet_sha": "ce6535c64141a1b4179f3becfff25572e0ed41ac",
         "summary_sha": "d63cbb6950874e5701bebd3c61c170c2fa951bc5",
         "message_id": "<179626853616.2118.9788807670945077759@group-paper-digest.local>"
+      },
+      "2026-12-04": {
+        "status": "sending",
+        "dois": [
+          "10.1038/s41586-026-11193-0",
+          "10.1016/j.cell.2026.11.005"
+        ],
+        "packet_sha": "27fafc646e543af7549bab07a6f0d210d9a92e2c",
+        "summary_sha": "cbf434fda98f7fd8af31b95b89e0c75220c4dadc",
+        "message_id": "<179636576060.2229.11027137325386875053@group-paper-digest.local>"
       }
     }
   }
