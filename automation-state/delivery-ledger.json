@@ -8,6 +8,15 @@
       "packet_sha": "0a434f6314cd92b2cc13b64c55d69f0cda417403",
       "summary_sha": "c32793bd0866cbf18f40f6229e0edb61978ba057",
       "message_id": "<179609980662.2288.16730103084741611833@group-paper-digest.local>"
+    },
+    "2026-12-04": {
+      "status": "sending",
+      "dois": [
+        "10.1038/s41586-025-09099-4"
+      ],
+      "packet_sha": "dca0c3b8dfd0bbe8961f6fc09210be3bab3e59f9",
+      "summary_sha": "bca0da04cea4346c62bffb333e6bfc27651cd9c0",
+      "message_id": "<179636573418.1979.8178285835727702403@group-paper-digest.local>"
     }
   }
 }
