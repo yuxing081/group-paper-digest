@@ -52,7 +52,7 @@
         "message_id": "<179636576060.2229.11027137325386875053@group-paper-digest.local>"
       },
       "2026-12-05": {
-        "status": "sending",
+        "status": "sent",
         "dois": [
           "10.1038/s41586-026-11286-w",
           "10.1126/science.adp0865"
