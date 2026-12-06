@@ -1,0 +1,36 @@
+{
+  "kind": "assistant_top_journals_packet",
+  "date": "2026-12-06",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1038/s41586-026-11310-z",
+      "title": "Generation and measurement of rarefaction shock waves in dense vapours",
+      "journal": "Nature",
+      "abstract": "Gas dynamics is a mature science, yet some of its questions still remain unanswered. In 1942, Hans Bethe treated the general theory of shock waves1. In 1946, Yakov Zel'dovich independently addressed the same subject2,3. Both highlighted that rarefaction shock waves may form in fluids featuring large heat capacity, in thermodynamic states close to the vapour-liquid critical point. This is impossible for any other fluid, including air or steam. In the 1970s, Philip Thompson refined the theory and initiated the systematic study of nonclassical gas dynamics4,5, but experimental evidence remained elusive. Here we document the discovery of rarefaction shock waves, and therefore of nonclassical gas dynamics, through experiments with a special Ludwieg tube filled with the dense vapour of siloxane D6, a light silicone oil, at high temperature and pressure. The pressure discontinuity was measured, and the shock-wave speed is supersonic, as prescribed by theory. Experimental results are repeatable and comply with several theoretical requirements. Rarefaction shock waves may be exploited in industrial processes, such as the production of micro-particles using the organic fluid as solvent6,7, and the design of shock-less micro organic Rankine cycle turbines and of turbo expanders for large industrial heat pumps8-10. This knowledge also substantiates studies about astrophysical plasmas11,12, and is the cornerstone for future experimental investigations on other nonclassical phenomena, such as compression fans, mixed-wave fields, effects on boundary layers, and unconventional mixed waves in vapour-liquid flows13.",
+      "publication_date": "2026-12-02",
+      "evidence_source": "OpenAlex abstract"
+    },
+    {
+      "doi": "10.1126/science.adz8341",
+      "title": "A trove of antiviral TRIM family E3 ligases in reptiles",
+      "journal": "Science",
+      "abstract": "Scaled reptiles (squamates) naturally encounter orthoflaviviruses and in some cases robustly resist infection. To identify antiviral defenses encoded in reptile genomes, we screened a green iguana complementary DNA library and discovered a reptilian tripartite motif (TRIM)-family E3 ubiquitin ligase that reduces dengue virus replication ~10,000-fold in human cells. Experimental evolution identified the orthoflavivirus capsid as a key determinant of harbingerTRIM-mediated restriction, revealing a convergence of TRIMs on viral capsids as targets during viral infections. HarbingerTRIM is situated near an endogenized Harbinger transposon in various copy numbers in squamate genomes. Analysis of a sampling of reptile harbingerTRIM variants revealed distinct antiviral properties, highlighting the immune diversity present in nonmammal animal genomes as a largely untapped reservoir of antiviral defenses.",
+      "publication_date": "2026-12-03",
+      "evidence_source": "OpenAlex abstract"
+    },
+    {
+      "doi": "10.1016/j.cell.2026.11.010",
+      "title": "Pedigree T2T genomes reveal stability and epigenetic plasticity of human centromeres",
+      "journal": "Cell",
+      "abstract": "Centromeres are essential chromosome components yet remain poorly understood due to their highly repetitive sequence architecture. Using fully-phased telomere-to-telomere diploid assemblies from a three-generation pedigree integrated with long-read epigenomes from matched peripheral blood mononuclear cells, induced pluripotent stem cells, and neural progenitor cells, we generate allele-resolved single basepair resolution maps of centromere genetic and epigenetic dynamics across inheritance, reprogramming, and differentiation. We show that centromeric dip regions (CDRs), which define the functional core of centromeres, are positionally stable across generations and cell-fate transitions. In contrast, CDR epigenetic architecture is highly dynamic. Reprogramming markedly attenuates CDR hypomethylation, which is partially restored during differentiation in parallel with global hypomethylation of active alpha-satellite arrays and coordinated changes in nucleosome organization and protein occupancy. Centromeric remodeling is insulated from X-chromosome status, including Xa, Xi, and erosion. Finally, de novo mutations arising during reprogramming are enriched in centromeric regions but depleted within functional centromeric cores.",
+      "publication_date": "2026-12-01",
+      "evidence_source": "OpenAlex abstract"
+    }
+  ],
+  "coverage": {
+    "Nature": "queried",
+    "Science": "queried",
+    "Cell": "queried"
+  }
+}
