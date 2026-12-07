@@ -32,6 +32,17 @@
       "packet_sha": "79ebd0c1e30ad835865706a8e142903d0e2dc839",
       "summary_sha": "c292d03a95e800e5b0bdb1fec17f125660b026ac",
       "message_id": "<179636574024.2121.4918599424749111486@group-paper-digest.local>"
+    },
+    "2026-12-07": {
+      "status": "sending",
+      "dois": [
+        "10.1145/3856301",
+        "10.1145/3849809",
+        "10.5194/isprs-annals-xii-4-w2-2026-73-2026"
+      ],
+      "packet_sha": "2bbf29104ea3abfce43b20e7457caaec6d194149",
+      "summary_sha": "3b720229fd808419091374ad11f1507b86845ad6",
+      "message_id": "<179663923744.2210.9909106969195229265@group-paper-digest.local>"
     }
   }
 }
