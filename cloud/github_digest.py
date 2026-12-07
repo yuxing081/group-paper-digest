@@ -202,7 +202,10 @@ def collect(state, day, member=None):
     print("Collection coverage:", json.dumps(coverage), flush=True)
     clean["coverage"] = coverage
     if not clean["items"] and coverage["incomplete_or_failed"]:
-        raise RuntimeError("incomplete collection with no unseen eligible evidence; leave date open for retry")
+        if stats.get("failed_sources"):
+            raise RuntimeError("source failure with no unseen eligible evidence; leave date open for retry")
+        print("Collection coverage incomplete; no unseen eligible evidence yet. Leaving date open for retry.")
+        return
     state.put(f"packets/{day}.json", clean)
     print(f"Published packet: {len(clean['items'])} eligible items. Coverage: {coverage}.")
 
