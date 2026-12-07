@@ -57,6 +57,9 @@ with tempfile.TemporaryDirectory() as tmp:
         packet = json.loads(Path(result["packet_path"]).read_text())
         expected = ["10.9999/third-boundary", "10.9999/fourth-newer", "10.9999/fifth-unseen"]
         assert [item["doi"] for item in packet["items"]] == expected, packet
+        # A scheduled run creates a fresh profile. Reset it but keep the same paper fixtures.
+        from django.contrib.auth import get_user_model
+        get_user_model().objects.get(username="assistant-member").delete()
         # Second issue with unchanged literature: the next unseen row must win.
         ledger_path = Path(tmp, "sent-ledger.json")
         ledger = json.loads(ledger_path.read_text())
