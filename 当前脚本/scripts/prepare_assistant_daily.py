@@ -252,8 +252,8 @@ def dated_within(paper, oldest: date, today: date):
     return oldest <= start <= end <= today, start, "出版日期仅精确到" + ("月份" if precision == "month" else "年份")
 
 
-def candidate_records(*, user, now: datetime) -> list[dict]:
-    """Compute relevance from the actual title, abstract and journal for this subscription."""
+def candidate_records(*, user, now: datetime, blocked_dois: set[str]) -> list[dict]:
+    """Score only unseen papers against this subscription's title, abstract and journal criteria."""
     from digest.domain import normalize_doi
     from digest.matching import match_subscription
     from digest.models import Paper
@@ -271,7 +271,7 @@ def candidate_records(*, user, now: datetime) -> list[dict]:
         if paper.metadata.get("is_demo"):
             continue
         doi = normalize_doi(paper.doi or "")
-        if not re.fullmatch(r"10\.\d{4,9}/[^\s]+", doi):
+        if doi in blocked_dois or not re.fullmatch(r"10\.\d{4,9}/[^\s]+", doi):
             continue
         accepted_date, rank_date, date_note = dated_within(paper, oldest, today)
         if not accepted_date:
@@ -293,15 +293,21 @@ def candidate_records(*, user, now: datetime) -> list[dict]:
     return sorted(records.values(), key=lambda row: (-row["score"], -row["rank_date"].toordinal(), row["doi"]))
 
 
-def shortlist(records: list[dict], ledger: dict, limit: int) -> list[dict]:
-    """Pick the relevance leaders first, then deduplicate without promoting lower ranks."""
-    eligible = [row for row in records if row["paper"].abstract and row["paper"].abstract.strip()]
-    used = set(ledger["sent_dois"]) | set(ledger["uncertain_dois"])
+def shortlist(records: list[dict], blocked_dois: set[str], limit: int) -> list[dict]:
+    """Take up to the cap from the unique, abstract-backed, unseen ranked rows."""
+    cap = min(limit, DAILY_CAP)
+    if cap <= 0:
+        return []
+    used = set(blocked_dois)
     selected = []
-    for row in eligible[:min(limit, DAILY_CAP)]:
-        if row["doi"] not in used:
-            used.add(row["doi"])
-            selected.append(row)
+    for row in records:
+        abstract = row["paper"].abstract
+        if row["doi"] in used or not (abstract and abstract.strip()):
+            continue
+        used.add(row["doi"])
+        selected.append(row)
+        if len(selected) == cap:
+            break
     return selected
 
 
@@ -371,6 +377,7 @@ def run(argv: list[str] | None = None) -> dict:
     daily_cap = member["max_papers"] if member else DAILY_CAP
     now = local_now()
     ledger = read_ledger(state_dir)
+    blocked_dois = set(ledger["sent_dois"]) | set(ledger["uncertain_dois"])
     collection = {"offline": True, "created": 0, "updated": 0, "requests": 0}
     profile = user.research_profile
     paused = not user.is_active or not profile.daily_enabled
@@ -378,17 +385,16 @@ def run(argv: list[str] | None = None) -> dict:
         historical_since = datetime.combine(lookback_start(now.date()), datetime.min.time(), tzinfo=now.tzinfo)
         collection = collect_papers(now=now, allowed_providers=args.providers, historical_since=historical_since)
 
-    records = [] if paused else candidate_records(user=user, now=now)
+    records = [] if paused else candidate_records(user=user, now=now, blocked_dois=blocked_dois)
     # Enrich a bounded set of leading matches, then rescore on the available abstract.
     if not args.offline_export and not paused:
         missing_abstract = [r for r in records if not r["paper"].abstract]
         for record in missing_abstract[:10]:
             ensure_abstract(record["paper"])
         if missing_abstract:
-            records = candidate_records(user=user, now=now)
+            records = candidate_records(user=user, now=now, blocked_dois=blocked_dois)
 
-    collection["ranked_before_dedup"] = min(daily_cap, sum(bool(row["paper"].abstract and row["paper"].abstract.strip()) for row in records))
-    items = [paper_payload(row) for row in shortlist(records, ledger, daily_cap)]
+    items = [paper_payload(row) for row in shortlist(records, blocked_dois, daily_cap)]
     metadata_only = [paper_payload(row) for row in records if not row["paper"].abstract][:10]
     packet_path = write_packet(
         state_dir=state_dir,
