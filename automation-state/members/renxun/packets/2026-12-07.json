@@ -1,0 +1,61 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2026-12-07",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1145/3856301",
+      "title": "From LLMs to MLLMs to Agents: A Survey of Emerging Paradigms in Jailbreak Attacks and Defenses within LLM Ecosystem",
+      "journal": "ACM Transactions on Knowledge Discovery from Data",
+      "publication_label": "2026-10-29",
+      "published_at": "2026-10-29",
+      "abstract": "Large language models (LLMs) are rapidly evolving from single-modal systems to multimodal LLMs and intelligent agents, expanding their capabilities while introducing new security risks. This paper presents a systematic survey of the complexity of jailbreak attacks and defense mechanisms within the expanding LLM ecosystem. We first trace the developmental trajectory from LLMs to MLLMs and Agents, highlighting the core security challenges emerging at each stage. Next, we categorize mainstream jailbreak techniques from the attack impact and attacker permissions perspectives, and provide comprehensive analysis of representative attack methods, related datasets, and evaluation metrics. On the defense side, we organize existing strategies based on response timing and technical approach, offering a structured understanding of their implementation. Furthermore, we identify key limitations in existing surveys, such as insufficient attention to agent-specific security issues, absence of a clear taxonomy for hybrid jailbreak methods, lack of detailed analysis of experimental setups, and outdated coverage of recent advancements. To address these limitations, we provide an updated synthesis of recent work and introduce future research directions in areas such as dataset construction, evaluation framework optimization, and strategy generalization. Our study aims to deepen the understanding of jailbreak mechanisms and promote the development of adaptive defenses for LLMs.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：LLM",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1145/3856301",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1145/3849809",
+      "title": "LLM See, LLM Do: Enhancing Repository-Aware Code Generation in LLMs Through Logical Context and Usage Knowledge",
+      "journal": "ACM Transactions on Software Engineering and Methodology",
+      "publication_label": "2026-10-03",
+      "published_at": "2026-10-03",
+      "abstract": "Large language models (LLMs) have significantly advanced automatic code generation. Although they have demonstrated remarkable ability in writing standalone code, they still struggle with real-world repository-level coding tasks due to the lack of repository-specific knowledge. Existing studies typically employ retrieval-augmented generation (RAG) approaches to retrieve relevant context to guide LLMs’ generation. However, these approaches fail to ensure the logical relevance and the usability of retrieved results, leading to suboptimal code generation. To address this problem, we propose LogiCoder, a novel RAG approach that leverages logical relationships within code repositories to retrieve usage knowledge for LLMs. Specifically, LogiCoder first builds a dependency graph to identify candidate callee functions. By tracing their call relationships, LogiCoder retrieves their usage examples from the entire repository. Then it integrates the most contextually similar ones with semantic search results via re-ranking. These top-ranked examples are eventually incorporated into LLMs’ prompts to enhance their repository awareness during code generation. We apply LogiCoder to five widely-used LLMs and evaluate it on the DevEval benchmark. Experimental results show that on challenging tasks that require cross-file calls, LogiCoder achieves a new state-of-the-art Pass@1 of 44.58%, with relative improvements of up to 27.26% in Pass@1 and 14.71% in Recall@1 over existing baselines. Ablation studies confirm the effectiveness of each component in LogiCoder.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：LLM",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1145/3849809",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.5194/isprs-annals-xii-4-w2-2026-73-2026",
+      "title": "LLM-AQRA: Leveraging LLMs for Efficient Urban Air Quality Research",
+      "journal": "ISPRS annals of the photogrammetry, remote sensing and spatial information sciences",
+      "publication_label": "2026-09-28",
+      "published_at": "2026-09-28",
+      "abstract": "Urban air quality research increasingly relies on integrating heterogeneous data from sources such as monitoring stations, satellite imagery, community sensors, built-environment datasets, and meteorological forecasts. However, researchers often face challenges in discovering, understanding, and integrating these datasets due to inconsistent metadata, mismatched spatial and temporal resolutions, diverse formats, and varying semantics. Moreover, effective use of air quality analytical models typically requires specialized expertise to interpret model requirements and identify suitable input datasets, leading to labor-intensive, inefficient workflows. This paper introduces LLM-AQRA, a prototype Large Language Model (LLM)-driven Air Quality Research Assistant designed to streamline these processes by automatically generating standard-compliant metadata, extracting model requirements, assessing dataset-model compatibility, and supporting map-based exploration of heterogeneous datasets. Initial user feedback indicates that LLM-AQRA is perceived as useful for dataset understanding and has the potential to reduce manual effort in analytical workflows. Future work will focus on retrieval augmented generation, ontology-guided constraints, expanded domain support, and broader user evaluations to improve reliability and applicability for real-world environmental analysis.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：LLM",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.5194/isprs-annals-xii-4-w2-2026-73-2026",
+      "sources": [
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "be2e20a244de0413a13906e269e08f30e3d659d25d6a5ab1152e58e0e93e89dc",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
