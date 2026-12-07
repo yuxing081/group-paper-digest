@@ -1,0 +1,36 @@
+{
+  "kind": "assistant_top_journals_packet",
+  "date": "2026-12-07",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1038/s41586-026-11316-7",
+      "title": "Consequences of molecularly induced reactive astrogliosis in vivo",
+      "journal": "Nature",
+      "abstract": "Astrocytes are glial cells that, through a complex cell biological response called reactive astrogliosis, are implicated in many human brain disorders1. Astrogliosis alters the functions of astrocytes, but how it contributes to central nervous system (CNS) dysfunction remains unclear. This is because the process invariably occurs alongside an underlying disease, which makes it difficult to disentangle cause and consequence. Here, to isolate the effects of reactive astrogliosis in vivo, we used astrocyte-specific expression of leucine-zipper-bearing kinase, a positive regulator of reactive astrogliosis2-4, in an approach we term molecularly induced reactive astrogliosis (MIRA). Striatal MIRA activated mTOR and STAT3 pathways, altered the phosphoproteome, upregulated GFAP and vimentin, triggered reactive-astrocyte molecular signatures, reconfigured astrocyte cell-cell interactions and led to morphological hypertrophy and physiological changes in astrocytes. Mice with striatal MIRA showed increased neuronal activity and ambulation, and impaired motor performance. Brain-wide MIRA-used as a model of diffuse neuroinflammation-induced further behavioural deficits that were indicative of CNS dysfunction, with accompanying molecular alterations related to heightened neuroimmune signalling, extracellular matrix remodelling and the downregulation of synaptic and metabolic gene programs. The molecular signatures of astrocytes with MIRA overlapped with those seen in human neurodegenerative disorders. In summary, we show that reactive astrogliosis-a process that is common to the pathogenesis of many CNS disorders-is sufficient to drive some molecular and cellular changes, neural circuit dysfunctions and behavioural deficits that accompany disease. The mechanisms uncovered could identify therapeutic strategies and targets for several CNS diseases.",
+      "publication_date": "2026-12-02",
+      "evidence_source": "OpenAlex abstract"
+    },
+    {
+      "doi": "10.1126/science.aeb5120",
+      "title": "Genomic insights into population dynamics at the agropastoral crossroads of East Eurasia",
+      "journal": "Science",
+      "abstract": "Interactions between mobile pastoralists and settled farmers made the Gansu-Qinghai region a major crossroads of East Eurasia. We generated genome-wide data from 369 ancient individuals spanning 3000 years to reconstruct its demographic history. Bronze Age populations were genetically heterogeneous, with a tripartite ancestral structure involving middle Yellow River farmers, Tibetan Plateau highlanders, and Ancient Northeast Asian-related populations. During the Iron Age, nomadic and farming communities followed contrasting demographic trajectories: Nomadic groups incorporated increasing eastern steppe-related ancestry while retaining local Bronze Age ancestry, whereas agricultural populations maintained strong continuity with the middle Yellow River agricultural tradition. Historical populations became increasingly interconnected while retaining signatures of local ancestry. These findings show that ecological frontiers fostered genetically differentiated yet interconnected populations in northern East Asia.",
+      "publication_date": "2026-12-03",
+      "evidence_source": "OpenAlex abstract"
+    },
+    {
+      "doi": "10.1016/j.cell.2026.11.013",
+      "title": "PSTK governs redox-sensitive forms of cell death",
+      "journal": "Cell",
+      "abstract": "Selenium sustains redox homeostasis through selenoprotein synthesis, including glutathione (GSH) peroxidase 4 (GPX4), a guardian against ferroptosis. Although GPX4 inactivation triggers ferroptosis in vitro, tumors often evade it in vivo, suggesting that upstream selenocysteine (Sec) metabolism more broadly governs redox-dependent cell fate. Here, we identify the Sec-biosynthesis enzyme phosphoseryl-tRNA[Ser]Sec kinase (PSTK) as a gatekeeper of two oxidative cell-death pathways. While PSTK deletion induces ferroptosis via GPX4 loss, GSH limitation in PSTK-deficient cells uncovers an alternative oxidative death driven by thioredoxin reductase 1 (TXNRD1) inactivation and characterized by widespread protein S-cysteinylation and terminal features shared with disulfidptosis. Disrupting Sec incorporation recapitulates these redox vulnerabilities in vivo, rendering the kidney particularly susceptible to selenoproteome collapse. Combined PSTK depletion and GSH limitation induce potent tumor regression, a synergy phenocopied by a rationally designed PSTK-targeting compound. Thus, targeting Sec-biosynthesis coordinately impairs redox-regulating selenoenzymes, exposing a vulnerability that ferroptosis-targeted single strategies have failed to exploit.",
+      "publication_date": "2026-12-01",
+      "evidence_source": "OpenAlex abstract"
+    }
+  ],
+  "coverage": {
+    "Nature": "queried",
+    "Science": "queried",
+    "Cell": "queried"
+  }
+}
