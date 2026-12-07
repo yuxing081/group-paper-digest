@@ -45,16 +45,28 @@ with tempfile.TemporaryDirectory() as tmp:
         add("second-uncertain", date(2024, 1, 1), "Particle collision", abstract="A discrete element study.")
         add("third-boundary", date(2021, 12, 3), "Particle collision")
         add("fourth-newer", today, "Granular experiments", abstract="A particle collision study.")
+        add("fifth-unseen", date(2022, 6, 1), "Granular simulations", abstract="A particle collision study.")
+        add("sixth-unseen", date(2022, 1, 1), "Granular impacts", abstract="A particle collision study.")
         add("outside-window", date(2021, 12, 2), "Particle collision and discrete element")
-        add("future", date(2026, 12, 4), "Particle collision and discrete element")
+        add("future", date(2026, 12, 5), "Particle collision and discrete element")
         add("unknown", None, "Particle collision and discrete element")
         Path(tmp, "sent-ledger.json").write_text(json.dumps({
             "sent_dois": ["10.9999/leader-sent"], "uncertain_dois": ["10.9999/second-uncertain"],
         }))
         result = collector.run(["--offline-export"])
         packet = json.loads(Path(result["packet_path"]).read_text())
-        assert packet["collection"]["ranked_before_dedup"] == 3, packet
-        assert [item["doi"] for item in packet["items"]] == ["10.9999/third-boundary"], packet
+        expected = ["10.9999/third-boundary", "10.9999/fourth-newer", "10.9999/fifth-unseen"]
+        assert [item["doi"] for item in packet["items"]] == expected, packet
+        # Second issue with unchanged literature: the next unseen row must win.
+        ledger_path = Path(tmp, "sent-ledger.json")
+        ledger = json.loads(ledger_path.read_text())
+        ledger["sent_dois"].extend(expected)
+        ledger_path.write_text(json.dumps(ledger))
+        collector.local_now = lambda: now.replace(day=4)
+        second = collector.run(["--offline-export"])
+        next_packet = json.loads(Path(second["packet_path"]).read_text())
+        assert [item["doi"] for item in next_packet["items"]] == ["10.9999/sixth-unseen"], next_packet
+        collector.local_now = lambda: now
         assert [(journal.name, terms) for journal, terms in collection_queries(historical=True)] == [
             ("Nature", ("discrete element", "particle collision")),
         ]
