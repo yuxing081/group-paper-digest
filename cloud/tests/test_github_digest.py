@@ -131,13 +131,16 @@ def load(name, path):
 
 
 class Collector(unittest.TestCase):
-    def test_shortlist_then_dedup_does_not_promote_the_fourth_paper(self):
+    def test_dedup_before_cap_fills_from_lower_ranked_unseen_papers(self):
         mod = load("collector", "当前脚本/scripts/prepare_assistant_daily.py")
         rows = [{"paper": SimpleNamespace(abstract="verified"), "doi": f"10.9999/{i}"}
-                for i in range(1, 5)]
-        ledger = {"sent_dois": ["10.9999/1"], "uncertain_dois": ["10.9999/2"]}
-        self.assertEqual(mod.shortlist(rows, ledger, 3), [rows[2]])
-        self.assertEqual(mod.shortlist(rows, ledger, 2), [])
+                for i in range(1, 8)]
+        blocked = {row["doi"] for row in rows[:3]}
+        missing = {"paper": SimpleNamespace(abstract="  "), "doi": "10.9999/missing"}
+        candidates = rows[:4] + [rows[3], missing] + rows[4:]
+        self.assertEqual(mod.shortlist(candidates, blocked, 3), rows[3:6])
+        self.assertEqual(mod.shortlist(candidates, blocked, 2), rows[3:5])
+        self.assertEqual(mod.shortlist(rows[:3], blocked, 3), [])
 
     def test_exact_first_of_month_survives_coarse_reindex(self):
         mod = load("dates", "当前脚本/digest/publication_dates.py")
