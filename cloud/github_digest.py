@@ -200,12 +200,9 @@ def collect(state, day, member=None):
     coverage["providers"] = providers
     coverage["metadata_only"] = len(packet.get("metadata_only", []))
     print("Collection coverage:", json.dumps(coverage), flush=True)
-    ranked = stats.get("ranked_before_dedup")
-    if type(ranked) is int and len(clean["items"]) <= ranked <= 3:
-        coverage["ranked_before_dedup"] = ranked
     clean["coverage"] = coverage
-    if not clean["items"] and coverage["incomplete_or_failed"] and not coverage.get("ranked_before_dedup"):
-        raise RuntimeError("incomplete collection with no eligible evidence; leave date open for retry")
+    if not clean["items"] and coverage["incomplete_or_failed"]:
+        raise RuntimeError("incomplete collection with no unseen eligible evidence; leave date open for retry")
     state.put(f"packets/{day}.json", clean)
     print(f"Published packet: {len(clean['items'])} eligible items. Coverage: {coverage}.")
 
