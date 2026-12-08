@@ -1,0 +1,61 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2026-12-08",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1287/mksc.2024.0983",
+      "title": "Frontiers: Reducing Disparity Between LLMs and Humans: Optimal LLM Sample Calibration",
+      "journal": "Marketing Science",
+      "publication_label": "2026-10-30",
+      "published_at": "2026-10-30",
+      "abstract": "Large language models (LLMs) are increasingly used to measure human preferences and opinions, but their outputs can diverge from human responses. We introduce human mimicry calibration (HuMCal), a post hoc, model-agnostic method that uses aggregate human benchmark data to learn how to combine LLM outputs from different prompts, personas, and model checkpoints. In applications to consumer transaction data and public opinion surveys, HuMCal improves agreement with human benchmarks over standard aggregation rules, and the calibrated weights often remain useful across time, geography, industry, and question clusters.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：LLM",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1287/mksc.2024.0983",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.56975/jaafr.v4i10.516026",
+      "title": "A Comparative analysis of LLM",
+      "journal": "JOURNAL OF ADVANCE AND FUTURE RESEARCH",
+      "publication_label": "2026-10-01",
+      "published_at": "2026-10-01",
+      "abstract": "This paper presents a comparative analysis of Large Language Models (LLMs) and their performance in different tasks. It focuses on their reasoning, factual accuracy, summarization, and response quality. The study also discusses their strengths, limitations, and challenges in practical use. The aim is to understand how different LLMs compare and which factors matter when choosing a model for a specific task",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：LLM",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.56975/jaafr.v4i10.516026",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1017/s0140525x25103920",
+      "title": "The error theory of LLM consciousness: there is no evidence that standard LLMs are conscious",
+      "journal": "Behavioral and Brain Sciences",
+      "publication_label": "2026-09-17",
+      "published_at": "2026-09-17",
+      "abstract": "Are chatbots AI zombies or conscious minds? I suspect they are AI zombies, at least when implemented on today's standard hardware. I argue that today's Large Language Mode's (LLM's) consciousness-like behaviors do not suggest they are conscious, because there is an error theory - a theory explaining why they behave as if they are conscious in absence of actual felt experience. LLMs function as \"crowdsourced neocortices\" - as they scale up, they come to mirror human conceptual structures, leading to human-like behaviors, including those involving consciousness. By contrast, bio-computers, quantum computers, and neuromorphic systems present more serious candidates for AI consciousness.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：LLM",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1017/s0140525x25103920",
+      "sources": [
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "be2e20a244de0413a13906e269e08f30e3d659d25d6a5ab1152e58e0e93e89dc",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
