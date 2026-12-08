@@ -1,0 +1,28 @@
+{
+  "kind": "assistant_top_journals_packet",
+  "date": "2026-12-08",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1038/s41586-026-11329-2",
+      "title": "Evidence of abiotic phosphorylation in samples from asteroid Bennu",
+      "journal": "Nature",
+      "abstract": "Phosphoester linkages (C-O-P) are integral structures in genetic and metabolic functions of terrestrial life1. So far, no traces of abiotically formed phosphoesters have been detected on Earth or in extraterrestrial materials, and it remains unknown how phosphoesters became used in biology. Samples returned from the asteroid (101955) Bennu contain diverse organic molecules2 and soluble phosphates3, providing an opportunity to investigate abiotic formation of organophosphorus compounds. Here we report the detection of methyl (CH3-) and ethyl (C2H5-) phosphoester compounds in Bennu samples at concentrations of about 30-200 pmol g-1. A sample of 'mottled' Bennu material3,4 contains more abundant phosphoester compounds than homogenized aggregate (unsorted) material. Evaporation of phosphate-rich fluids5 containing organic molecules2 in the parent body of Bennu could have driven the formation of phosphoesters. Laboratory experiments support the dehydration-driven formation of methyl phosphates from inorganic phosphates and methanol under aqueous conditions. This formation process is consistent with previously proposed reactions for prebiotic phosphoester formation on the early Earth. The detection of phosphoesters in Bennu samples provides evidence of abiotic phosphorylation in nature.",
+      "publication_date": "2026-12-02",
+      "evidence_source": "OpenAlex abstract"
+    },
+    {
+      "doi": "10.1126/science.aec3435",
+      "title": "Compute-in-physics with a memristor dynamic system for combinatorial optimization",
+      "journal": "Science",
+      "abstract": "The exponential complexity of NP-hard optimization problems challenges conventional digital computing systems. Although quantum and classical physics-based Ising machines show promise, they are often limited by cryogenic requirements, discretized dynamics, or hybrid digital-analog operation. Here, we present a back-end-of-line (BEOL)-compatible memristor dynamic system. By embedding combinatorial optimization in the continuous physical dynamics of the circuit, our system closes the optimization loop entirely in analog hardware, eliminating iterative updates and data conversion. Experiments on a fully integrated 96-spin chip with all-to-all connectivity demonstrated autonomous Max-Cut solving, and solution quality was improved by the proposed quantum-inspired annealing protocol. A hierarchical multilevel framework further extended operation beyond the physical crossbar capacity. This native compute-in-physics architecture establishes a practical route toward ultrafast, energy-efficient optimization at the edge.",
+      "publication_date": "2026-12-03",
+      "evidence_source": "OpenAlex abstract"
+    }
+  ],
+  "coverage": {
+    "Nature": "queried",
+    "Science": "queried",
+    "Cell": "queried"
+  }
+}
