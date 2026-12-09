@@ -1,0 +1,20 @@
+{
+  "kind": "assistant_top_journals_packet",
+  "date": "2026-12-09",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1126/science.aec3435",
+      "title": "Compute-in-physics with a memristor dynamic system for combinatorial optimization",
+      "journal": "Science",
+      "abstract": "The exponential complexity of NP-hard optimization problems challenges conventional digital computing systems. Although quantum and classical physics-based Ising machines show promise, they are often limited by cryogenic requirements, discretized dynamics, or hybrid digital-analog operation. Here, we present a back-end-of-line (BEOL)-compatible memristor dynamic system. By embedding combinatorial optimization in the continuous physical dynamics of the circuit, our system closes the optimization loop entirely in analog hardware, eliminating iterative updates and data conversion. Experiments on a fully integrated 96-spin chip with all-to-all connectivity demonstrated autonomous Max-Cut solving, and solution quality was improved by the proposed quantum-inspired annealing protocol. A hierarchical multilevel framework further extended operation beyond the physical crossbar capacity. This native compute-in-physics architecture establishes a practical route toward ultrafast, energy-efficient optimization at the edge.",
+      "publication_date": "2026-12-03",
+      "evidence_source": "OpenAlex abstract"
+    }
+  ],
+  "coverage": {
+    "Nature": "queried",
+    "Science": "queried",
+    "Cell": "queried"
+  }
+}
