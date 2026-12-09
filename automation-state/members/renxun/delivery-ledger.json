@@ -43,6 +43,17 @@
       "packet_sha": "2bbf29104ea3abfce43b20e7457caaec6d194149",
       "summary_sha": "3b720229fd808419091374ad11f1507b86845ad6",
       "message_id": "<179663923744.2210.9909106969195229265@group-paper-digest.local>"
+    },
+    "2026-12-09": {
+      "status": "sending",
+      "dois": [
+        "10.1287/mksc.2024.0983",
+        "10.56975/jaafr.v4i10.516026",
+        "10.1017/s0140525x25103920"
+      ],
+      "packet_sha": "5fe8c46712ed5b7c9bef35992059a4c2010f1024",
+      "summary_sha": "93f3df68719d5985b8d7533ce0dbb9053db2be5f",
+      "message_id": "<179681880242.2137.9670288861277447991@group-paper-digest.local>"
     }
   }
 }
