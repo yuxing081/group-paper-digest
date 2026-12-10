@@ -1,0 +1,20 @@
+{
+  "kind": "assistant_top_journals_packet",
+  "date": "2026-12-11",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1038/s41586-026-11130-1",
+      "title": "Lipid kinase PI5P4Kγ suppresses dendritic cell-driven anti-tumour immunity",
+      "journal": "Nature",
+      "abstract": "Phosphoinositide signalling is frequently dysregulated in cancer, and genes encoding components of PI3K pathways are among the most commonly mutated genes in cancer 1. Although PI3K inhibitors have been clinically approved, their efficacy remains limited, motivating the exploration of alternative nodes within the phosphoinositide networks 2. Type 2 phosphatidylinositol-5-phosphate 4-kinases are a family of understudied lipid kinases that regulate phosphoinositide dynamics with a poorly defined role in tumour immunity. Here we use novel genetic and pharmacological tools to identify a critical role for PI5P4Kγ (encoded by Pip4k2c) in regulating anti-tumour immunity. Specific deletion of Pip4k2c in dendritic cells (DCs) resulted in a significant reduction in tumour burden, concomitant with an increased frequency of intratumoural DCs and expansion of highly functional CD4 + and CD8 + effector T cells. To explore the therapeutic potential of targeting PI5P4Kγ, we generated a highly selective small-molecule degrader and demonstrate that degradation of endogenous PI5P4Kγ alone delays tumour growth and enhances anti-tumour immunity. Together, our results show that DC-specific loss of Pip4k2c profoundly increases anti-tumour immunity, and that targeting endogenous PI5P4Kγ may be a promising strategy to increase anti-tumour immune responses.",
+      "publication_date": "2026-12-09",
+      "evidence_source": "OpenAlex abstract"
+    }
+  ],
+  "coverage": {
+    "Nature": "queried",
+    "Science": "queried",
+    "Cell": "queried"
+  }
+}
