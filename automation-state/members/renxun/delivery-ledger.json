@@ -54,6 +54,17 @@
       "packet_sha": "5fe8c46712ed5b7c9bef35992059a4c2010f1024",
       "summary_sha": "93f3df68719d5985b8d7533ce0dbb9053db2be5f",
       "message_id": "<179681880242.2137.9670288861277447991@group-paper-digest.local>"
+    },
+    "2026-12-10": {
+      "status": "sending",
+      "dois": [
+        "10.1145/3797277",
+        "10.48550/arxiv.2602.01493",
+        "10.1109/tpami.2026.3720414"
+      ],
+      "packet_sha": "ebc76bb6986ed0751b8e6b24fc1833f3471aa5b6",
+      "summary_sha": "f8502056ec67d5dc50a13e6652d4cc81f12f0405",
+      "message_id": "<179686198421.2198.1997202462884241922@group-paper-digest.local>"
     }
   }
 }
