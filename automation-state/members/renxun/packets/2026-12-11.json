@@ -1,0 +1,61 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2026-12-11",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1145/3816150",
+      "title": "Usable XAI: 10 Strategies Towards Exploiting Explainability in the LLM Era",
+      "journal": "ACM Transactions on Knowledge Discovery from Data",
+      "publication_label": "2026-07-20",
+      "published_at": "2026-07-20",
+      "abstract": "Explainable AI (XAI) refers to techniques that provide human-understandable insights into the workings of AI models. Recently, the focus of XAI has been extended toward explaining Large Language Models (LLMs). This extension calls for a significant transformation in the XAI methodologies for two reasons. First, many existing XAI methods cannot be directly applied to LLMs due to their complexity and advanced capabilities. Second, as LLMs are increasingly deployed in diverse applications, the role of XAI shifts from merely opening the “black box” to actively enhancing the productivity and applicability of LLMs in real-world settings. Meanwhile, the conversation and generation abilities of LLMs can reciprocally enhance XAI. Therefore, in this article, we introduce Usable XAI in the context of LLMs by analyzing (1) how XAI can explain and improve LLM-based AI systems and (2) how XAI techniques can be improved by using LLMs. We introduce 10 strategies, introducing the key techniques for each and discussing their associated challenges. We also provide case studies to demonstrate how to obtain and leverage explanations.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：LLM",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1145/3816150",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.5210/dad.2026.201",
+      "title": "Implicit Causality-biases in humans and LLMs as a tool for benchmarking LLM discourse capabilitie",
+      "journal": "Dialogue & Discourse",
+      "publication_label": "2026-07-15",
+      "published_at": "2026-07-15",
+      "abstract": "In this paper, we compare data generated with mono- and multilingual LLMs spanning a range of model sizes with data provided by human participants in an experimental setting to investigate well-established discourse biases. Beyond the comparison as such, we aim to develop a benchmark to assess the capabilities of LLMs with discourse biases as a robust proxy for more general discourse understanding capabilities. More specifically, we investigated Implicit Causality verbs, for which psycholinguistic research has found participants to display biases with regard to three phenomena:\\ the establishment of (i) coreference relations (Experiment 1), (ii) coherence relations (Experiment 2), and (iii) the use of particular referring expressions (Experiments 3 and 4). With regard to coreference biases we found only the largest monolingual LLM (German Bloom 6.4B) to display more human-like biases. For coherence relation, no LLM displayed the explanation bias usually found for humans. For referring expressions, all LLMs displayed a preference for referring to subject arguments with simpler forms than to objects. However, no bias effect on referring expression was found, as opposed to recent studies investigating human biases.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：LLM",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.5210/dad.2026.201",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1017/pds.2026.10412",
+      "title": "Comparing human, LLM, and LLM-QFD approaches to technical requirement extraction",
+      "journal": "Proceedings of the Design Society",
+      "publication_label": "2026-07-02",
+      "published_at": "2026-07-02",
+      "abstract": "This study investigates how large language models (LLMs) support extracting technical requirements from early product pitches. Mechanical engineering students worked under three conditions: manual, LLM-assisted, and LLM combined with a QFD interface. Both AI-assisted conditions improved requirement quality and lowered perceived difficulty. Thematic analysis showed cognitive effort shifted from generating requirements to evaluating and verifying AI outputs, while the LLM-only group reported the most positive attitudes.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：LLM",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1017/pds.2026.10412",
+      "sources": [
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "be2e20a244de0413a13906e269e08f30e3d659d25d6a5ab1152e58e0e93e89dc",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
