@@ -1,0 +1,28 @@
+{
+  "kind": "assistant_top_journals_packet",
+  "date": "2026-12-12",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1038/s41586-026-11131-0",
+      "title": "Young donor extracellular vesicles enhance mRNA vaccination in aged mice",
+      "journal": "Nature",
+      "abstract": "Messenger RNA-lipid nanoparticle (mRNA-LNP) vaccines elicit humoral and cellular immunity across infectious disease and cancer1-3, but ageing can compromise antibody and T cell responses to mRNA vaccination4-7. Here we show that small extracellular vesicles isolated from lipopolysaccharide-activated macrophages of young donors (YoungEV) enhance mRNA-LNP vaccination by transiently improving vaccine-relevant functions in aged dendritic cells (DCs). YoungEV improved antigen presentation, co-stimulatory molecule expression, IL-12p70 production and migration, thereby promoting type 1-skewed adaptive immunity in aged mice. It also enhanced SARS-CoV-2 vaccine responses and the efficacy of therapeutic tumour mRNA vaccination. A similar donor-age-dependent effect was observed in human monocyte-derived DCs from older adults in vitro. EV-associated extracellular nicotinamide phosphoribosyltransferase was enriched in YoungEV and contributed to the maintenance of intracellular nicotinamide adenine dinucleotide. YoungEV treatment was accompanied by changes consistent with increased PI3K-AKT-mTOR signalling. YoungEV activity was restricted to the early priming window, with the strongest functional responses in DCs that acquired both YoungEV and mRNA-LNP. Physical coupling increased dual delivery to individual DCs and further enhanced vaccine responses. These findings identify age-associated DC dysfunction as a modifiable barrier to mRNA vaccination and provide a mechanistic proof of concept for temporally coordinated improvement of antigen-presenting cell function in aged hosts.",
+      "publication_date": "2026-12-09",
+      "evidence_source": "OpenAlex abstract"
+    },
+    {
+      "doi": "10.1126/science.ads2079",
+      "title": "Distinct tricarboxylic acid cycle dependencies in normal lung tissue and lung adenocarcinoma",
+      "journal": "Science",
+      "abstract": "Tricarboxylic acid (TCA) cycle generates biosynthetic intermediates for proliferation and growth, yet its requirements during development and cancer within the same lineage remain unclear. Here, we tested the necessity of the mitochondrial malate dehydrogenase 2 (MDH2), which oxidizes malate to oxaloacetate within the TCA cycle, in lung development and oncogenic Kras -driven lung adenocarcinoma. MDH2 ablation in lung epithelial cells had no adverse effect on lung development and adult lung function but impaired tumor initiation and progression. Oxaloacetate generation by pyruvate carboxylase (PC) bypassed MDH2 loss to support tumor growth. Systematic deletion of TCA cycle enzymes, combined with PC expression, identified an essential segment between 2-oxoglutarate dehydrogenase and succinate dehydrogenase. These findings reveal distinct requirements for oxidative TCA cycle metabolism in lung adenocarcinoma versus normal lung epithelium within the same lineage.",
+      "publication_date": "2026-12-10",
+      "evidence_source": "OpenAlex abstract"
+    }
+  ],
+  "coverage": {
+    "Nature": "queried",
+    "Science": "queried",
+    "Cell": "queried"
+  }
+}
