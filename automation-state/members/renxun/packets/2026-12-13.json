@@ -1,0 +1,61 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2026-12-13",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.5281/zenodo.22063366",
+      "title": "LLM Structural Evolution (LLM-SE): Branch, Merge, Address, and Generate",
+      "journal": "Zenodo (CERN European Organization for Nuclear Research)",
+      "publication_label": "2026-08-22",
+      "published_at": "2026-08-22",
+      "abstract": "LLM Structural Evolution (LLM-SE) is a direction-setting and exploratory research repository investigating possible structural paths for the evolution of Large Language Models. It develops a research chain from Active Minimal Evolution Threshold (MET) Branching and Model Ecology, through CCC-Data and CCC-Driven Model Merge, toward Universal Typing and Naming (UTN) of LLM internal structure, Two-Way CCC Probing, Parameter Space Positioning, Structural Control Handles, Cross-Model Structural Alignment, and Core-Intelligence-Preserved LLM Generation. The repository further explores LLMs as high-throughput experimental substrates for developing structural intelligence methods through controlled probing, internal response observation, structural positioning, intervention, and validation. The repository is intended as a structural research compass for open discussion, experimentation, criticism, and Collective Learning. It does not present a completed theory, validated engineering system, or product roadmap.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：LLM",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.5281/zenodo.22063366",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1145/3797084",
+      "title": "Reducing Cost of LLM Agents with Trajectory Reduction",
+      "journal": "Proceedings of the ACM on Software Engineering",
+      "publication_label": "2026-06-30",
+      "published_at": "2026-06-30",
+      "abstract": "Multi-turn agent systems based on Large Language Models (LLMs) have become increasingly popular for software engineering tasks. While LLM agents demonstrate promising effectiveness, the high computational cost of input tokens due to ever-growing trajectories remains a significant efficiency concern. Efficiency has been largely overlooked in existing studies and agent products, and this paper addresses this gap by introducing an inference-time trajectory reduction approach that reduces computational costs. By analyzing existing agent trajectories, we demonstrate that useless, redundant, and expired information is widespread across trajectories. Such waste can be identified and reduced without compromising the agent’s performance. We propose a simple yet effective trajectory reduction approach, AgentDiet, which automatically removes such waste during agent execution. We implement AgentDiet on a top-performing coding agent, and our evaluation on two LLMs and two benchmarks shows that AgentDiet can reduce input tokens by 39.9%–59.7% and the total computational cost by 21.1%–35.9%, while maintaining the same agent performance. These results indicate that inference-time trajectory reduction is a promising direction for agent systems.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：LLM",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1145/3797084",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1186/s41239-026-00590-0",
+      "title": "LLM-CR: LLM-enhanced course recommendation",
+      "journal": "International Journal of Educational Technology in Higher Education",
+      "publication_label": "2026-05-21",
+      "published_at": "2026-05-21",
+      "abstract": "Recommender systems have become increasingly important in online learning platforms, where learners face a growing number of available courses and substantial variation in course quality and relevance. However, many existing course recommendation methods primarily rely on user–course interaction sequences and therefore often underutilize rich course semantic information, such as descriptions of learning objectives, covered concepts, and prerequisite-related content. This limitation is particularly problematic in educational settings, where learners’ next-course choices are influenced not only by historical behavior but also by semantic relationships among courses. To address this issue, we propose LLM-CR, a recommendation framework that leverages large language models (LLMs) to enrich course representations with structured semantic information. Specifically, course metadata and textual descriptions are processed offline by an LLM to produce semantically informative course summaries, which are then encoded into dense representations and incorporated into the recommendation pipeline through a lightweight fusion module. In this way, LLM-CR augments conventional behavioral representations with course semantics related to topics, knowledge progression, and prerequisite-relevant information. The resulting model is evaluated in the standard next-course recommendation setting using ranking-based metrics. Experiments on six subject-specific subsets constructed from the XuetangX platform show that LLM-CR consistently improves recommendation performance over strong baseline methods, with especially notable gains on relatively sparse datasets. Additional analyses indicate that the proposed semantic augmentation introduces only modest extra complexity because the most expensive LLM processing is performed offline and reused across training and inference. These results suggest that incorporating LLM-derived semantic features is an effective and practical way to improve course recommendation quality.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：LLM",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1186/s41239-026-00590-0",
+      "sources": [
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "be2e20a244de0413a13906e269e08f30e3d659d25d6a5ab1152e58e0e93e89dc",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
