@@ -1,0 +1,28 @@
+{
+  "kind": "assistant_top_journals_packet",
+  "date": "2026-12-13",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1038/s41586-026-11296-8",
+      "title": "Perovskite/silicon tandem solar modules for automotive photovoltaics",
+      "journal": "Nature",
+      "abstract": "Vehicle-integrated photovoltaics offer a transformative pathway to extend the range of electric vehicles, yet their deployment is constrained by the limited onboarding area and the intrinsic efficiency-to-weight ceilings of single-junction silicon. Perovskite/silicon tandem solar cells could overcome this bottleneck, but the instability of wide-bandgap perovskites remains a critical barrier1-3. Here we demonstrate a positional-selective molecular enrichment strategy that stabilizes wide-bandgap perovskites for high-performance tandems. By comparing structurally related additives, we identify 2-(2,6-dichlorophenylamino)-2-imidazoline as a transient kinetic growth modulator that promotes layered intermediate-phase formation and oriented crystallization, and subsequently redistributes to both interfaces to optimize energy-level alignment and suppress operational halide segregation. This dual-stage process enables certified perovskite/silicon tandem cells with efficiencies of 34.63% over 98.20 mm2 and 30.13% over 19,625.74 mm2, as well as a certified 4,758.32-cm2 tandem module with 28.01% efficiency (133.26 W). Encapsulated devices retain 86.8% after 1,622 hours under 85 °C and 85% relative humidity and withstand rigorous ISO 16750-3 mechanical random vibration testing with 98.8% retention. In on-vehicle field operations, a tandem micro-module retains 90.2% after 202 days (4,848 hours) and a full-scale module retains 91.5% after 51 days while delivering 1.19 kWh m-2 d-1. Global simulations predict average range extensions of 20.2 km d-1 for sport utility vehicles and 38.5 km d-1 for heavy-duty vehicles, supporting standard-compliant tandem vehicle-integrated photovoltaics as an auxiliary energy route for global sustainable mobility.",
+      "publication_date": "2026-12-09",
+      "evidence_source": "OpenAlex abstract"
+    },
+    {
+      "doi": "10.1126/science.aed1271",
+      "title": "A tumor-to-brainstem circuit drives sympathetic outflow and myelopoiesis in BAP1 -deficient cancers",
+      "journal": "Science",
+      "abstract": "Tumors exert systemic effects that extend beyond the primary site, disrupting autonomic and endocrine homeostasis. Yet, the mechanisms underlying such effects are currently poorly understood. By integrating multisynaptic tracing and whole-brain or whole-body clearing, we describe an anterograde circuit from BRCA1-associated protein 1 (BAP1)-mutant tumors to the locus coeruleus (LC). Aberrant norepinephrine production by BAP1-mutant tumor cells promotes intratumoral innervation, providing structural and signaling foundations for circuit establishment. Tumors engage a multisynaptic neural connection to activate the LC through peripheral afferent pathways. LC-centered sympathetic output drives adrenal medullary activation, amplifying peripheral norepinephrine, inducing cardiovascular dysfunction, and biasing hematopoiesis toward myelopoiesis through ADRB2 signaling in bone marrow hematopoietic progenitor cells. Disrupting the malignant neuroimmune loop restrains tumor growth. These findings collectively uncover a BAP1 mutation-driven tumor-to-brainstem communication axis.",
+      "publication_date": "2026-12-10",
+      "evidence_source": "OpenAlex abstract"
+    }
+  ],
+  "coverage": {
+    "Nature": "queried",
+    "Science": "queried",
+    "Cell": "queried"
+  }
+}
