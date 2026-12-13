@@ -87,6 +87,17 @@
       "packet_sha": "cb462c73fb49982d8741a2ce546f1470def221df",
       "summary_sha": "c72fe2bc28482c6f6af2bd72630d2026b9764278",
       "message_id": "<179703477610.2098.4449451658248448568@group-paper-digest.local>"
+    },
+    "2026-12-13": {
+      "status": "sending",
+      "dois": [
+        "10.5281/zenodo.22063366",
+        "10.1145/3797084",
+        "10.1186/s41239-026-00590-0"
+      ],
+      "packet_sha": "1304704f525e435bb56f36c86e4eba2fd262811d",
+      "summary_sha": "19d8b5f1296489ef71f2fb46bb866028b327ef77",
+      "message_id": "<179712118285.2238.10325781664364085069@group-paper-digest.local>"
     }
   }
 }
