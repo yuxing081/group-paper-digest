@@ -89,7 +89,7 @@
       "message_id": "<179703477610.2098.4449451658248448568@group-paper-digest.local>"
     },
     "2026-12-13": {
-      "status": "sending",
+      "status": "sent",
       "dois": [
         "10.5281/zenodo.22063366",
         "10.1145/3797084",
