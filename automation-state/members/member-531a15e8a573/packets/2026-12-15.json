@@ -1,0 +1,61 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2026-12-15",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1177/07316844261468197",
+      "title": "Modeling electrical conductivity of polymeric nanocomposites: A review",
+      "journal": "Journal of Reinforced Plastics and Composites",
+      "publication_label": "2026-09-29",
+      "published_at": "2026-09-29",
+      "abstract": "This review critically evaluates computational frameworks for predicting the electrical conductivity (EC) of polymer nanocomposites, categorizing existing approaches into four groups: atomistic, empirical, continuum, and multi-scale modeling. These methodologies are systematically compared with respect to their treatment of filler morphology, orientation, dispersion, aspect ratio, waviness, agglomeration, interphase characteristics, computational cost, scalability, physical fidelity, and predictive capability. Atomistic and empirical approaches provide valuable insights into nanoscale mechanisms and conductivity trends, whereas continuum and multi-scale models offer greater applicability to engineering-scale systems. The analysis indicates that multi-scale approaches possess the greatest potential for predictive conductivity modeling; however, current implementations remain only partially coupled across length scales. A comprehensive gap analysis identifies three major barriers to improved predictive accuracy: uncertainty in electron tunneling physics, inadequate representation of conductive network topology, and insufficient characterization of the interphase region. In addition, the absence of standardized experimental benchmark datasets limits objective validation and comparison of existing models. Future developments should focus on rigorous nano-to-macro scale coupling, stochastic representation of microstructural variability, uncertainty quantification, integration of experimentally characterized three-dimensional microstructures, and physics-informed machine learning to achieve more reliable and transferable conductivity predictions.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：electrical conductivity",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1177/07316844261468197",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.61577/jcti.2026.100001",
+      "title": "About the electrical conductivity of p-SixGe1-x",
+      "journal": "Journal of Coating Technology and Innovation",
+      "publication_label": "2026-08-11",
+      "published_at": "2026-08-11",
+      "abstract": "The specific, reduced and universal electrical conductivities of silicon/germanium is studied in this paper. Si x Ge 1-x samples with different compositions were used for research: x=0.7, 0.76 and 0.8. Their conductivity is p-type, for which they were doped with boron. The temperature dependences of reduced electrical conductivity for individual samples have the shape of a \"distorted\" inverted parabola i.e., they are characterized by a maximum. Based on these maximum values of reduced electrical conductivity, the maximum values of the figure of merit (ZT=σS 2 T/k, σ – specific electrical conductivity, S – Seebeck coefficient, T – absolute temperature and k – total thermal conductivity) of the samples can be determined. (ZT) max can also be defined by . The Seebeck coefficient and the natural logarithm of the specific electrical conductivity are mutually proportional. Our data shows that for all three samples under study, the experimental points forms almost the single set. From this dependence you can obtain information about such important characteristics as the scattering parameter, effective mass and mobility of charge carriers.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：electrical conductivity",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.61577/jcti.2026.100001",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.30898/1684-1719.2026.8.11",
+      "title": "Computer simulation of electrical conductivity in polymer composites with carbon filler",
+      "journal": "Journal of Radio Electronics",
+      "publication_label": "2026-08-01",
+      "published_at": "2026-08-01",
+      "abstract": "Conductive polymer composites with carbon filler are actively used in electronic devices for shielding various nodes. Carbon black is one of the cheapest materials used as a filler and provides electrical conductivity. The article examines electrical conductivity in polymer composite materials with carbon black filler by computer simulation. A new approach to the formation of carbon particles agglomerates based on the Monte Carlo method is proposed. Agglomerates have electrical conductivity due to their composition and structure. The simulation suggests two conduction mechanisms between the agglomerates. Electric current passes through direct contact between particles of agglomerates. A tunneling effect is also possible for electrons between neighbor agglomerates with a small distance between them. In the simulation, the maximum distance between the agglomerates is entered to ensure electrical conductivity. Based on the search for conductive contacts between the agglomerates, a graph corresponding to the electrical network formed by the agglomerates within the composite sample is inserted. The search for conducting paths is carried out using a graph clustering algorithm that reveals a subset of connected agglomerates. Systems with different concentrations of carbon black particles have been investigated. A dependence of the probability of the occurrence of electroconductive paths on the concentration of carbon black particles was obtained in computer experiment. It is shown that electrical percolation takes place in the system, transforming the composite from a dielectric state into a conductive one. Percolation transition occurs in the range of volume concentration from 5 % to 15 %. At volume concentrations of carbon particles above 15 %, conductive paths are formed with a probability of unity and the composite material becomes a conductor. The obtained values are in good agreement with the experimental data. The difference between the proposed model and the previously developed one is taking into account the structure, shape and spread of the agglomerate sizes. This refinement of the model will increase the agreement of the simulation results with the experimental data. The search for conductive paths based on the clustering algorithm gives not only the path length, but also allows you to take into account the change in the thickness of the agglomerates conductive chain.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：electrical conductivity",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.30898/1684-1719.2026.8.11",
+      "sources": [
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "866699f8118451d1639d54bcc801226ced5228053d1fb2a00c9362ebb1044b17",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
