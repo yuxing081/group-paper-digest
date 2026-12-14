@@ -1,9 +1,14 @@
 """Validate personal subscription files without Django or network access."""
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 import hashlib
 import json
 from pathlib import Path
 import re
+
+if __package__:
+    from .subscription_crypto import envelope, unseal
+else:
+    from subscription_crypto import envelope, unseal
 
 ID = re.compile(r"[a-z][a-z0-9-]{1,30}[a-z0-9]")
 EMAIL = re.compile(r"[A-Za-z0-9_+.-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+")
@@ -20,10 +25,15 @@ class Subscription:
     match: str
     max_papers: int
     email_enabled: bool
+    sealed: bool = False
+    commitment: str = ""
 
     @property
     def fingerprint(self):
-        return hashlib.sha256(json.dumps(asdict(self), sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+        if self.sealed:
+            return self.commitment
+        fields = {key: value for key, value in asdict(self).items() if key in FIELDS or key == "member"}
+        return hashlib.sha256(json.dumps(fields, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
 
 def unique_fields(pairs):
@@ -54,7 +64,20 @@ def parse_subscription(member, data):
     return Subscription(member, email.lower(), keywords, journals, phrases("exclude_keywords", 6), match, limit, enabled)
 
 
-def load_subscriptions(directory: Path):
+def decode_profile(member, data, *, structural=False):
+    if not ID.fullmatch(member) or member == "all":
+        raise ValueError("invalid member ID")
+    if not isinstance(data, dict) or "version" not in data:
+        return parse_subscription(member, data)
+    envelope(data)
+    if structural:
+        return None
+    item = parse_subscription(member, json.loads(unseal(member, data), object_pairs_hook=unique_fields))
+    commitment = hashlib.sha256(json.dumps(data, sort_keys=True).encode("ascii")).hexdigest()
+    return replace(item, sealed=True, commitment=commitment)
+
+
+def load_subscriptions(directory: Path, *, structural=False):
     paths = sorted(directory.glob("*.json"))
     if len(paths) > 8:
         raise ValueError("at most eight personal profiles per workflow")
@@ -64,7 +87,9 @@ def load_subscriptions(directory: Path):
         try:
             if path.is_symlink() or path.stat().st_size > 8192:
                 raise ValueError("invalid profile file")
-            item = parse_subscription(path.stem, json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_fields))
+            item = decode_profile(path.stem, json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_fields), structural=structural)
+            if item is None:
+                continue
             if item.email in emails:
                 raise ValueError("duplicate delivery address")
             result[item.member] = item
@@ -77,6 +102,9 @@ def load_subscriptions(directory: Path):
 
 
 def is_approved(item, config):
+    # A trusted write to main is the intake boundary; only enabled envelopes send.
+    if getattr(item, "sealed", False):
+        return item.email_enabled
     mapping = json.loads(config or "{}", object_pairs_hook=unique_fields)
     if (not isinstance(mapping, dict) or any(not ID.fullmatch(k) or not isinstance(v, str)
             or not EMAIL.fullmatch(v) for k, v in mapping.items())):

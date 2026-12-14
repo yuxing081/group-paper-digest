@@ -22,9 +22,9 @@ from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
 if __package__:
-    from .subscriptions import is_approved, load_subscriptions, parse_subscription, unique_fields, ID
+    from .subscriptions import is_approved, load_subscriptions, parse_subscription, decode_profile, unique_fields, ID
 else:
-    from subscriptions import is_approved, load_subscriptions, parse_subscription, unique_fields, ID
+    from subscriptions import is_approved, load_subscriptions, parse_subscription, decode_profile, unique_fields, ID
 
 STATE_REF = "digest-state"
 RECIPIENT = "yuxing081@outlook.com"
@@ -89,12 +89,14 @@ class State:
                 item = json.load(response)
             return base64.b64decode(item["content"]).decode("utf-8")
         try:
-            current = parse_subscription(profile.member, json.loads(
+            current = decode_profile(profile.member, json.loads(
                 get_named_file(f"subscriptions/members/{profile.member}.json"), object_pairs_hook=unique_fields))
             if profile.fingerprint != current.fingerprint or not current.email_enabled:
                 return False
             if current.email == RECIPIENT:
                 return allow_owner
+            if current.sealed:
+                return True
             approvals = get_named_file("subscriptions/approved-recipients.json")
         except HTTPError as exc:
             if exc.code == 404:
@@ -177,7 +179,7 @@ def collect(state, day, member=None):
         source = ROOT / "当前脚本"
         providers = active_providers(os.environ)
         print("Requested sources:", ", ".join(providers), flush=True)
-        filters = {k: v for k, v in asdict(member).items() if k not in ("email", "email_enabled", "member")} if member else None
+        filters = {k: v for k, v in asdict(member).items() if k in ("keywords", "journals", "exclude_keywords", "match", "max_papers")} if member else None
         result = subprocess.run([sys.executable, "scripts/prepare_assistant_daily.py",
                                  "--providers", *providers],
                                 cwd=source, check=True, capture_output=True, text=True, timeout=240 if member else None,
@@ -400,7 +402,7 @@ def main():
     selectors = sum((bool(args.member), args.owner_only, args.approved_members_only, is_onboarding))
     if selectors > 1 or ((args.owner_only or args.approved_members_only or is_onboarding) and args.mode != "send"):
         p.error("invalid or incompatible profile selector")
-    configured = load_subscriptions(ROOT / "subscriptions" / "members")
+    configured = load_subscriptions(ROOT / "subscriptions" / "members", structural=args.validate_members)
     if args.validate_members:
         if args.member:
             p.error("--validate-members cannot be combined with --member")
@@ -408,7 +410,7 @@ def main():
         if not isinstance(approval_map, dict) or any(k not in configured or configured[k].email == RECIPIENT
                 or not isinstance(v, str) or v.lower() != configured[k].email for k, v in approval_map.items()):
             p.error("approved-recipient file does not match named member subscriptions")
-        print(f"Validated {len(configured)} personal subscription(s).")
+        print(f"Validated legacy profiles and encrypted envelope structure.")
         return
     if args.mode is None:
         p.error("a digest mode is required")
