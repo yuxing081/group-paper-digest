@@ -248,8 +248,12 @@ def email_message(rows, detail, day, sender, recipient):
 
 def deliver_one(state, day, rows, detail, packet_sha, summary_sha, profile):
     recipient = profile.email
-    key = sha256(recipient.encode("ascii")).hexdigest()
     ledger, ledger_sha = ledger_snapshot(state)
+    legacy_key = sha256(recipient.encode("ascii")).hexdigest()
+    # Preserve existing history for migrated recipients. New sealed members
+    # never publish reversible-by-guessing hashes of their email address.
+    key = (sha256(("sealed-member:" + profile.member).encode("ascii")).hexdigest()
+           if getattr(profile, "sealed", False) and legacy_key not in ledger["by_recipient"] else legacy_key)
     days = ledger["by_recipient"].setdefault(key, {})
     if day in days:
         return False
@@ -335,7 +339,7 @@ def main(argv=None):
     parser.add_argument("--output", type=Path, default=Path("top-journals-preview.eml"))
     args = parser.parse_args(argv)
     if args.mode == "validate":
-        approved_profiles()
+        load_subscriptions(ROOT / "subscriptions" / "members", structural=True)
         return
     day = datetime.now(ZONE).date().isoformat()
     state = State()

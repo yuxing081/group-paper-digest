@@ -14,7 +14,7 @@ fieldset{border:1px solid #657895;border-radius:6px}
 </style>
 <main>
 <h1>论文日报 · 个人订阅单</h1>
-<p>每人填一份。表单只在浏览器里生成配置，不上传数据。下载后通过私聊交给维护者；不要填写邮箱密码或授权码。</p>
+<p>每人填一份。表单只在浏览器里生成配置，不上传数据。下载后通过私聊交给负责开通的 Dot 或维护者；不要填写邮箱密码或授权码。</p>
 <form id="sheet">
 <label>个人代号
 <input name="member" pattern="[a-z][a-z0-9\-]{1,30}[a-z0-9]" minlength="3" maxlength="32" required placeholder="例如 li-ming">
@@ -32,7 +32,7 @@ fieldset{border:1px solid #657895;border-radius:6px}
 <fieldset><legend>邮件推送</legend>
 <label>收件邮箱<input type="email" name="email" maxlength="254" required></label>
 <label>每期最多收几篇<select name="max_papers"><option>3</option><option>2</option><option>1</option></select></label>
-<label><input type="checkbox" name="email_enabled"> 我希望把日报发到这个邮箱（仍需维护者核实并启用）</label>
+<label><input type="checkbox" name="email_enabled" required> 我同意在这个邮箱接收个人日报及 Nature、Science、Cell 主刊解读</label>
 </fieldset>
 <button type="submit">下载我的订阅配置</button><p id="status" aria-live="polite"></p>
 </form>
