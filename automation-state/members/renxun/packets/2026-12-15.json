@@ -1,0 +1,61 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2026-12-15",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1145/3807666",
+      "title": "Navigating the Risks: A Survey of Security and Privacy Threats in LLM-Based Agents",
+      "journal": "ACM Transactions on Software Engineering and Methodology",
+      "publication_label": "2026-05-07",
+      "published_at": "2026-05-07",
+      "abstract": "Large language models (LLMs) are increasingly embedded into software engineering workflows as autonomous or semi-autonomous agents for code generation, test synthesis, tool orchestration, and end-to-end task automation. While these agentic capabilities promise substantial productivity and quality gains, they also introduce distinct security and privacy risks at the levels of artifacts, processes, and socio-technical deployment pipelines. These risks threaten the trustworthiness of LLM-powered software and complicate core engineering activities such as specification, design, verification, maintenance, and governance. This survey systematizes the threat landscape for LLM-based agents from a software engineering perspective. We propose a taxonomy organized by threat sources and their impacts across the software lifecycle, explicitly capturing cross-module and cross-stage attack surfaces (e.g., tool-use mediation, memory management, and environment interaction). We further distill six agent features grounded in information-flow and control-flow properties that shape risk exposure. We synthesize current mitigation techniques and their limitations for each feature, and conduct four case studies on web search, gaming, navigation, and software development to illustrate practical risks and failure modes. Building on these analyses, we outline research directions in data, methodology, and policy to guide the development of secure and trustworthy LLM-based agents.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：LLM",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1145/3807666",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1109/mcom.001.2500315",
+      "title": "LLM-hRIC: LLM-Empowered Hierarchical RAN Intelligent Control for O-RAN",
+      "journal": "IEEE Communications Magazine",
+      "publication_label": "2026-04-03",
+      "published_at": "2026-04-03",
+      "abstract": "Despite recent advances in applying large language models (LLMs) and machine learning (ML) techniques to open radio access network (O-RAN), critical challenges remain, such as insufficient cooperation between radio access network (RAN) intelligent controllers (RICs), high computational demands hindering real-time decisions, and the lack of domain-specific fine-tuning. Therefore, this article introduces the LLM-empowered hierarchical RIC (LLM-hRIC) framework to improve the collaboration between RICs in O-RAN. The LLM-empowered non-RT RIC acts as a guider, offering a strategic guidance to the near-real-time RIC (near-RT RIC) using global network information. The RL-empowered near-RT RIC acts as an implementer, combining this guidance with local real-time data to make near-RT decisions. We evaluate the feasibility and performance of the LLM-hRIC framework in an integrated access and backhaul (IAB) network setting, and finally, discuss the open challenges of the LLM-hRIC framework for O-RAN.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：LLM",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1109/mcom.001.2500315",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1162/tacl.a.628",
+      "title": "VoiceBench: Benchmarking LLM-Based Voice Assistants",
+      "journal": "Transactions of the Association for Computational Linguistics",
+      "publication_label": "2026-04-01",
+      "published_at": "2026-04-01",
+      "abstract": "Recent advancements in large language models (LLMs) like GPT-4o have enabled real-time speech interactions through LLM-based voice assistants, offering an improved user experience over text-based interactions. However, a suitable benchmark to rigorously evaluate such speech interactions systems is currently lacking. To bridge this gap, we introduce VoiceBench, the first benchmark specifically designed to assess LLM-based voice assistants. VoiceBench comprises 6,783 synthetic and real spoken instructions recorded from diverse speakers across eight distinct tasks. These instructions are meticulously crafted to assess three crucial capability areas: general knowledge, instruction-following, and safety compliance. Furthermore, VoiceBench systematically incorporates realistic variations common in spoken interactions, including differences in speaker characteristics (e.g., accents), heterogeneous environmental conditions (e.g., reverberation), and content complexities such as mispronunciations. Extensive experiments reveal the limitations of current LLM-based voice assistant models and offer valuable insights for future research and development in this field.1",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：LLM",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1162/tacl.a.628",
+      "sources": [
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "be2e20a244de0413a13906e269e08f30e3d659d25d6a5ab1152e58e0e93e89dc",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
