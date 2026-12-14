@@ -49,7 +49,7 @@ class Bridge(unittest.TestCase):
             dest = Path(td) / "a.eml"
             runner.delivery(state, DAY, "preview", dest)
             mail = BytesParser(policy=policy.default).parsebytes(dest.read_bytes())
-            self.assertEqual(mail["To"], runner.RECIPIENT)
+            self.assertTrue(mail["To"] == "recipient@example.invalid", "preview must not include a real recipient")
             self.assertIn(ZH, mail.get_body().get_content())
             self.assertIn("英文摘要", mail.get_body().get_content())
             smtp.assert_not_called()
