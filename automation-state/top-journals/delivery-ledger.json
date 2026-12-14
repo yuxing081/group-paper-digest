@@ -192,7 +192,7 @@
         "message_id": "<179712119400.2240.8975358723565266333@group-paper-digest.local>"
       },
       "2026-12-14": {
-        "status": "sending",
+        "status": "sent",
         "dois": [
           "10.1038/s41586-026-11307-8",
           "10.1126/science.aed2894"
