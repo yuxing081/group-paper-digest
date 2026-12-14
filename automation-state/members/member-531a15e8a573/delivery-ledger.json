@@ -1,3 +1,15 @@
 {
-  "batches": {}
+  "batches": {
+    "2026-12-14": {
+      "status": "sending",
+      "dois": [
+        "10.3390/cryst12050620",
+        "10.2138/am-2026-10505",
+        "10.5281/zenodo.23901977"
+      ],
+      "packet_sha": "44acbb890ee5de92baf5451181694f3249db9ea4",
+      "summary_sha": "d0952b3125ef7cc48852f12fb7d0d75c51380dc1",
+      "message_id": "<179723030227.2265.17183010184190539421@group-paper-digest.local>"
+    }
+  }
 }
