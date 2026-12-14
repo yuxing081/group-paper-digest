@@ -1,0 +1,61 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2026-12-14",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.3390/cryst12050620",
+      "title": "As-Sintered Manganese-Stabilized Zirconia Ceramics with Excellent Electrical Conductivity",
+      "journal": "Crystals",
+      "publication_label": "2022-04-27",
+      "published_at": "2022-04-27",
+      "abstract": "As promising electrolyte materials in intermediate-temperature solid oxide fuel cells (IT-SOFCs), Sc-stabilized ZrO2 (ScSZ) and Y-stabilized ZrO2 (YSZ) electrolytes continue to be plagued by high cost and low intermediate conductivity. To mitigate these problems, Mn has been chosen as a new stabilization element for the synthesis of Mn-stabilized ZrO2 ceramics (MnSZ) through solid state sintering. Microstructures and electrical properties of micron-crystalline Zr1−xMnxO2−δ (x = 0.15, 0.20 and 0.25) ceramics electrolytes for IT-SOFCs have been systematically evaluated. Within the applied doping content, Mn2+ ions can enter the ZrO2 crystal lattice, leading to the formation of single cubic phase samples. Electrical conductivity measurements in the temperature range between 400 °C and 1000 °C show a sharp increase in conductivity due to Mn doping. The highest conductivity is obtained from the Zr0.75Mn0.25O2−δ samples, being 0.0144 S/cm at 600 °C and 0.182 S/cm at 1000 °C. The electrical conductivity at 600 °C is twice higher than that of the YSZ and two orders of magnitude higher than that of the ScSZ. These properties can fulfill the conductivity requirement (∼1 × 10−2 S/cm) for the electrolyte. Therefore, based on this study, we propose that Mn stabilized ZrO2 is a promising candidate as a solid electrolyte for IT-SOFCs.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：electrical conductivity、solid state sintering",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.3390/cryst12050620",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.2138/am-2026-10505",
+      "title": "Electrical conductivity of ilmenite under lunar mantle conditions",
+      "journal": "American Mineralogist",
+      "publication_label": "2026-12-02",
+      "published_at": "2026-12-02",
+      "abstract": "The electrical conductivity of nominally pure FeTiO3 ilmenite has been determined over the full range of conditions relevant to the lunar mantle, at pressures of 1–5 GPa and temperatures up to 1673 K, under reducing, iron metal saturated, conditions. Experiments were performed in a Walker-style multi-anvil device, and electrical conductivity was measured using impedance spectroscopy. The conductivity depends weakly on temperature and pressure, with an activation energy of 17.03 ± 0.08 kJ/mol and an activation volume of −0.65 ± 0.02 cm3/mol. These values are consistent with conduction by an Fe small polaron mechanism. Ilmenite conductivity is several orders of magnitude above the lunar conductivity profile, as constrained by orbital electromagnetic sounding data from the Apollo era, implying that ilmenite is too low in abundance to form an interconnected phase in the bulk lunar mantle. The data presented here should help guide the interpretation of more detailed and precise magnetotelluric characterizations of the three-dimensional conductivity structure of the Moon that are currently underway.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：electrical conductivity",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.2138/am-2026-10505",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.5281/zenodo.23901977",
+      "title": "ELECTRICAL CONDUCTIVITY OF TIN-DOPED INDIUM OXIDE FILMS",
+      "journal": "Zenodo (CERN European Organization for Nuclear Research)",
+      "publication_label": "2026-11-03",
+      "published_at": "2026-11-03",
+      "abstract": "The electrical conductivity mechanism of ITO semiconductor films deposited by reactive magnetron sputtering on glass substrates with and without subsequent high-temperature annealing was studied. It was found that high- temperature annealing of ITO films Immediately after deposition, it promotes an increase in electrical conductivity due to increased film crystallinity and complete activation of the dopant . Both effects lead to a reduction in surface resistance by more than 20 times. It has been established that in ITO films In the low temperature range, the Mott conduction mechanism is dominant.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：electrical conductivity",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.5281/zenodo.23901977",
+      "sources": [
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "866699f8118451d1639d54bcc801226ced5228053d1fb2a00c9362ebb1044b17",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
