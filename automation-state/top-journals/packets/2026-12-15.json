@@ -1,0 +1,28 @@
+{
+  "kind": "assistant_top_journals_packet",
+  "date": "2026-12-15",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1038/s41586-026-11361-2",
+      "title": "AMOC weakening unlikely to cool large parts of Europe in a warming climate",
+      "journal": "Nature",
+      "abstract": "The Atlantic Meridional Overturning Circulation (AMOC) regulates Earth's heat transport and is projected to weaken in a warming climate1,2. A widely discussed impact of AMOC weakening is European cooling3-5. However, existing research provides limited evidence on the combined temperature effect of AMOC-induced cooling and global warming across Europe. Here we show that end-of-century AMOC weakening is unlikely to cool most European regions below preindustrial temperatures. Using 72 new single-model Earth system simulations with freshwater hosing alongside different anthropogenic forcings, we find a remarkably linear and scenario-independent effect of additional AMOC weakening on European temperatures. This allows us to infer the end-of-century magnitude of AMOC weakening that would cool a given European region under different levels of global warming. Large parts of Europe could only cool to below preindustrial temperatures in low-emissions scenarios and with high AMOC weakening, beyond the magnitudes projected by CMIP6 (Coupled Model Intercomparison Project Phase 6) models. Ireland and Britain, however, could face net cooling already at medium AMOC weakening (35-50%). A multi-model extension indicates that the magnitudes of AMOC weakening leading to regional net cooling exhibit stronger inter-model agreement than differences in AMOC cooling sensitivities suggest, paving the way for a more targeted discussion of the concrete impacts of a given scenario of AMOC weakening.",
+      "publication_date": "2026-12-09",
+      "evidence_source": "OpenAlex abstract"
+    },
+    {
+      "doi": "10.1126/science.aed6509",
+      "title": "Early-life conditions shape lifetime reproductive outcomes in a wild mammal",
+      "journal": "Science",
+      "abstract": "Coping with early-life hardship is a defining feature of organismal resilience. Compensatory strategies that preserve fitness after a poor start are hypothesized to be favored by natural selection, but empirical evidence is rare. Using decades of data on more than 1000 reproductive attempts across the lifetimes of 405 wild female red squirrels (Tamiasciurus hudsonicus), we show that early-life adversity prompts adaptive reorganization of reproduction across the lifespan, despite reducing total reproductive opportunities. Experiencing heightened extrinsic mortality risk in the first year of life predicted front-loading of reproduction into the first reproductive attempt, whereas poor maternal investment predicted later-life reproductive effort. These opposing strategies preserved lifetime fitness, suggesting that context-dependent reproductive plasticity over the life course can rescue the fitness consequences of early-life hardship.",
+      "publication_date": "2026-12-10",
+      "evidence_source": "OpenAlex abstract"
+    }
+  ],
+  "coverage": {
+    "Nature": "queried",
+    "Science": "queried",
+    "Cell": "queried"
+  }
+}
