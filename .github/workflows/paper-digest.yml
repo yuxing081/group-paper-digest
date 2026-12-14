@@ -3,7 +3,7 @@ on:
   pull_request:
   push:
     branches: [main]
-    paths: ["subscriptions/members/*.json", ".github/workflows/paper-digest.yml"]
+    paths: ["subscriptions/members/*.json", ".github/workflows/paper-digest.yml", "当前脚本/digest/management/commands/seed_catalog.py"]
   repository_dispatch:
     types: [digest-summary-ready]
   workflow_dispatch:

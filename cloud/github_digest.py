@@ -278,7 +278,7 @@ def delivery(state, day, mode, output, *, require_preview=False, member=None, ap
         return
     zh = summaries(response, packet_sha, day, rows)
     if mode == "preview":
-        mail = message(rows, zh, day, "preview@example.invalid", "recipient@example.invalid" if member else RECIPIENT)
+        mail = message(rows, zh, day, "preview@example.invalid", "recipient@example.invalid")
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_bytes(mail.as_bytes())
         print("Preview rendered; no SMTP and no receipt.")
