@@ -6,6 +6,7 @@ from digest.models import BriefingSchedule, Journal, ResearchArea
 
 
 daily_journals = [
+    ("ACS Energy Letters", "2380-8195", [], ""),
     ("Powder Technology", "0032-5910", ["1873-328X"], ""),
     ("Journal of Fluid Mechanics", "0022-1120", ["1469-7645"], ""),
     ("Chemical Engineering Science", "0009-2509", ["1873-4405"], ""),
