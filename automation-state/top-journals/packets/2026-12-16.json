@@ -1,0 +1,20 @@
+{
+  "kind": "assistant_top_journals_packet",
+  "date": "2026-12-16",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1126/science.aee1827",
+      "title": "Uniformly strained stable phase-pure FAPbI 3 perovskite photovoltaics",
+      "journal": "Science",
+      "abstract": "Empirical alloying of formamidinium (FA) with other cations, such as cesium or methylammonium (MA), as a conventional strategy for stabilizing the photoactive cubic α-formamidinium lead triiodide (α-FAPbI3) phase at room temperature encounters stability limitation arising from inevitable nanoscale A-site cation heterogeneity. Octafluoronaphthalene regulated perovskite crystallization through anion-π interactions during growth and segregated to form a well-ordered, π-π stacked system with the hole-transporting self-assembled molecules at the buried interface. Phase-pure α-FAPbI3 films free of A-site cations and chloride-containing additives grew with homogeneous lattice parameter throughout the film volume. Unpassivated inverted single-junction perovskite solar cells achieved a power conversion efficiency (PCE) of >23% for a device area of 0.1 square centimeters (with champion passivated devices surpassing 25%) and retained 97% of their average peak performance for >2400 hours at 85°C at the maximum power point in ambient conditions without encapsulation. Encapsulated laser-scribed minimodules (five subcells, 4 square centimeters) exhibited on average <4% relative PCE loss after 1500 hours of continuous operation at 75°C, whereas unencapsulated 1-square centimeter devices maintained an average of 93% of their initial efficiency after 1000 hours at 85°C under open-circuit conditions. Encapsulated 1-square centimeter devices also demonstrated stable power output with an average performance ratio of 0.98 during 8 months of outdoor operation on a rooftop test field in Berlin, Germany.",
+      "publication_date": "2026-12-10",
+      "evidence_source": "OpenAlex abstract"
+    }
+  ],
+  "coverage": {
+    "Nature": "queried",
+    "Science": "queried",
+    "Cell": "queried"
+  }
+}
