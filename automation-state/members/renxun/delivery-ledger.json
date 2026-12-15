@@ -109,6 +109,17 @@
       "packet_sha": "872b7e806f1aae86412551001ebf845946316b6d",
       "summary_sha": "fadbfabdb0ffb2d624eeb609c8f141a048c38455",
       "message_id": "<179720757633.2107.16475475268475269533@group-paper-digest.local>"
+    },
+    "2026-12-15": {
+      "status": "sending",
+      "dois": [
+        "10.1145/3807666",
+        "10.1109/mcom.001.2500315",
+        "10.1162/tacl.a.628"
+      ],
+      "packet_sha": "088771b24a054af85f711466c397e127234f30f3",
+      "summary_sha": "0c0fd0638d3cf16e8a2a4931ce916356a77474c3",
+      "message_id": "<179729399726.2476.18337346702128453525@group-paper-digest.local>"
     }
   }
 }
