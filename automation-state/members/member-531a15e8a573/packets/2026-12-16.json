@@ -1,0 +1,61 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2026-12-16",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.5281/zenodo.22725995",
+      "title": "THERMAL ENERGY STORAGE IN EVACUATED TUBE COLLECTORS (ETCS)",
+      "journal": "International Educational Applied Scientific Research Journal",
+      "publication_label": "2026-08-01",
+      "published_at": "2026-08-01",
+      "abstract": "The inherent intermittency of solar radiation necessitates the integration of robust Thermal Energy Storage (TES) systems to ensure a continuous energy supply. Evacuated Tube Collectors (ETCs) represent a high-efficiency solar thermal technology capable of operating at medium-to-high temperatures due to minimized convective heat losses. This review provides an exhaustive analysis of the integration of TES within ETCs, transitioning from conventional Sensible Thermal Energy Storage (STES) to advanced Latent Heat Thermal Energy Storage (LHTES) using Phase Change Materials (PCMs). We examine the thermophysical properties of storage media, heat transfer enhancement techniques—including the use of fins, metal foams, and nanofluids—and the thermodynamic evaluation of these systems through energy and exergy lenses. The paper synthesizes findings from over 50 seminal and recent studies to outline the current state-of-the-art, economic viability, and future research trajectories in solar thermal harvesting.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：thermal energy storage",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.5281/zenodo.22725995",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.3390/alloys5030017",
+      "title": "Electrical Conductivity of Single Ag and Ag/Ni Nanowires",
+      "journal": "Alloys",
+      "publication_label": "2026-07-27",
+      "published_at": "2026-07-27",
+      "abstract": "Silver nanowires (Ag NWs) are of great importance for modern applications as a substitute for indium tin oxide (ITO) when flexible, transparent conductive electrodes are required. In this paper, we report for the first time the electrical resistivity (ρ) of an isolated Ag nanowire not supported on a substrate, measured using transmission electron microscopy (TEM). Our results show a resistivity value on the order of 10−7 Ω-m, which is significantly higher than that of the bulk silver, which is 1.59 × 10−8 Ω-m. We attribute the reduction in electrical conductivity to three main factors: (i) surface scattering, (ii) internal boundaries, and (iii) internal stress. The electrical conductivity of Ag/Ni nanowires was also evaluated. The deposition of Ni layers onto Ag NWs forms a core–shell structure, resulting in a slight decrease in resistance comparable to Ag nanowires. This indicates that electrical transport is mainly governed by the highly conductive Ag core, whereas the Ni shell plays an indirect role through structural stabilization and modulation of surface states and scattering mechanisms, rather than directly enhancing intrinsic conductivity.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：electrical conductivity",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.3390/alloys5030017",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1016/j.rineng.2026.111998",
+      "title": "Predicting electrical conductivity of single-walled carbon nanotube",
+      "journal": "Results in Engineering",
+      "publication_label": "2026-07-14",
+      "published_at": "2026-07-14",
+      "abstract": "Single-walled carbon nanotubes (SWCNTs) exhibit remarkable electrical conductivity (EC) that holds immense potential for advanced nanoelectronics. However, realizing this potential is frequently hindered by experimental hurdles, including contact resistance, structural impurities, and random alignment. These real-world challenges underscore the critical need for robust, predictive modeling frameworks, which remains highly challenging. In this study, an innovative semi-empirical model is developed to overcome these complexities. Grounded in graphene's quantum conductance, ballistic-diffusive transitions, and radial quantum tunneling, and further refined by Boltzmann-activated bandgaps, this model accurately predicts both axial and transverse EC across armchair and zigzag configurations. Findings demonstrate that axial conductivity in metallic armchair CNTs significantly outperforms their zigzag counterparts. Furthermore, transverse EC reveals fascinating non-monotonic, chirality-dependent trends driven by quantum tunneling across the CNT's hollow core. Key insights highlight an inverse-diameter scaling with armchair superiority and distinct length-dependent stabilization. Verified against existing literature, this model achieves an impressive high-fidelity accuracy of ∼80-90%. By offering a computationally efficient alternative to atomistic modeling techniques, this tool paves the way for the precise design of high-current-density conductors, bridging the gap between theoretical physics and transformative applications in flexible electronics, energy storage, and nanoscale interconnects.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：electrical conductivity",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.rineng.2026.111998",
+      "sources": [
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "866699f8118451d1639d54bcc801226ced5228053d1fb2a00c9362ebb1044b17",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
