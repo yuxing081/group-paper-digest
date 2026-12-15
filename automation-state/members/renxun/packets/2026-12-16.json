@@ -1,0 +1,61 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2026-12-16",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.48550/arxiv.2406.00231",
+      "title": "LLM-RankFusion: Mitigating Intrinsic Inconsistency in LLM-based Ranking",
+      "journal": "Transactions on machine learning research",
+      "publication_label": "2026-04-01",
+      "published_at": "2026-04-01",
+      "abstract": "Ranking passages by prompting a large language model (LLM) can achieve promising performance in modern information retrieval (IR) systems. A common approach to sort the ranking list is by prompting LLMs for a pairwise or setwise comparison which often relies on sorting algorithms. However, sorting-based methods require consistent comparisons to correctly sort the passages, which we show that LLMs often violate. We identify two kinds of intrinsic inconsistency in LLM-based pairwise comparisons: order inconsistency which leads to conflicting results when switching the passage order, and transitive inconsistency which leads to non-transitive triads among all preference pairs. Our study of these inconsistencies is relevant for understanding and improving the stability of any ranking scheme based on relative preferences. In this paper, we propose LLM-RankFusion, an LLM-based ranking framework that mitigates these inconsistencies and produces a robust ranking list. LLM-RankFusion mitigates order inconsistency using in-context learning (ICL) to demonstrate order-agnostic comparisons and calibration to estimate the underlying preference probability between two passages. We then address transitive inconsistency by aggregating the ranking results from multiple rankers. In our experiments, we empirically show that LLM-RankFusion can significantly reduce inconsistent comparison results, improving the ranking quality by making the final ranking list more robust. Our code is available at \\href{https://github.com/XHMY/LLM-RankFusion}{https://github.com/XHMY/LLM-RankFusion}",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：LLM",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.48550/arxiv.2406.00231",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.47989/ir31iconf64158",
+      "title": "An LLM-powered framework for hierarchical topic discovery in LLM research",
+      "journal": "Information Research",
+      "publication_label": "2026-03-20",
+      "published_at": "2026-03-20",
+      "abstract": "Introduction. The advancement of large language models (LLMs) has led to a rapidly expanding body of research, making systematic mapping of the research landscape critical for informed policy and resource allocation. We present an LLM-powered framework constructing hierarchical topics to reveal how research emerges and reorganizes. Method. We gather Web of Science (WoS) titles/abstracts, extract topics via GPTopic, and prompt an LLM to form a hierarchy. We integrate quantitative and qualitative analyses, building a bipartite network linking domains and methods. Analysis. The hierarchical topics provide an overview of the LLM research landscape. Trends are derived from monthly aggregations of publications, offering insights into how research topics evolve and shift in the future. Results. AI/ML led overall output, peaking in August 2024, with multimodal learning, systems efficiency, and cybersecurity emerging as key growth engines. Medical LLM research evolved from exploration (2023) to workflow integration (2024), reaching specialized deployment focused on fairness and guidelines by 2025 across medical imaging topics. We successfully forecast two research directions that account for 83.75% of publications in a specific area over the next three months. Conclusion. The framework can effectively generate hierarchical topics for LLM-related research for downstream analysis and can be generalized to other domains.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：LLM",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.47989/ir31iconf64158",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1145/3744644",
+      "title": "LLM-Cure: LLM-Based Competitor User Review Analysis for Feature Enhancement",
+      "journal": "ACM Transactions on Software Engineering and Methodology",
+      "publication_label": "2026-03-11",
+      "published_at": "2026-03-11",
+      "abstract": "The exponential growth of the mobile app market underscores the importance of constant innovation and rapid response to user demands. As user satisfaction is paramount to the success of a mobile application (app), developers typically rely on user reviews, which represent user feedback that includes ratings and comments to identify areas for improvement. However, the sheer volume of user reviews poses challenges in manual analysis, necessitating automated approaches. Existing automated approaches either analyze only the target app’s reviews, neglecting the comparison of similar features to competitors or fail to provide suggestions for feature enhancement. To address these gaps, we propose a Large Language Model (LLM)-based Competitive User Review Analysis for Feature Enhancement) (LLM-Cure), an approach powered by LLMs to automatically generate suggestions for mobile app feature improvements. More specifically, LLM-Cure identifies and categorizes features within reviews by applying LLMs. When provided with a complaint in a user review, LLM-Cure curates highly rated (4 and 5 stars) reviews in competing apps related to the complaint and proposes potential improvements tailored to the target application. We evaluate LLM-Cure on 1,056,739 reviews of 70 popular Android apps. Our evaluation demonstrates that LLM-Cure significantly outperforms the state-of-the-art approaches in assigning features to reviews by up to 13% in F1-score, 16% in recall, and 11% in precision. Additionally, LLM-Cure demonstrates its capability to provide suggestions for resolving user complaints. We verify the suggestions using the release notes that reflect the changes of features in the target mobile app. LLM-Cure achieves a promising average of 73% of the implementation of the provided suggestions, demonstrating its potential for competitive feature enhancement.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：LLM",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1145/3744644",
+      "sources": [
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "be2e20a244de0413a13906e269e08f30e3d659d25d6a5ab1152e58e0e93e89dc",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
