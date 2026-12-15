@@ -111,7 +111,7 @@
       "message_id": "<179720757633.2107.16475475268475269533@group-paper-digest.local>"
     },
     "2026-12-15": {
-      "status": "sending",
+      "status": "sent",
       "dois": [
         "10.1145/3807666",
         "10.1109/mcom.001.2500315",
