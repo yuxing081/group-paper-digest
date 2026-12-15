@@ -10,6 +10,17 @@
       "packet_sha": "44acbb890ee5de92baf5451181694f3249db9ea4",
       "summary_sha": "d0952b3125ef7cc48852f12fb7d0d75c51380dc1",
       "message_id": "<179723030227.2265.17183010184190539421@group-paper-digest.local>"
+    },
+    "2026-12-15": {
+      "status": "sending",
+      "dois": [
+        "10.1177/07316844261468197",
+        "10.61577/jcti.2026.100001",
+        "10.30898/1684-1719.2026.8.11"
+      ],
+      "packet_sha": "aa32bdf8c4979362d10d69e1cb4829e8ac78cc00",
+      "summary_sha": "0b3a916edf755ff5c20c064512f9226244922ab5",
+      "message_id": "<179729399121.2476.15722354332993415347@group-paper-digest.local>"
     }
   }
 }
