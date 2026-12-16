@@ -1,0 +1,63 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2026-12-16",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1080/02786826.2025.2599930",
+      "title": "High optical and temporal resolution investigations into the morphological factors that influence particle resuspension",
+      "journal": "Aerosol Science and Technology",
+      "publication_label": "2025-12-18",
+      "published_at": "2025-12-18",
+      "abstract": "Particle resuspension is a multi-faceted phenomenon that can enhance the time a particle is airborne once dispersed into the environment. The complexity of particle resuspension poses a challenge for mechanistic models that currently struggle to disentangle the contributions of many influential factors to the resuspension process. Such variables include particle morphology, surface roughness and environmental conditions. In this study we isolate particle morphology and experimentally observe the difference in resuspension behavior between two morphologies of NaCl particles, fabricated using the QuadFab, a novel device for the controlled manufacture of aerosol particles for resuspension studies. Investigations with a small-scale 3D printed wind tunnel apparatus demonstrate a quantitative difference between the resuspension efficiency of framboidal and platelet-like NaCl particles of a similar size, with the former displaying a greater susceptibility for resuspension. It was not possible to evaluate the mechanism for this difference in resuspension behavior with wind tunnel measurements alone, so additional high frame rate imaging experiments of particle detachment events were performed to observe incipient particle motion at a high optical and temporal resolution. This is the first study to capture the resuspension of non-spherical particles at a sufficiently high frame rate to monitor rotational motion of particles in the immediate moments after detachment. Consequently, these high frame rate measurements provide insight into the influences of both the lift and drag aerodynamic forces in these non-idealized resuspension scenarios. Possible routes for introducing non-spherical particles into resuspension models are discussed with an assessment of the most relevant shape parameters.",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle resuspension、particle detachment",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1080/02786826.2025.2599930",
+      "sources": [
+        "crossref",
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1080/02786826.2024.2305822",
+      "title": "Adhesion force analysis for prevention of particle resuspension in multiplexed inertial coalescence filters",
+      "journal": "Aerosol Science and Technology",
+      "publication_label": "2024-02-07",
+      "published_at": "2024-02-07",
+      "abstract": "Fine airborne particles (<10 µm) pose challenges for engineered systems, human health, and environmental pollution. This work investigates the relative influences of van der Waals and capillary adhesion forces during filtration to guide the design of multiplexed inertial coalescence filters, which are constructed with a parallel series of helical passageways designed for low pressure drop (<150 Pa) and capture of fine particulate matter (5–50 μm). Specifically, we experimentally quantified the influence of particle adhesion forces on filtration efficiency for capture of 6.1 µm activated carbon particle clusters. Filtration efficiency for dry filters, where van der Waals adhesion forces dominate, is significantly diminished beyond a threshold flowrate due to the Saffman lift force, which causes wall-bound particle clusters to detach from the interior filter surfaces. For wetted filters, the capillary adhesion force is orders of magnitude greater than the Saffman lift force, and consequently the filtration efficiency is not adversely affected. We developed models for filter pressure drop and filtration efficiency accounting for the influence of particle adhesion forces; these models showed good agreement with experimental results. Filter quality factor (QF) was determined for varying particle sizes and flowrates and can be used as a design guideline for use-case-specific filter optimization, which is enabled by the customizable additive manufacturing approach used to fabricate the filters. Due to its versatility and low-pressure-drop nature, this filtration approach could find use in heating, ventilation, and air conditioning (HVAC), large particle and dust filtration in industrial processes, cleanroom pre-filtration, and beyond. Copyright © 2024 American Association for Aerosol Research",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle adhesion、particle resuspension",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1080/02786826.2024.2305822",
+      "sources": [
+        "crossref",
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1080/02786826.2026.2746514",
+      "title": "Transient resuspension of polydisperse particles from solid surfaces under turbulent impinging jets: A CFD-Rock’n’Roll modeling approach",
+      "journal": "Aerosol Science and Technology",
+      "publication_label": "2026-10-20",
+      "published_at": "2026-10-20",
+      "abstract": "Particle resuspension from solid surfaces exposed to an impinging turbulent jet is investigated numerically using CFD coupled with the Rock’n’Roll resuspension model. The flow field is first validated against experimental wall-shear-stress measurements, and two formulations of the aerodynamic force lever-arm are subsequently examined: a constant lever-arm formulation and a size-dependent formulation. The predicted resuspended mass fractions are compared with independent experimental data over a range of jet-to-surface distances, showing that the size-dependent lever-arm formulation improves agreement with measurements. The effects of jet-to-surface distance, particle size, and time on particle removal are analyzed using complementary metrics, including the total resuspended mass fraction, the temporal evolution of removal efficiency, and the spatial extent of the cleaned surface. The results highlight the transient nature of particle resuspension, with nearly 90% of the final particle removal occurring within the first 0.2 s, followed by a gradual stabilization of the removal process. Increasing the jet-to-surface distance leads to a pronounced reduction in removal efficiency due to jet spreading and the associated decrease in wall shear stress. A particle-size-resolved analysis based on the inner and outer radii delimiting the region where 50% of the particles are removed reveals the formation of an annular resuspension region with a non-cleaned zone near the stagnation point. As the jet-to-surface distance increases, the radial extent of effective particle removal contracts, and resuspension becomes increasingly size-selective, progressively restricted to larger particles. These findings provide mechanistic insight into the coupled roles of impinging-jet aerodynamics, particle adhesion, and wall shear stress in determining particle removal from solid surfaces. Copyright © 2026 American Association for Aerosol Research",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle adhesion、particle resuspension",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1080/02786826.2026.2746514",
+      "sources": [
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "b3b65db3baa169d4ba9b793121093a63d47232a96cf4f52a4cd069750b7e3645",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
