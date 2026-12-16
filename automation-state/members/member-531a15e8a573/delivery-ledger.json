@@ -21,6 +21,17 @@
       "packet_sha": "aa32bdf8c4979362d10d69e1cb4829e8ac78cc00",
       "summary_sha": "0b3a916edf755ff5c20c064512f9226244922ab5",
       "message_id": "<179729399121.2476.15722354332993415347@group-paper-digest.local>"
+    },
+    "2026-12-16": {
+      "status": "sending",
+      "dois": [
+        "10.5281/zenodo.22725995",
+        "10.3390/alloys5030017",
+        "10.1016/j.rineng.2026.111998"
+      ],
+      "packet_sha": "476ec63444839ab02c3789ee8bd779e8b96580cd",
+      "summary_sha": "0a14bdc276e4eb09887d7a2396e1e97e836b4784",
+      "message_id": "<179738038759.2648.6841282660057444847@group-paper-digest.local>"
     }
   }
 }
