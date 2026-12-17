@@ -1,0 +1,63 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2026-12-17",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1016/j.jaerosci.2026.106859",
+      "title": "Evaluation of analytical particle deposition models against experimental mouse lung data",
+      "journal": "Journal of Aerosol Science",
+      "publication_label": "2026-07-01",
+      "published_at": "2026-07-01",
+      "abstract": "Particle deposition models were originally developed for pulmonary drug delivery and radiation dosimetry, yet their accuracy is also critical for assessing inhaled pollutants. Despite their widespread use, these models have been validated mainly against total deposition fractions in idealized geometries, leaving their performance against spatially resolved data largely untested. We implemented a probabilistic Markov chain deposition model that represents the airway tree as a graph of cylindrical segments. Per-segment capture probabilities combine impaction, sedimentation, and diffusion, with a piecewise airflow-split rule (local cross-sectional area proximally, distal-subtree volume distally). Three impaction kernels (Chan-Lippmann, Yeh-Schum, Zhang) were evaluated against the Lung Anatomy + Particle Deposition Mouse Archive (LAPDMouse), which reports spatially resolved per-airway deposition counts and per-mouse breathing parameters for 34 mice exposed to 0.5, 1, and 2 µm aerosols. Since LAPDMouse reports only spatial distributions of captured particles, agreement was evaluated as distributions over segmented airways. The piecewise model reproduces the experimental depth-wise distribution across all three particle sizes, placing 41%–55% of predicted captured particles in generation 12 and beyond, spanning the 41%–49% observed experimentally; among the three kernels, Chan-Lippmann tracks the experimental distal tail most closely. Lobe-wise residuals are moderate but structurally similar across all three impaction kernels, pointing to the 1-D reduction of proximal airflow allocation rather than a kernel-specific failure, consistent with CFD studies on realistic airway geometries. These findings are relevant for microplastic exposure assessment: analytical 1-D models can reproduce the captured-particle distribution, but regional predictions remain sensitive to how realistic anatomy is reduced to a branching graph, cylindrical airway segments, and simplified flow partitioning.",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle deposition",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.jaerosci.2026.106859",
+      "sources": [
+        "crossref",
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1016/j.jaerosci.2026.106838",
+      "title": "A novel CFD-DEM methodology for simulating particle deposition and post-deposition mobility on filter fibers",
+      "journal": "Journal of Aerosol Science",
+      "publication_label": "2026-06-06",
+      "published_at": "2026-06-06",
+      "abstract": "Modeling air filtration of solid particles in fibrous filter media commonly assumes that the particles remain immobile once they are deposited on the fibers, despite experimental evidence indicating otherwise. Using a new simulation approach, this work investigates how post-deposition particle displacement affects deposit formation and, consequently, overall filtration performance. The new approach models the filtration process as a sequence of particle deposition events. Each event combines a spatially resolved steady-state IBM simulation with a one-way-coupled Computational Fluid Dynamics (CFD)-Discrete Element Method (DEM) simulation. The former determines the quasi-steady flow field around fibers and deposited particles, while the latter captures particle dynamics within this frozen flow field. Compared to temporally and spatially resolved four-way-coupled CFD-DEM-Immersed Boundary Method (IBM) simulations of the deposition process, the new approach achieves similar accuracy while being orders of magnitude more efficient. Simulation results for deposit morphologies of polystyrene particles on a single steel fiber agree well with experimental images under the same conditions. Post-deposition particle displacement is identified as an important factor determining the final deposit morphology. Loose dendritic structures, characteristic for low Stokes numbers, remain highly mobile, undergoing mostly gradual relocation via dendrite rotation driven by aerodynamic forces or triggered by particle impacts. With increasing particle inertia, collision-induced interactions dominate, leading to short-range particle rearrangements and progressively more compact deposits. Similar particle displacement patterns are also observed for a multi-fiber arrangement, where particle relocation leads to interaction of particle deposits pertaining to different fibers, which results in increased flow blockage, and earlier clogging than predicted by a ‘Caught on First Touch’ collision model.",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle deposition",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.jaerosci.2026.106838",
+      "sources": [
+        "crossref",
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1016/j.powtec.2026.122688",
+      "title": "Computational optimization of spatial drug release to enhance inhaled particle deposition in human upper and central airways",
+      "journal": "Powder Technology",
+      "publication_label": "2026-05-20",
+      "published_at": "2026-05-20",
+      "abstract": "Inhaled drug delivery is a promising strategy for the rapid treatment of respiratory diseases due to its direct targeting of the pulmonary system. Nevertheless, challenges remain in optimizing deposition efficiency, particularly in reaching deeper lung generations and achieving directional control of particle transport. To achieve effective deep-lung aerosol delivery, the present proof-of-concept study proposes computational optimization of particle release strategies. Both non-invasive and invasive approaches are explored, with particular emphasis on release concentration and spatial positioning. Numerical simulations are conducted using a previously validated subject-specific mouth-to-lung model reconstructed from high-resolution Computed Tomography (CT) scans, ensuring anatomical realism and geometrical reproducibility. The results show that concentrated non-invasive release at the mouth plane improves particle penetration through the constricted laryngeal region. Meanwhile, invasive strategies involving focused delivery (such as catheter-based injection) lead to enhanced deposition in the deeper lung regions. Notably, directional control of deposition was preliminary achieved, with particles preferentially targeting either the left or right lung lobe based on the injection position, offering new potential for site-specific therapy. It is concluded that the presented computational framework can provide detailed insights for optimizing particle transport and deposition in specific lung regions. These detailed insights could provide valuable information for developing novel clinical treatments for respiratory diseases.",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle deposition",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.powtec.2026.122688",
+      "sources": [
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "b3b65db3baa169d4ba9b793121093a63d47232a96cf4f52a4cd069750b7e3645",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
