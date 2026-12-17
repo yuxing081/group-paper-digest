@@ -1,0 +1,61 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2026-12-18",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1134/s0036029526702204",
+      "title": "Electrical Conductivity of Multi-Component Molten Uranium-Containing Mixtures. I. Electrical Conductivity of (LiCl–KCl)eut–UCl3–CsCl–SrCl2 Mixtures",
+      "journal": "Russian Metallurgy (Metally)",
+      "publication_label": "2026-09-01",
+      "published_at": "2026-09-01",
+      "abstract": "The specific electrical conductivity of multicomponent molten uranium-containing mixtures was determined: (LiCl–KCl)eut–UCl3, (LiCl–KCl)eut–UCl3–CsCl, (LiCl–KCl)eut–UCl3–SrCl2 and (LiCl–KCl)eut–UCl3–CsCl–SrCl2 in wide temperature ranges with a total concentration of CsCl, SrCl2 and UCl3 up to 10–30 mol %. The measurements were performed using capillary quartz cells with platinum electrodes using the AC-bridge method. It was found that the electrical conductivity of the LiCl–KCl eutectic decreases with the addition of any of the mentioned chlorides (CsCl, SrCl2, UCl3) and when the temperature decreases. The decrease in electrical conductivity under the influence of additives is discussed from the point of view of complex formation and taking into account the available literature data on the structure of melts. A method for estimating the electrical conductivity of multicomponent molten mixtures is proposed, the error of which does not exceed the error of the experimental determination of electrical conductivity. However, the method requires further verification using new experimental data.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：electrical conductivity",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1134/s0036029526702204",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1134/s0036029526702253",
+      "title": "Electrical Conductivity and Density of CaCl2–CaF2–CaO Melts",
+      "journal": "Russian Metallurgy (Metally)",
+      "publication_label": "2026-09-01",
+      "published_at": "2026-09-01",
+      "abstract": "Currently, the search for new electrolytes with a set of optimal physical and chemical properties for fundamentally new technologies for the electrolytic production of calcium from its oxide is relevant. To select the electrolyte composition and the electrolysis conditions, a deep understanding of the structure of the melts, as well as reliable reference data on the electrical conductivity of individual salts and their mixtures, is necessary. In this regard, the CaCl2–СaF2–СаО system is of great interest. Electrical conductivity and density of molten CaCl2–CaF2 mixture The eutectic composition was measured in the temperature range of 630–783°C. Comparison of the obtained experimental results with literature data for a mixture close to the eutectic composition (mol %) 80CaCl2–20КСl show that the addition to CaCl2 An identical amount of calcium fluoride has a significantly smaller effect on the electrical conductivity of the mixture. Electrical conductivity and density of molten mixtures (CaCl2–CaF2)eut–CaO was measured in the range of calcium oxide concentrations from 0 to 12 mol %. It has been shown that the addition of oxide reduces the electrical conductivity of the fluoride-chloride mixture. At the same time The most significant decrease in electrical conductivity with the addition of calcium oxide occurs in the low temperature region. Based on the obtained data, calculations of the molar electrical conductivity of the studied molten mixtures were carried out.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：electrical conductivity",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1134/s0036029526702253",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.66104/10bzq549",
+      "title": "ELECTRICAL CONDUCTIVITY TEST ON ANDROPOGON GRASS SEEDS",
+      "journal": "Revista Multidisciplinar do Nordeste Mineiro",
+      "publication_label": "2026-03-30",
+      "published_at": "2026-03-30",
+      "abstract": "Determining the physiological quality of Andropogon grass seeds is still hampered by the lack of standardized tests for this species. This study aimed to propose a methodology for the electrical conductivity test in Andropogon grass seeds, considering different water volumes and soaking periods. Two seed lots of Andropogon grass, cultivar Planaltina, were used. Initially, water content, germination, root protrusion, first germination count, seedling emergence, emergence speed index, and seedling length were determined. The electrical conductivity test was conducted using different water volumes (50 and 75 mL) and soaking periods (2, 4, 6, 8, 10, 12, 14, 16, 18, and 24 hours), with five replicates of 50 seeds. Electrical conductivity readings were taken using a conductivity meter, and the results were expressed in μS cm-1 g-1. Soaking period and water volume influenced the electrical conductivity values of the seed lots. The electrical conductivity test performed with 8 hours of soaking in 75 mL of distilled water showed potential for evaluating the vigor of Andropogon grass seeds, indicating the possibility of differentiating seed lots and contributing to faster seed quality assessment.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：electrical conductivity",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.66104/10bzq549",
+      "sources": [
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "866699f8118451d1639d54bcc801226ced5228053d1fb2a00c9362ebb1044b17",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
