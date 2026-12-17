@@ -1,0 +1,20 @@
+{
+  "kind": "assistant_top_journals_packet",
+  "date": "2026-12-18",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1038/s41586-026-11314-9",
+      "title": "Mass-manufacturable 448-Gbps-class monolithic germanium photodetectors",
+      "journal": "Nature",
+      "abstract": "The explosive growth of artificial intelligence and high-performance computing workloads is placing increasingly stringent demands on optical interconnects for fast, reliable and mass-manufacturable photonic receivers1–3. Ge-on-Si photodetectors have demonstrated impressive bandwidth and responsivity, yet large-signal operation beyond 400 Gbps per wavelength has remained largely inaccessible in foundry-compatible platforms4–6. Here we demonstrate a co-optimized O-band Ge-on-Si photodetector and silicon photonics platform that simultaneously balances optical absorption, carrier transit time, capacitance, resistance, defect control, power handling and manufacturability. The resulting photodetector achieves data rates exceeding 448 Gbps with four-level pulse-amplitude modulation and 520 Gbps with six-level pulse-amplitude modulation at a photocurrent of about 2 mA. The device exhibits a model-extracted 3-dB bandwidth of up to about 215 GHz, near-unity quantum efficiency, a record bandwidth-responsivity product exceeding about 217 GHz A W−1, optical-power handling up to 2.8 mW and sub-38-nA dark current at −1 V bias. These metrics are achieved without inductive peaking, avalanche gain or transimpedance-amplifier integration while maintaining uniform high-speed performance across a 300-mm manufacturing platform. The same monolithic stack integrates silicon Mach–Zehnder modulators of 400-Gbps class or greater, precision SiN wavelength-division multiplexing filters, detachable fibre-chip input-output, advanced complementary metal–oxide–semiconductor circuitry and wafer-level packaging. Our monolithic complementary metal–oxide–semiconductor–silicon-photonics foundry platform enables transmitter and receiver functions of 400-Gbps class or greater on a single substrate, providing a scalable foundation for next-generation pluggable, near-packaged and co-packaged optical interconnects for artificial intelligence and high-performance computing systems. A foundry-compatible germanium-on-silicon photodetector achieves data rates up to 520 Gbps, combining exceptional bandwidth, quantum efficiency and optical-power tolerance for next-generation high-speed optical communications.",
+      "publication_date": "2026-12-16",
+      "evidence_source": "OpenAlex abstract"
+    }
+  ],
+  "coverage": {
+    "Nature": "queried",
+    "Science": "queried",
+    "Cell": "queried"
+  }
+}
