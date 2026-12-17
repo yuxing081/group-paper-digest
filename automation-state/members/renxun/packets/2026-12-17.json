@@ -1,0 +1,61 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2026-12-17",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1109/tbdata.2026.3668580",
+      "title": "LLM With Relation Classifier for Document-Level Relation Extraction",
+      "journal": "IEEE Transactions on Big Data",
+      "publication_label": "2026-02-27",
+      "published_at": "2026-02-27",
+      "abstract": "Large language models (LLMs) have created a new paradigm for natural language processing. Despite their advancement, LLM-based methods still lag behind traditional approaches in document-level relation extraction (DocRE), a critical task for understanding complex entity relations within long context. This paper investigates the causes of this performance gap, identifying the dispersion of attention by LLMs due to entity pairs without relations as a key factor. We then introduce a novel classifier-LLM approach to DocRE. Particularly, the proposed approach begins with a classifier designed to select entity pair candidates that exhibit potential relations and then feed them to LLM for final relation classification. This method ensures that the LLM's attention is directed at relation-expressing entity pairs instead of those without relations during inference. Experiments on DocRE benchmarks reveal that our method significantly outperforms recent LLM-based DocRE models and narrows the performance gap with state-of-the-art BERT-based models.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：LLM",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1109/tbdata.2026.3668580",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.5281/zenodo.18786154",
+      "title": "Object-Oriented LLM Architecture (OO-LLM)",
+      "journal": "Zenodo (CERN European Organization for Nuclear Research)",
+      "publication_label": "2026-02-26",
+      "published_at": "2026-02-26",
+      "abstract": "This document discloses a complete system architecture for building domain-specic AI consultation systems from authoritative source texts. The architecture, designated Object- Oriented LLM (OO-LLM), decomposes the monolithic large language model paradigm into four cooperating components: a Translator (human interface layer), a Domain Model (corpus-constrained reasoner), a Computation Engine (deterministic fact producer), and a Knowledge Store (versioned retrieval-augmented database). A fth cross-cutting component, the Governance Protocol, enforces output quality constraints at every data exchange boundary. The architecture is domain-agnostic: the same structural framework applies to any classical or authoritative knowledge tradition. This document describes the architecture in sucient technical detail to constitute prior art under 35 U.S.C. Ÿ102, preventing patent claims over the described methods, their obvious variants, and their domain-specic instantiations.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：LLM",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.5281/zenodo.18786154",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.26599/commtr.2026.9640004",
+      "title": "LLM-PDM: An LLM Persona-Driven Method for replicating personal mobility preferences at scale",
+      "journal": "Communications in Transportation Research",
+      "publication_label": "2026-02-25",
+      "published_at": "2026-02-25",
+      "abstract": "Traditional travel surveys are costly, time-consuming and face declining response rates, motivating the exploration of artificial data generation methods. In this research, we propose a novel persona-driven method for generating synthetic mobility survey data using Large Language Models (LLMs). The method defines representative personas - each characterized by specific sociodemographic attributes - and prompts an LLM to emulate survey respondents with these personas. A guided prompting strategy is introduced to calibrate the synthetic data distributions so that they closely match real-world population statistics. We evaluate the approach on the German Mobilita¨t in Deutschland 2017 (MiD 2017) dataset. The quality of the LLM-PDM-generated synthetic data is assessed against ground truth using a comprehensive set of metrics, including mean absolute error (MAE), root mean square error (RMSE), Jensen-Shannon distance (JSD), entropy, conditional entropy and the Earth Mover’s Distance (EMD). Empirical results demonstrate that the LLM-PDM approach produces high-fidelity synthetic populations that preserve key distributions and relationships present in the real data. Across the case studies, the LLM-PDM method achieves low distributional errors (e.g. MAE < 3%) and captures important joint patterns, significantly outperforming a number of LLM baselines.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：LLM",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.26599/commtr.2026.9640004",
+      "sources": [
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "be2e20a244de0413a13906e269e08f30e3d659d25d6a5ab1152e58e0e93e89dc",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
