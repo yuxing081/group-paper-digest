@@ -131,6 +131,17 @@
       "packet_sha": "dc58441b0b5a0e93a83455be2928deaedb15623e",
       "summary_sha": "efa259387df878b0b5fcab9c8bb472376765f2d0",
       "message_id": "<179738039379.2648.18008364876192187893@group-paper-digest.local>"
+    },
+    "2026-12-17": {
+      "status": "sending",
+      "dois": [
+        "10.1109/tbdata.2026.3668580",
+        "10.5281/zenodo.18786154",
+        "10.26599/commtr.2026.9640004"
+      ],
+      "packet_sha": "be6984333c462330ed51a18d66b57eeb7882696b",
+      "summary_sha": "129681228b5dc014f14b55b0de56b980cf4b44cb",
+      "message_id": "<179748839596.2371.15176565725052114470@group-paper-digest.local>"
     }
   }
 }
