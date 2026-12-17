@@ -133,7 +133,7 @@
       "message_id": "<179738039379.2648.18008364876192187893@group-paper-digest.local>"
     },
     "2026-12-17": {
-      "status": "sending",
+      "status": "sent",
       "dois": [
         "10.1109/tbdata.2026.3668580",
         "10.5281/zenodo.18786154",
