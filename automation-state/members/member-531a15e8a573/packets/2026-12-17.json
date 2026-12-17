@@ -1,0 +1,61 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2026-12-17",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.5281/zenodo.22128774",
+      "title": "D4.1 Initial Design of Thermal Energy Storage",
+      "journal": "Zenodo (CERN European Organization for Nuclear Research)",
+      "publication_label": "2026-06-30",
+      "published_at": "2026-06-30",
+      "abstract": "The European Union's commitment to transitioning to renewable energy sources has intensified significantly with the introduction of the EU Green Deal in 2020. This ambitious plan, coupled with the more recent REPowerEU initiative, which raises the 2030 renewable energy target to 45%, underscores the urgency of accelerating the green transition. The current energy crisis further emphasizes the critical need to diversify energy resources at both regional and global levels, with the EU playing a leading role. The transportation sector, accounting for a substantial 29.2% of the EU's total energy consumption in 2021, presents a significant challenge in integrating renewable energy. Biofuels derived from biomass offer a promising alternative to fossil fuels, leveraging existing transportation and storage infrastructure. This allows for a more seamless transition, mitigating the high costs associated with replacing engines and storage tanks. Extensive research and development are crucial to overcoming existing bottlenecks and fully realizing the potential of biofuels to achieve a sustainable energy future.SUNFUSION pioneers a novel approach to producing sustainable aviation and marine fuels from microalgae and oleaginous yeasts, with solar energy integration as its central principle. The core process follows a linear route, transforming raw materials into advanced biofuels for aviation (SAF) and marine applications, while incorporating circularity and sustainability through process recycling. The project's four key stages are:1. Solar-Powered Cultivation: Utilizing solar light for the cultivation of microalgae and oleaginous yeasts.2. Solar-Aided Hydrothermal Liquefaction (HTL): Employing concentrated solar technologies to drive the continuous HTL of biomass derived from microalgae and yeasts.3. Solar-Powered Thermal Energy Storage (TES): Implementing a TES system powered by solar energy for efficient energy management.4. Conceptual Study of Solar Integration in Biocrude Upgrading: Exploring the feasibility of solar integration in the upgrading of biocrude to produce SAF and marine fuels. To enhance sustainability, the project incorporates several recycling and recirculation streams:• The HTL aqueous phase will be valorized as a cultivation medium and makeup stream for HTL.• The HTL gaseous phase will undergo membrane-based gas absorption and reaction, capturing CO2 for microalgae and yeast cultivation while concentrating other valuable gases.• A solar upgrading case study, using Parabolic Trough Collectors (PTC), will be investigated through process modeling. This research will involve extensive theoretical and technical investigations to optimize individual parameters and create an integrated, technically and economically viable system. Each stage will incorporate high-risk/high-return innovations, pushing the boundaries of sustainable biofuel production.SUNFUSION aims to achieve a solar-to-biocrude energy conversion efficiency exceeding 50%. Furthermore, all key components of the SUNFUSION process are integrated onto a mobile platform, enabling off-grid operation and flexible biomass treatment. SUNFUSION brings together diverse expertise and unique contributions from experts in microbiology, biotechnology, solar power technologies, biofuels, thermodynamics, biochemistry, materials science, process engineering, and multiphysics to create knowledge resources and tools that ensure the systematic execution of their respective activities with a high level of collaboration and initiative.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：thermal energy storage",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.5281/zenodo.22128774",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1016/j.ijft.2026.101653",
+      "title": "Advancing thermal energy storage: A comprehensive bibliometric, design and modeling analysis of phase change materials based thermal energy storage tanks",
+      "journal": "International Journal of Thermofluids",
+      "publication_label": "2026-06-08",
+      "published_at": "2026-06-08",
+      "abstract": "The increase in population and the rapid development of industry are leading to an increase in energy demand. The possibility of fully covering the world's energy demand only through traditional fuel sources is limited. Therefore, it is possible to cover a certain part of the energy demand using renewable energy sources. Latent heat thermal energy storage (LHTES) technologies based on the latent heat energy of phase change materials (PCM) provide the opportunity to store and reuse energy as a reserve. This review covers studies conducted to evaluate the performance of PCM thermal energy storage tanks. In this review, studies on PCM thermal energy storage tanks were selected using the PRISMA method, and a systematic and bibliometric analysis was performed. The review systematically analyzes the importance of tank design elements and the methods of placement of various PCMs in the tank in the performance of thermal energy storage tanks. Various mathematical models and simulation programs used to predict, evaluate, and optimize the performance of thermal energy storage tanks are reviewed, and their advantages and disadvantages are analyzed. The study highlights the need for innovative solutions for further research, given the important role of PCM in energy efficiency. Future research should focus on identifying optimal designs, effectively utilizing numerical and simulation models, and ensuring long-term sustainability to maximize the practicality and efficiency of PCM-based TES systems.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：thermal energy storage",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.ijft.2026.101653",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1140/epjc/s10052-026-15706-z",
+      "title": "Electrical conductivity of QGP with quasiparticle quarks and Gribov gluon",
+      "journal": "The European Physical Journal C",
+      "publication_label": "2026-05-05",
+      "published_at": "2026-05-05",
+      "abstract": "We investigate the electrical conductivity of the quark–gluon plasma (QGP) using a non-perturbative resummation scheme incorporating the Gribov-modified gluon propagator. The electrical conductivity is evaluated by solving the relativistic Boltzmann transport equation within the relaxation-time approximation, where the relaxation times are obtained from microscopic two-body scattering amplitudes. A quasiparticle description is employed for quarks, providing a unified framework for studying transport properties across both weakly and strongly coupled regimes. Above the deconfinement transition temperature, we estimate the electrical conductivity of the QGP and compare our results with available lattice QCD data and various phenomenological models, finding good agreement with the lattice results.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：electrical conductivity",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1140/epjc/s10052-026-15706-z",
+      "sources": [
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "866699f8118451d1639d54bcc801226ced5228053d1fb2a00c9362ebb1044b17",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
