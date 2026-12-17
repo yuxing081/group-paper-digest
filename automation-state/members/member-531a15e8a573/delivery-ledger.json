@@ -32,6 +32,17 @@
       "packet_sha": "476ec63444839ab02c3789ee8bd779e8b96580cd",
       "summary_sha": "0a14bdc276e4eb09887d7a2396e1e97e836b4784",
       "message_id": "<179738038759.2648.6841282660057444847@group-paper-digest.local>"
+    },
+    "2026-12-17": {
+      "status": "sending",
+      "dois": [
+        "10.5281/zenodo.22128774",
+        "10.1016/j.ijft.2026.101653",
+        "10.1140/epjc/s10052-026-15706-z"
+      ],
+      "packet_sha": "0c9e48e57aeef3d1665bf22d0ebd0de08afcc134",
+      "summary_sha": "c7a68a636e1505dbdc9c167c9a11244ef5582c74",
+      "message_id": "<179748839075.2371.9479631589938993677@group-paper-digest.local>"
     }
   }
 }
