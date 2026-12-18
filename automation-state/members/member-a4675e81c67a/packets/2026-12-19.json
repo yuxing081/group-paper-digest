@@ -1,0 +1,63 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2026-12-19",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1016/j.jaerosci.2025.106718",
+      "title": "Exploratory application of DMD for particle deposition and fluid field in the respiratory tract",
+      "journal": "Journal of Aerosol Science",
+      "publication_label": "2025-11-20",
+      "published_at": "2025-11-20",
+      "abstract": "Simulating particle deposition in the respiratory tract requires high computational effort due to the intricate airway geometry and complex airflow-particle interactions. To address this challenge, this study introduces the first demonstration of Dynamic Mode Decomposition (DMD) as a reduced-order model to infer the trajectories of inhaled particles during a breathing cycle and to evaluate the applicability of DMD as a fluid field interpolator. The periodic nature of respiration and the predominance of sinusoidal boundary conditions make it well-suited for DMD analysis. Three high-fidelity computational fluid dynamics (CFD) simulations were performed under three different inlet volume airflow conditions for the same realistic adult male anthropomorphic phantom respiratory tract model. Reduced-rank DMD reconstructions were compared to the CFD ground truth, yielding a Mean Relative Error (MRE) of 12% in the velocity field. Additionally, a fourth simulation was conducted at an intermediate point to evaluate the interpolation capability of the parametric DMD framework in complex systems. This interpolation resulted in an MRE of 20%, with the reconstructed flow field capturing dominant fluid modes and overall dynamics, though localized discrepancies reached relative errors up to 70%. While DMD effectively reconstructed fluid fields, preserving mean flow regimes, some deviations were observed in Lagrangian particle tracking, specifically in spatial deposition resolution. However, the method approximated overall particle distribution with an 85% correlation to ground truth and was effective in representing regional deposition patterns across the tracheobronchial tree. These findings support the utility of DMD a computationally efficient approach for fluid field reconstruction and particle transport analysis in respiratory flow simulations.",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle deposition",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.jaerosci.2025.106718",
+      "sources": [
+        "crossref",
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1016/j.jaerosci.2025.106660",
+      "title": "Subject-specific modeling framework for particle deposition using computational fluid dynamics",
+      "journal": "Journal of Aerosol Science",
+      "publication_label": "2025-08-07",
+      "published_at": "2025-08-07",
+      "abstract": "Quantifying particle deposition and dose in the respiratory tract requires a physiologically realistic representation and reproducible computational workflows. However, existing modeling frameworks, such as the International Commission on Radiological Protection (ICRP) compartmental models and the Multiple Path Particle Dosimetry (MPPD) tool, lack detailed deposition profiles and subject-specific capabilities. The combination of advances in computer vision algorithms applied to the respiratory tract and Computational Fluid and Particle Dynamics (CFPD) allows high-fidelity simulations of particle behavior in anatomically accurate geometries derived from individual CT scans. The segmentation, preprocessing, and file preparation task for a CFPD simulation was often time-consuming, and no prior studies to-date have yet presented a fully automated framework. This work presents a fully automated workflow to obtain individualized particle deposition profiles in the human respiratory tract. The pipeline starts with segmenting upper and lower airway geometries using morphological and deep learning-based methods, generating three-dimensional (3D) models from CT imaging data. Next, a series of algorithms are presented to quality check and prepare the 3D geometry for a CFD or CFPD simulation. The preprocessing step includes correcting geometric artifacts, enforcing a physically consistent mesh, and automatically identifying and capping multiple outlets, which is required for CFD/CFPD simulations. These processed models are then input into open-source (OpenFOAM) or commercial (StarCCM+) CFD solvers, where flow and transient particle transport equations - including turbulence and particle-wall interactions are solved under realistic breathing conditions. Finally, the resulting particle deposition profiles can be integrated with Monte Carlo radiation transport codes and state-of-the-art computational phantoms to assess organ-specific absorbed doses in scenarios of radioactive aerosol inhalation. The presented work streamlines respiratory tract segmentation, preprocessing for CFD/CFPD simulations, and integration with dose assessment workflows, reducing manual intervention and improving access to high-fidelity, subject-specific modeling. The high precision in predicted particle deposition and dose distributions can improve personalized treatment strategies in respiratory medicine and refine dose estimates for radiation protection.",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle deposition",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.jaerosci.2025.106660",
+      "sources": [
+        "crossref",
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1016/j.powtec.2025.120999",
+      "title": "The settling behaviour and rheological properties of microbubble-laden froth",
+      "journal": "Powder Technology",
+      "publication_label": "2025-04-02",
+      "published_at": "2025-04-02",
+      "abstract": "In resource processing plants, dewatering froth concentrates is typically challenging due to the strong network structure of particles formed at the plateau borders of stable froth as observed in previous studies. However, these studies have overlooked the impact of bubbles which are essential components of froth. Given the unique properties of microbubbles, such as their ability to reduce the diffusion rate of core gas and withstand mechanical stresses, the objectives of this study were to determine whether microbubbles exist in stable froth and to assess their effect on froth settling. Through settling tests and microscopy analysis, we confirmed the presence of microbubbles ( 100 μm) in stable froth. The results revealed that macrobubble-laden froth readily coalesced during settling, whereas microbubble-laden froth maintained its integrity and moved upwards. Structural analysis further demonstrated that microbubble-laden froth, in contrast to macrobubble-laden froth, was densely packed with finer particles. The small radii of the microbubbles enhanced capillary forces, promoting particle adhesion to bubble surfaces and reducing the likelihood of particle detachment. In addition, amplitude sweep analysis in the oscillatory rheology measurement discovered that the unsettled microbubble-laden froth exhibited a wider linear viscoelastic (LVE) range and lower complex modulus (G*), indicating the froth possessing greater structural resilience with less rigidity under deformation. Meanwhile, frequency sweep analysis discovered lower storage modulus (G′) and loss modulus (G″) values of the unsettled microbubble-laden froth, suggesting that the froth, despite displaying a solid-like behaviour, was characterized by weaker particle interactions and a softer structural framework. These results indicated that the microbubble-laden froth possessed greater adaptability and structural compliance, enabling it to maintain integrity during the settlement process as the root cause of the difficult settling of stable froth.",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle adhesion、particle detachment",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.powtec.2025.120999",
+      "sources": [
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "b3b65db3baa169d4ba9b793121093a63d47232a96cf4f52a4cd069750b7e3645",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
