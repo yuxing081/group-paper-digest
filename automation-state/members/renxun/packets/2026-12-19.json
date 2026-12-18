@@ -1,0 +1,61 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2026-12-19",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1109/access.2026.3655801",
+      "title": "LLM-Empowered Resource Allocation in Wireless Communications Systems",
+      "journal": "IEEE Access",
+      "publication_label": "2026-01-01",
+      "published_at": "2026-01-01",
+      "abstract": "The recent success of large language models (LLMs) has spurred their application in various fields. In particular, there have been growing efforts to integrate LLMs into wireless communications systems. Leveraging LLMs in this domain offers the potential to realize artificial general intelligence (AGI)-enabled wireless networks. In this paper, we investigate the feasibility and characteristics of an LLM-based resource allocation framework. To fundamentally assess the reasoning capability of LLMs, we formulate a representative resource allocation problem involving two transmit pairs, aiming to maximize either energy efficiency (EE) or spectral efficiency (SE). We propose a few-shot learning-based approach that prompts the LLM with channel conditions to infer resource allocation decisions, thereby eliminating the need for explicit model training. To address potential reliability concerns, we further introduce a hybrid strategy that combines the LLM’s output with a conventional low-complexity method, serving as a robust fallback. Through simulations, we demonstrate that the proposed framework achieves up to 96% of the optimal performance in EE maximization. Our performance evaluation also yields two key insights. First, specialized models such as CodeLLaMA demonstrate superior performance, likely due to the structural resemblance between programming tasks and resource allocation problems. Second, the proposed framework achieves more substantial gains in EE optimization, which can be viewed as a continuous approximation problem, compared to SE optimization, which is inherently more discrete and binary in nature. After confirming the feasibility of LLM-based resource allocation through extensive simulations, we address key technical challenges, such as latency, optimal architecture, explainability, and training methodology, that must be overcome for practical deployment, paving the way for the next generation of intelligent wireless systems. Furthermore, the proposed approach is adaptable to a wide range of optimization problems beyond wireless communications, making it applicable to various domains that require intelligent decision-making.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：LLM",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1109/access.2026.3655801",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1109/access.2026.3698694",
+      "title": "From LLM Reasoning to Autonomous AI Agents: A Comprehensive Review",
+      "journal": "IEEE Access",
+      "publication_label": "2026-01-01",
+      "published_at": "2026-01-01",
+      "abstract": "Large language models and autonomous AI agents have evolved rapidly, resulting in a diverse array of evaluation benchmarks, frameworks, and collaboration protocols. Driven by the growing need for standardized evaluation and integration, we systematically consolidate these fragmented efforts into a unified framework. However, the landscape remains fragmented and lacks a unified taxonomy or comprehensive survey. Therefore, we present a side-by-side comparison of benchmarks developed between 2019 and 2025 that evaluate these models and agents across multiple domains. In addition, we propose a taxonomy of approximately 60 benchmarks that cover general and academic knowledge reasoning, mathematical problem-solving, code generation and software engineering, factual grounding and retrieval, domain-specific evaluations, multimodal and embodied tasks, task orchestration, and interactive assessments. Furthermore, we review AI-agent frameworks introduced between 2023 and 2025 that integrate large language models with modular toolkits to enable autonomous decision-making and multi-step reasoning. Moreover, we present real-world applications of autonomous AI agents in materials science, biomedical research, academic ideation, software engineering, synthetic data generation, chemical reasoning, mathematical problem-solving, geographic information systems, multimedia, healthcare, and finance. We then survey key agent-to-agent collaboration protocols, namely the Agent Communication Protocol (ACP), the Model Context Protocol (MCP), and the Agent-to-Agent Protocol (A2A). Finally, we discuss recommendations for future research, focusing on advanced reasoning strategies, failure modes in multi-agent LLM systems, automated scientific discovery, dynamic tool integration via reinforcement learning, integrated search capabilities, and security vulnerabilities in agent protocols.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：LLM",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1109/access.2026.3698694",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1109/mnet.2026.3701808",
+      "title": "Toward LLM Democratization: When LLM Meets P2P Network",
+      "journal": "IEEE Network",
+      "publication_label": "2026-01-01",
+      "published_at": "2026-01-01",
+      "abstract": "While Large Language Models (LLMs) signify a paradigm shift in AI, their dominant centralized architecture is plagued by fragility, functional constraints, and privacy risks. A decentralized alternative is now viable, driven by the convergence of model optimizations enabling powerful LLMs on consumer hardware, and the vast, underutilized computing power of billions of edge devices. Harnessing this distributed fabric requires a new networking paradigm, and we identify Peer-to-Peer (P2P) networks as the key to democratizing advanced LLM access. To this end, we propose a novel P2P architecture that orchestrates a distributed network for both shared computation and collaborative knowledge integration. Our layered framework enables decentralized scheduling to harness the computational power and contextual knowledge of end-user devices, with the design goal of achieving secure execution and privacy preservation. Additionally, it ensures interoperability with emerging AI protocols for dynamic service discovery and agent discovery. This paper details the architecture and outlines a research roadmap toward a more accessible, participatory, and democratized AI ecosystem, built from the bottom up.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：LLM",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1109/mnet.2026.3701808",
+      "sources": [
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "be2e20a244de0413a13906e269e08f30e3d659d25d6a5ab1152e58e0e93e89dc",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
