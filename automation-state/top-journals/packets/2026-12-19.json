@@ -1,0 +1,28 @@
+{
+  "kind": "assistant_top_journals_packet",
+  "date": "2026-12-19",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1038/s41586-026-11367-w",
+      "title": "Evidence for superconductivity onset close to 270 K in pressurized ternary La–Sc–H",
+      "journal": "Nature",
+      "abstract": "Superconductivity approaching room temperature has recently been reported in ternary lanthanum-scandium (La-Sc) hydrides at pressures above 200 GPa (refs. 1,2); however, another study did not reproduce the reported high-superconducting-transition-temperature (Tc) state3. This discrepancy highlights the importance of experimental reproducibility in high-pressure hydride superconductivity research, particularly given the considerable technical challenges of sample synthesis and electrical transport measurements at pressures exceeding 200 GPa. Here we develop an in situ fabrication and transfer process based on focused-ion-beam techniques to prepare microstructured LaSc2 precursors and synthesize La-Sc hydrides at pressures of 240-260 GPa. Electrical transport measurements reveal superconducting behaviour with onset transition temperatures T c onset ranging from 258 K to 267 K (zero-resistance temperature T c zero up to 243 K). Zero resistance is observed within our experimental detection limit and persists to the lowest measured temperature of 2 K, and the superconducting transition shifts to lower temperatures under applied magnetic fields and remains stable for more than 280 days. Furthermore, we observe hysteresis in the magnetoresistance below T c onset , providing evidence for vortex pinning in La-Sc hydrides, a characteristic feature of type-II superconductivity. We also observe magnetoresistance oscillations that may reflect Josephson interference between multiple superconducting paths. Our work further substantiates near-room-temperature superconductivity in ternary La-Sc hydrides under high pressure and opens opportunities for pursuing superconducting quantum functionalities based on hydride superconductors.",
+      "publication_date": "2026-12-16",
+      "evidence_source": "OpenAlex abstract"
+    },
+    {
+      "doi": "10.1126/science.ads9600",
+      "title": "Lander observations of a rock with centimeter-sized olivine clasts sourced from the lunar mantle",
+      "journal": "Science",
+      "abstract": "The composition of the lunar mantle records information about the formation and evolution of the Moon. However, no lunar samples are known to be directly derived from the mantle. We use data from the Smart Lander for Investigating Moon to study a rock located at the landing site, near Shioli crater. The mineralogy, clast size, and Mg# (molar ratio between Mg and Fe) of the rock indicate that its olivine content was sourced from the lunar mantle. Combining this in-situ measurement with global observations from orbit by the Selenological and Engineering Explorer (Kaguya), we calculate the Mg# of the shallow part of the mantle. The resulting value is consistent with models of lunar mantle overturn and constrains the bulk composition of the Moon.",
+      "publication_date": "2026-12-17",
+      "evidence_source": "OpenAlex abstract"
+    }
+  ],
+  "coverage": {
+    "Nature": "queried",
+    "Science": "queried",
+    "Cell": "queried"
+  }
+}
