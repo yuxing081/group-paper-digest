@@ -1,0 +1,61 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2026-12-19",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.15330/pcss.27.1.152-157",
+      "title": "Dielectric properties and electrical conductivity of FeGa0.8In1.2Se4 crystals on alternating current",
+      "journal": "Physics and Chemistry of Solid State",
+      "publication_label": "2026-03-27",
+      "published_at": "2026-03-27",
+      "abstract": "Dielectric permeability and electrical conductivity of FeGa0.8In1.2Se4 crystal at different frequencies and temperatures were studied. It was determined that the real and imaginary parts of the dielectric permittivity were subjected to a significant degree of dispersion, which has the character of relaxation. In this crystal, the regularity σ ~ fS (0.1≤ S ≤ 1.0) is satisfied for electrical conductivity in the temperature range 295 ÷ 358 K and the frequency range 2·104 ÷ 106 Hz and it is assumed that there is a hopping conduction mechanism. The activation energy of charge carriers for the FeGa0.8In1.2Se4 crystal was determined.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：electrical conductivity",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.15330/pcss.27.1.152-157",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1134/s0036029526700734",
+      "title": "Electrical Conductivity of FLiNaK–LaF3 Melts",
+      "journal": "Russian Metallurgy (Metally)",
+      "publication_label": "2026-03-01",
+      "published_at": "2026-03-01",
+      "abstract": "Mixtures of molten fluoride salts can be considered as possible high-temperature liquid fuels and coolants for molten salt reactors. The temperature dependence of the electrical conductivity of the molten ternary eutectic LiF–KF–NaF (FLiNaK) containing from 0 to 27 mol % lanthanum fluoride is studied in the ranges from the liquidus temperature of each composition to 800°C. A significant decrease in the electrical conductivity of the molten system FLiNaK–LaF3 is shown with increasing lanthanum fluoride concentration. The temperature dependences of the electrical conductivity of the molten system are approximated by second-order polynomials. In the Arrhenius coordinates, the values of electrical conductivity in a small temperature range (about 200°C) can be approximated by a linear equation. When the LaF3 concentration increases, the effective values of the activation energies of electrical conduction calculated using experimental data decrease slightly. The increase in the activation energy indicates strengthening of the bonds between particles. The detected changes in the electrical conductivity of the FLiNaK–LaF3 melt after adding lanthanum fluoride can be explained by the formation of anionic groups during the dissolution of LaF3 in the liquid phase.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：electrical conductivity",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1134/s0036029526700734",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1038/s41467-026-69357-5",
+      "title": "Enhancing electrical conductivity by defects in metals",
+      "journal": "Nature Communications",
+      "publication_label": "2026-02-09",
+      "published_at": "2026-02-09",
+      "abstract": "High electrical conductivity is crucial for electrics, electronics, communications. Eliminating defects such as grain boundaries and impurities is a primary approach to enhancing electrical conductivity in metals. Although reducing electron-phonon interaction can further contribute to electrical conductivity, only a marginal enhancement is obtained by imposing external pressure even high up to gigapascal. Here we report a contrary strategy to transforming defects into conductive benefits, by forming abundant defects of severely distorted lattice via heterogeneous interface-assisted plastic deformation in metal (copper). Such lattice distortions are generated under a non-extreme condition, and cause internal giant local stress significantly suppressing electron-phonon coupling and thus reducing phonon-caused electron scattering. Consequently, a striking bulk electrical conductivity of > 110% IACS is obtained in the copper at room temperature, which is equivalent to the effect of an external high pressure of about 10 gigapascals. Our work provides an extendable approach for developing high-performance metal conductors.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：electrical conductivity",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1038/s41467-026-69357-5",
+      "sources": [
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "866699f8118451d1639d54bcc801226ced5228053d1fb2a00c9362ebb1044b17",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
