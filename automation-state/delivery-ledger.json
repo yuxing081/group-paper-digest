@@ -39,6 +39,17 @@
       "packet_sha": "476691537421f99f6ff4e0de76ca784e41435a64",
       "summary_sha": "0ce50cf15f616d3e2bc743616df8ce35adbefe3e",
       "message_id": "<179748838525.2368.10012052896310667853@group-paper-digest.local>"
+    },
+    "2026-12-18": {
+      "status": "sending",
+      "dois": [
+        "10.1080/02786826.2026.2671288",
+        "10.1016/j.powtec.2026.122502",
+        "10.1016/j.ces.2026.123467"
+      ],
+      "packet_sha": "a98e4677d375da882812ceb5d3dff4018db59206",
+      "summary_sha": "70ada472555d79ad79a4cca5e46488d74290a2a8",
+      "message_id": "<179755320236.2418.14320274504532885353@group-paper-digest.local>"
     }
   }
 }
