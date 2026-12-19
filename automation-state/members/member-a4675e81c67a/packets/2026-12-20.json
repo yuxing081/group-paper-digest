@@ -1,0 +1,64 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2026-12-20",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1016/j.jaerosci.2024.106351",
+      "title": "Particle tracking schemes for micron particle deposition in a 90° pipe bend and nasal airway geometry",
+      "journal": "Journal of Aerosol Science",
+      "publication_label": "2024-02-21",
+      "published_at": "2024-02-21",
+      "abstract": "Computational studies of micron particle deposition is used to predict inhaled particles through the nasal cavity for understanding drug delivery or toxicology risks. To ensure reliable results in future studies, this study evaluated particle tracking schemes and determined the most appropriate settings for predicting micron particle deposition in a pipe bend and nasal cavity geometry. Micron particles were injected into a fully developed 90° pipe bend under a turbulent flow regime with Reynolds number, Re = 10 000, for comparison with existing data in the literature. Similarly, the micron particles were released into a more complex geometry, a human nasal cavity. The study found that although the high-resolution tracking is the default and preferred option set out by Ansys-Fluent, the 5μm particle tested travelled further than when the high-resolution tracking was off. This was rectified by setting the wall nodal velocity to zero. All particle tracking schemes performed well and were suitable for predicting deposition for particle diameters >5μm, with high-resolution tracking and setting the wall nodal velocity to zero. However, the results become sensitive to the particle scheme when dealing with particle diameters ¡ 5μm. The lower-order schemes overpredict deposition, while the higher-order schemes have zero deposition in the pipe bend unless wall nodal velocity is set to zero. This study provides a list of recommended settings to best simulate particle deposition efficiency in Ansys Fluent (v2023R2), although future releases of the CFD software may incorporate these settings as default options.",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle deposition",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.jaerosci.2024.106351",
+      "sources": [
+        "crossref",
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1080/02786826.2023.2215277",
+      "title": "Theoretical derivation of particle collision kernels and its enhancement at a high concentration from a first-time-passage approach in the diffusive regime",
+      "journal": "Aerosol Science and Technology",
+      "publication_label": "2023-06-05",
+      "published_at": "2023-06-05",
+      "abstract": "A theoretical explanation for obtaining collision kernels from the first-time passage approach proposed by [Gopalakrishnan, R., & Hogan Jr., C. J. (2011). Aerosol Science and Technology, 45(12), 1499–1509] is developed in this work. This new approach leads to an interesting correction for particle coagulation at high concentrations and enlights the limitations of classical derivations by [Fuchs, N. A. (1964). Dover Publications] and [Friedlander, S. K. (2000). (Vol. 198). New York: Oxford University Press] where the transient part of the diffusive collision kernel is typically neglected. Copyright © 2023 American Association for Aerosol Research",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle collision",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1080/02786826.2023.2215277",
+      "sources": [
+        "crossref",
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1080/02786826.2022.2132133",
+      "title": "Experimental analysis of particle deposition in fibrous depth filters during gas cleaning using X-ray microscopy",
+      "journal": "Aerosol Science and Technology",
+      "publication_label": "2022-10-24",
+      "published_at": "2022-10-24",
+      "abstract": "Microscopic data on airborne particle separation in depth filters are a key for understanding and predictive modeling of the evolution of filtration properties such as pressure drop and efficiency during the filtration process. Tomographic imaging techniques (e.g., MRI, CT) are excellent methods for 3D-resolved analysis of microscopic loading behavior, but these are often limited in terms of spatial resolution and because of the low contrast between filter material and particles. In this study, an X-ray microscope was used to analyze the separation of iodine-containing particles (d50,3 =1.5 µm) in a coarse dust filter (porosity: 0.98; fiber diameter: 24 µm). The use of iodine-containing particles produced sufficient contrast for segmentation and analysis of the particle deposits produced during filtration. The established method allowed the analysis of the deposits within the material in terms of mass, size distribution, and the shape of the formed deposits in time and space. The data presented in this work provide new insights and methods for an improved understanding of the dynamic behavior of filter materials.",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle deposition",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1080/02786826.2022.2132133",
+      "sources": [
+        "crossref",
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "b3b65db3baa169d4ba9b793121093a63d47232a96cf4f52a4cd069750b7e3645",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
