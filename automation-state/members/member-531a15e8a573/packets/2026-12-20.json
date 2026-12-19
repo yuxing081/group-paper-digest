@@ -1,0 +1,61 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2026-12-20",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1029/2025gl119626",
+      "title": "Multi‐Scale Electrical Conductivity Model of the Contiguous United States",
+      "journal": "Geophysical Research Letters",
+      "publication_label": "2026-02-23",
+      "published_at": "2026-02-23",
+      "abstract": "The completion of the Magnetotelluric (MT) USArray across the contiguous US enables continental‐scale 3‐D imaging of the asthenosphere‐lithosphere electrical structure. We present a novel 3‐D model of the contiguous United States (MECMUS), derived from a single inversion of the now‐completed USMTArray data set. To make the problem computationally feasible, we applied a novel multi‐scale 3‐D imaging approach. Based on locally refined model grids, it enables accurate modeling of 3‐D physics over a broad frequency range and electrical resistivity imaging from the upper crust to asthenospheric mantle. The model unveils a coherent view of electric signatures associated with sedimentary basins, cratonic margins, continental magmatism, and metasomatic processes. We compare variations in electrical conductivity and seismic velocities and explore correlations with critical mineral deposits, surface heat flow, and major tectonic blocks. MECMUS facilitates a wide range of applications from mineral and geothermal resource studies to a more accurate modeling of space weather hazards.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：electrical conductivity",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1029/2025gl119626",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1109/tia.2026.3660797",
+      "title": "Electrical Conductivity Measurement of Additively Manufactured Components",
+      "journal": "IEEE Transactions on Industry Applications",
+      "publication_label": "2026-02-03",
+      "published_at": "2026-02-03",
+      "abstract": "Metal Additive Manufacturing is an enabling technology in realising novel windings for high-efficiency, high-powerdensity electrical machines and wound components, essential in meeting future Net Zero ambitions. However, the nature of additive fabrication processes can lead to variability in resulting electrical properties. This study aims to establish a reliable and repeatable measurement procedure specifically tailored to metallic additively manufactured materials to support accurate design in electrical applications. A practical measurement protocol based on ASTM B193 is presented to establish the electrical conductivity and temperature coefficient of resistance of additively manufactured conductors. A standardised serpentine specimen geometry is proposed to satisfy the dimensional criteria of the standard while accounting for the typical build limitations of additive manufacturing processes, thereby improving manufacturing efficiency. Two measurement arrangements, high and low current, were investigated in combination with two temperature control methods, namely, steady state and transient. The results show a strong correlation with established reference data, validating the accuracy, repeatability, and robustness of the proposed approach. Among the tested configurations, the low current steady state arrangement yielded the highest precision, with a mean error of 2.2%, followed by the high current transient method at 4.4%, demonstrating the suitability of the method",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：electrical conductivity",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1109/tia.2026.3660797",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.3103/s0003701x26600578",
+      "title": "Thermal Energy Storage in Greenhouses: A Brief Critical Review",
+      "journal": "Applied Solar Energy",
+      "publication_label": "2026-02-01",
+      "published_at": "2026-02-01",
+      "abstract": "This paper examines modern approaches to the design and modeling of thermal energy storage (TES) systems for solar greenhouses. It is shown that integrating TES with solar collectors helps stabilize the indoor microclimate and reduce fossil fuel consumption. Particular attention is given to the application of phase change materials (PCMs), which offer high energy storage density and the ability to maintain a nearly constant temperature during phase transition. Key factors affecting TES performance are analyzed, including thermal stratification, PCM selection, tank geometry, and heat transfer enhancement techniques (fins, metal foams, nanoparticles). Durability issues are also discussed, such as PCM degradation resistance, sealing, and corrosion resistance of containers. Special emphasis is placed on the use of numerical methods such as the finite difference method, computational fluid dynamics (CFD), and TRNSYS for analyzing transient charging and discharging processes. It is shown that integrated dynamic models enable consideration of interactions among all system components and allow real-time optimization of control strategies.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：thermal energy storage",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.3103/s0003701x26600578",
+      "sources": [
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "866699f8118451d1639d54bcc801226ced5228053d1fb2a00c9362ebb1044b17",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
