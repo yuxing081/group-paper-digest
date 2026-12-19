@@ -1,0 +1,28 @@
+{
+  "kind": "assistant_top_journals_packet",
+  "date": "2026-12-20",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1038/s41586-026-11371-0",
+      "title": "Neglected carbon leakage across global metal recycling supply chains",
+      "journal": "Nature",
+      "abstract": "Recycling is recognized as an effective strategy for reducing primary resource extraction1,2, yet its reliance on globalized supply chains creates an overlooked carbon-leakage challenge3. Although secondary production generally emits less carbon than primary production4-6, tracing emissions to their geographic and sectoral origins across the globe might reveal substantial cross-border displacement7,8. Here we use data from 2017, the latest available data for global metal trade and recycling across 160 regions, and show that global metal recycling generates 1,171.1 Mt CO2-eq (90% uncertainty range 1,084.3-1,263.4) in 2017. Depending on the metal category, 23.9-40.8% of emissions occur outside the regions in which recycling is completed. On a per-tonne basis, carbon leakage is greater in recycling than in primary supply chains for most metals. European countries are major recycling hubs, whereas associated upstream emissions often occur elsewhere, with, for example, the materials sector of India supporting recycled iron and steel of Italy. Although the geography of metal trade and recycling is in flux, we use our 2017 results as a historical benchmark and project that by 2035, coordinated stakeholder-specific interventions, such as decarbonizing and improving recycling efficiency, alongside behavioural changes by firms and consumers, could reduce recycling-related carbon leakage by 62.0-63.8% across metals, compared with the 2035 baseline scenario (90% uncertainty ranges 56.3-69.1%). Our findings suggest that the climate benefits of recycling depend not only on replacing primary production but also on decarbonizing the global supply chains that support recycling.",
+      "publication_date": "2026-12-16",
+      "evidence_source": "OpenAlex abstract"
+    },
+    {
+      "doi": "10.1126/science.adw7532",
+      "title": "Signatures of superconductivity near reentrant and fractional quantum anomalous Hall insulators",
+      "journal": "Science",
+      "abstract": "Two-dimensional moiré Chern bands provide a highly tunable platform for exploring a variety of many-body quantum phases. Flat Chern bands can, in principle, host exotic superconducting phases together with fractional topological phases. Here, we report the observation of integer and fractional quantum anomalous Hall effects, the reentrant quantum anomalous Hall effect, and signatures of superconductivity within the first moiré Chern band of twisted bilayer MoTe2. The superconducting phase emerges from a valley-polarized normal state exhibiting anomalous Hall effects and lies adjacent to the fractional and reentrant quantum anomalous Hall states. Our work expands the understanding of emergent quantum phenomena in moiré Chern bands.",
+      "publication_date": "2026-12-17",
+      "evidence_source": "OpenAlex abstract"
+    }
+  ],
+  "coverage": {
+    "Nature": "queried",
+    "Science": "queried",
+    "Cell": "queried"
+  }
+}
