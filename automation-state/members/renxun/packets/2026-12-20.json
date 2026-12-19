@@ -1,0 +1,61 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2026-12-20",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1109/tifs.2026.3737714",
+      "title": "LLMs Cannot Reliably Judge (Yet?): A Comprehensive Assessment on the Robustness of LLM-as-a-Judge",
+      "journal": "IEEE Transactions on Information Forensics and Security",
+      "publication_label": "2026-01-01",
+      "published_at": "2026-01-01",
+      "abstract": "Large Language Models (LLMs) have demonstrated exceptional capabilities across diverse tasks, driving the development and widespread adoption of LLM-as-a-Judge systems for automated evaluation, including red teaming and benchmarking. However, these systems are susceptible to adversarial attacks that can manipulate evaluation outcomes, raising critical concerns about their robustness and trustworthiness. Existing evaluation methods for LLM-based judges are often fragmented and lack a unified framework for comprehensive robustness assessment. Furthermore, the impact of prompt template design and model selection on judge robustness has rarely been explored, and their performance in real-world deployments remains largely unverified. To address these gaps, we introduce RobustJudge (https://github.com/S3IC-Lab/RobustJudge), a fully automated and modularly extensible framework designed to systematically evaluate the robustness of LLM-as-a-Judge across task datasets, judge prompt templates, judge models, attacks, and defenses. Specifically, RobustJudge investigates the effectiveness of 15 attack methods and 8 defense strategies across 13 models (RQ1), examines the impact of prompt template design and model selection (RQ2), and evaluates the security of real-world deployments (RQ3). Our study yields three main findings: 1) LLM-based judges remain susceptible under both pointwise and pairwise protocols. The combined Attack exhibits the strongest and most transferable performance among those evaluated, while the evaluated defenses exhibit no universal dominance across robustness, benign utility, and computational cost. 2) Robustness is highly sensitive to both prompt-template and judge model choices. 3) Optimization-based attack combined with long suffixes can substantially inflate scores returned by both PAI-Judge variants.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：LLM",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1109/tifs.2026.3737714",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.18420/modellierung2026-ws-13",
+      "title": "MAL-LLM",
+      "journal": "Gesellschaft für Informatik (GI)",
+      "publication_label": "2026-01-01",
+      "published_at": "2026-01-01",
+      "abstract": "The increasing complexity of critical infrastructure necessitates precise threat modeling, yet creating Domain-Specific Languages (DSLs) using the Meta Attack Language (MAL) framework remains a labor-intensive bottleneck requiring dual expertise in domain security and formal grammar. This paper introduces and showcases MAL-LLM, a web-based application designed to operationalize automated threat modeling by transforming unstructured incident reports into syntactically accurate, compilable MAL languages. Leveraging a scalable architecture, the system utilizes Google’s Gemini Pro 3.0 combined with a Retrieval-Augmented Generation (RAG) pipeline to ground generation in standardized security knowledge (CAPEC). A key innovation is the enforcement of structural constraints via Pydantic schemas and a ’compiler-in-the-loop’ validation process, which checks for syntax errors common in traditional Large Language Model outputs.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：LLM",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.18420/modellierung2026-ws-13",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1073/pnas.2516995122",
+      "title": "SR-LLM: An incremental symbolic regression framework driven by LLM-based retrieval-augmented generation",
+      "journal": "Proceedings of the National Academy of Sciences",
+      "publication_label": "2025-12-22",
+      "published_at": "2025-12-22",
+      "abstract": "Symbolic regression (SR) has regained research prominence as deep learning advancements accelerate the search for analytical models from observational data. However, the vast search space often hinders existing algorithms to yield complex analytical expressions. We present SR-LLM, an SR framework integrating retrieval-augmented generation mechanisms based on large language models (LLM) to achieve incremental learning. Specifically, our framework is capable of leveraging accumulated prior knowledge and past exploration results from external knowledge bases to retrieve the most relevant information for current regression tasks. It first composes prior information into small symbolic groups with the assistance of the LLMs and then utilizes deep reinforcement learning to combine these groups to formulate complex yet explainable analytic expressions that are more easily understood by humans. The capability for efficient knowledge utilization enables our framework to integrate all previous human experiences and exploration results, effectively learning by standing on the shoulders of giants. To validate the effectiveness of our proposed method, we not only test the framework on popular symbolic regression benchmarks but also extend its application to a domain where the explicit optimal model remains controversial: how to analytically describe human car-following behavior based on observed vehicle trajectories? Experiments confirm that our method outperforms on standard benchmarks, successfully rediscovers famous traditional car-following models and discovers new models from empirical trajectory data, achieving both fitting effectiveness and interpretability.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：LLM",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1073/pnas.2516995122",
+      "sources": [
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "be2e20a244de0413a13906e269e08f30e3d659d25d6a5ab1152e58e0e93e89dc",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
