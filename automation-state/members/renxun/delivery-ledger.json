@@ -164,6 +164,17 @@
       "packet_sha": "22b3029fde99748a8a649b8a4e0a1866eaa7dd3e",
       "summary_sha": "611b7ba36f7ebf6c19775e3c21501f0fd9c62452",
       "message_id": "<179763961456.2360.13763391967293665338@group-paper-digest.local>"
+    },
+    "2026-12-20": {
+      "status": "sending",
+      "dois": [
+        "10.1109/tifs.2026.3737714",
+        "10.18420/modellierung2026-ws-13",
+        "10.1073/pnas.2516995122"
+      ],
+      "packet_sha": "d15fe09c35e0f54f1abe0698d45fbaca73ff5f6d",
+      "summary_sha": "30ebdcfa8a9601f41a4e164d4f0ab3f42d56f15f",
+      "message_id": "<179772602234.2493.2211009404325757855@group-paper-digest.local>"
     }
   }
 }
