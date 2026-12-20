@@ -1,0 +1,28 @@
+{
+  "kind": "assistant_top_journals_packet",
+  "date": "2026-12-21",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1038/s41586-026-11372-z",
+      "title": "Reversible lignin stabilization during aqueous alkaline pulping",
+      "journal": "Nature",
+      "abstract": "Lignin's uncontrolled condensation during industrial pulping has long limited the valorization of technical lignin for chemical production. Several 'lignin-first' processes have been proposed to chemically stabilize lignin during biomass fractionation, allowing its valorization to mono- or bisphenols or as high-performance adhesives1-3. However, all these methods are orthogonal to traditional pulping, starting with their systematic use of organic solvents to solubilize lignin and facilitate stabilization. Here we used borate and boronate chemistry to stabilize lignin under traditional aqueous alkaline pulping conditions. Notably, boric acid (BA) reversibly formed cyclic borate esters with lignin's β-O-4 hydroxyl groups in water, enhancing lignin solubility beyond Kraft lignin, thereby providing an alternative to Na2S for dissolving lignin during fractionation. Simple acidification and washing led to near-complete deprotection of BA and produced uncondensed lignin that could be used directly as a wood adhesive or hydrogenolyzed to monophenolics at yields roughly threefold those of lignin extracted without BA. The process recovered 95% glucan as cellulosic fibres with comparable properties to Kraft pulp and 80-90% xylan with greater than 96% purity. BA thus provides a chemically compatible route to integrate lignin-first chemistry and xylan recovery into existing pulp mills.",
+      "publication_date": "2026-12-16",
+      "evidence_source": "OpenAlex abstract"
+    },
+    {
+      "doi": "10.1126/science.adx4103",
+      "title": "Non-Landau quasiparticles in strain-tuned Sr 2 RuO 4",
+      "journal": "Science",
+      "abstract": "Interacting electrons can form metallic states beyond the Fermi liquid paradigm, a conceptual frontier of many-body physics mainly explored through bulk thermodynamics and transport. By contrast, the microscopics of anomalous single-particle excitations underlying non-Fermi liquid properties have been more challenging to uncover. In this study, we spectroscopically mapped such quantum-critical excitations in strontium ruthenate (Sr2RuO4) under uniaxial pressure by implementing technical advances combining focused ion beam micromilling with laser angle-resolved photoemission. Our experiments reveal a remarkable robustness of quasiparticles. As Sr2RuO4 is tuned through the critical point, quasiparticles acquire an anomalous non-Landau scattering rate but show no sign of a singularity in either the residue or the mass enhancement. These experiments serve as a benchmark for the theory of van Hove systems and anomalous metals.",
+      "publication_date": "2026-12-17",
+      "evidence_source": "OpenAlex abstract"
+    }
+  ],
+  "coverage": {
+    "Nature": "queried",
+    "Science": "queried",
+    "Cell": "queried"
+  }
+}
