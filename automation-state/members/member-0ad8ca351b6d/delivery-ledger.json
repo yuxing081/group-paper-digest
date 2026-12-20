@@ -1,3 +1,15 @@
 {
-  "batches": {}
+  "batches": {
+    "2026-12-20": {
+      "status": "sending",
+      "dois": [
+        "10.1016/j.jmrt.2026.04.123",
+        "10.30880/ijie.2024.16.06.001",
+        "10.1002/maco.202314032"
+      ],
+      "packet_sha": "6f39d94b255a5e7b31a7b95c8469724555395d4e",
+      "summary_sha": "16c20ad048d5482f2b9b6842d0d2e86eea2e467a",
+      "message_id": "<179775850511.2505.13323117331610053523@group-paper-digest.local>"
+    }
+  }
 }
