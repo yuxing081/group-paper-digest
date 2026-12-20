@@ -1,0 +1,64 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2026-12-21",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1016/j.ces.2022.118157",
+      "title": "A method to predict particle collision speeds in fluidized beds",
+      "journal": "Chemical Engineering Science",
+      "publication_label": "2022-10-05",
+      "published_at": "2022-10-05",
+      "abstract": "The target of this method is gas–solid fluidized beds, in which the particles progressively become coated with liquid or generally become sticky for any reason. Previous studies have shown that the restitution coefficient of wet particle collisions depends on the speed at which the particles collide. Moreover, below a critical collision speed, the particles fail to rebound at all. Therefore, predicting particle collision speeds is important. Current methods to predict collision speeds are computationally expensive. The present method provides an analytical expression for particle collision speed, making it convenient for evaluating the potential for agglomeration. Moreover, it provides a basis for understanding the speed of particle motion in fluidized beds—usually only accessible through time-consuming numerical simulations—by anticipating the outcome of what is largely a repetitive computation of particle–particle collision and re-acceleration by the gas flow. The method combines the mean free time between inelastic particle collisions (with provision for collective particle motion), which cause them to lose kinetic energy, and the drag force by the turbulent gas flow on the particles, which accelerates them prior to their next collision. To validate the method, the results are compared to corresponding computational fluid dynamics (CFD) - discrete element method (DEM) calculations.",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle collision",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.ces.2022.118157",
+      "sources": [
+        "crossref",
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1080/02786826.2022.2109451",
+      "title": "Particle deposition at patterned bend regions as a supplementary air cleaning technique in ventilation ducting systems",
+      "journal": "Aerosol Science and Technology",
+      "publication_label": "2022-08-18",
+      "published_at": "2022-08-18",
+      "abstract": "Particle deposition can occur at several locations of ventilation ducts, including straight region and bend region, where could be a reservoir for microbes and affect the air quality of the built environment. Recently, an energy-efficient air cleaning technique was proposed by mounting washable patterned substrates on the ventilation ducting systems. The patterned surfaces act as a filter and enhance particle deposition, but the deposition has been mainly studied for the straight ducting with fully developed turbulent flow. In this work, the particle deposition study on patterned surface is extended to bend regions where the turbulent flow is not fully developed. The deposition rates of submicron- and micron-particles with seven particle sizes (0.1, 0.3, 0.5, 1.0, 2.0, 3.0, and 5.0 μm) on patterned bends were calculated. Bends of 45°, 60°, 90°, 150°, and 180° were numerically investigated. It was found that the non-dimensional deposition velocity for the patterned bend duct of obtuse angles is larger than that of acute angles. The deposition velocity of the patterned bends is not as large as a high-grade filter, but the enhanced pressure drop caused by the patterned bend regions is much lower than the filter, thus achieving the same magnitude of overall efficiency. Given the fact that the patterned surfaces can be easily cleaned and reused, they are suitable to be installed at both bend regions and straight duct as a technique of regular duct cleaning and a supplementary air cleaning technique in ventilation ducting systems. Copyright © 2022 American Association for Aerosol Research",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle deposition",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1080/02786826.2022.2109451",
+      "sources": [
+        "crossref",
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1080/02786826.2022.2086034",
+      "title": "Potential effects of inhaler mouthpiece size on particle deposition in the human upper airway",
+      "journal": "Aerosol Science and Technology",
+      "publication_label": "2022-07-11",
+      "published_at": "2022-07-11",
+      "abstract": "Understanding the impact of inhaler mouthpiece sizes on particle transport and deposition in the human upper airway is important to optimize inhaler designs toward improving the therapeutic efficacy of inhaled drug delivery. This study demonstrates the potential effects of inhaler mouthpiece size on particle deposition in the human pharynx. MRI scans of two healthy human volunteers using a small and a large inhaler mouthpiece mockup were acquired. Four 3 D models of the pharynx were reconstructed from the MRI images, and CFD simulations using discrete phase modeling and polydisperse particles (MMD: 6.96 μm, span: 1.38 μm) were performed using two different transient flow profiles to investigate particle deposition with different peak flow rates. The results showed that particle deposition in the pharynx associated with a large mouthpiece and low peak flow rate (27 L/min) is more than 80% in one of the subjects, which is a onefold higher compared to when the subject was with the small inhaler mouthpiece. The cases with a small inhaler mouthpiece and high peak flow rate (85 L/min) have the least number of particles deposited in the upper airways of both subjects. The use of large inhaler mouthpiece results in an erratic distribution of particles deposition, with a higher concentration of particles in the oral cavity, not observed with the small inhaler mouthpiece. The results from this work provide further evidence to existing literature that inhaler mouthpiece size matters and that it produces intra and inter-individual variations in drug particle deposition characteristics in the human upper airway.",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle deposition",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1080/02786826.2022.2086034",
+      "sources": [
+        "crossref",
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "b3b65db3baa169d4ba9b793121093a63d47232a96cf4f52a4cd069750b7e3645",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
