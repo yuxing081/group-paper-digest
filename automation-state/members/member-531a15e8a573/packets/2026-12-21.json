@@ -1,0 +1,61 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2026-12-21",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.12688/f1000research.176639.2",
+      "title": "Thermal Energy Storage Technologies: A Review of Current Landscape and Future Directions",
+      "journal": "F1000Research",
+      "publication_label": "2026-01-20",
+      "published_at": "2026-01-20",
+      "abstract": "Thermal Energy Storage (TES) is a critical technology for enhancing the reliability, flexibility, and efficiency of renewable energy systems. This review paper provides an inclusive study of TES mechanisms like sensible heat storage (SHS), latent heat storage (LHS), thermochemical energy storage (TCES), and hybrid systems, and emphasizing their operating principle, material property, and application context. Key performance indicators such as energy density (50–1200 kJ/kg), efficiency (70–95%), and thermal conductivity (0.2–10 W/m·K) are systematically assessed alongside environmental impacts and recyclability. This paper shows thermal energy storage options by incorporating nano-enhanced phase change materials, reversible thermochemical reactions for seasonal storage, and innovative system designs that improve operational responsiveness and grid integration. Despite substantial advancements in thermal energy storage technologies, several critical challenges continue to hinder their widespread adoption and long-term reliability. Issues of material durability, economic feasibility, and large-scale deployment remain unresolved, especially for high-temperature and long-duration storage applications. Addressing these limitations is essential to unlock the full potential of TES in supporting sustainable energy systems. This paper reviews that to emphasize individual storage mechanisms, synthesizes technological progress, deployment insights, and regional relevance to establish a framework for selecting and advancing TES solutions that support low-carbon energy transitions, industrial decarbonization, and climate-resilient infrastructure.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：thermal energy storage",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.12688/f1000research.176639.2",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.3390/thermo6010005",
+      "title": "Analysis of Thermodynamic Processes in Thermal Energy Storage Vessels",
+      "journal": "Thermo",
+      "publication_label": "2026-01-06",
+      "published_at": "2026-01-06",
+      "abstract": "To balance the quantity of heat generated and consumed, thermal energy storage systems are crucial for power plants and district heating systems. Particularly when phase transitions and pressure variations are not adequately covered in the existing literature, their work frequently takes place under complicated, changing temperature and fluid dynamic settings. The goal of this research is to create a thermodynamic model that incorporates the effects of steam condensation, steam injection, and heating failures to describe the transient behaviour of temperature and pressure in pressure vessels containing single-phase and two-phase fluids. To account for nonlinear, temperature-dependent steam properties, as well as initial and boundary constraints, the study proposes energy balance models for hot water and saturated steam cases. Numerical simulations evaluating sensitivity to parameter changes are presented alongside analytical solutions for isochoric and isobaric systems. The model also includes direct steam injection heating and the use of a heat exchanger. It explains the changes in temperature and pressure that occur in thermal energy storage systems over time, including significant events such as steam cushion collapse and condensate drainage. According to the sensitivity analysis, the main factors influencing the system’s safety limitations and transient dynamic phenomena are thermal power, heat exchanger capacity, and thermal insulation efficiency. The proposed thermodynamic model closes a major gap in the literature by providing reliable predictions of the transient behavior needed for the safe design and reliable operation of pressure vessels utilized for heat storage in district heating networks. This model can be used by engineers and researchers to optimize system design and steer clear of risky operational situations.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：thermal energy storage",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.3390/thermo6010005",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1134/s1063780x25604237",
+      "title": "Electrical Conductivity of High-Temperature Equilibrium Hydrogen Plasma",
+      "journal": "Plasma Physics Reports",
+      "publication_label": "2026-01-01",
+      "published_at": "2026-01-01",
+      "abstract": "Specific low-field conductivity of high-temperature (106–109 K) equilibrium hydrogen plasma is calculated for a wide range of its charge-carrier concentrations (1015–1035 m–3) within the framework of the approximation of the ensemble-average relaxation time of electron momentum. The dominant mechanisms of electron scattering in plasma, including pair Coulomb electron–ion and electron–electron collisions, as well as absorption/emission of plasmons, are taken into consideration. It is shown theoretically that the dependence of electron conductivity of plasma on concentration of its charge carriers has two characteristic regions: the region of nearly constant electrical conductivity and the region of nearly constant electron mobility.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：electrical conductivity",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1134/s1063780x25604237",
+      "sources": [
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "866699f8118451d1639d54bcc801226ced5228053d1fb2a00c9362ebb1044b17",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
