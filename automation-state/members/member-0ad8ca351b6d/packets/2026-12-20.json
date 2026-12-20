@@ -1,0 +1,61 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2026-12-20",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1016/j.jmrt.2026.04.123",
+      "title": "Application study of salt spray accelerated corrosion model for 6061-T6 aluminum alloy in marine atmospheric environment",
+      "journal": "Journal of Materials Research and Technology",
+      "publication_label": "2026-04-17",
+      "published_at": "2026-04-17",
+      "abstract": "To evaluate the effectiveness of the neutral salt spray (NSS) test in simulating the corrosion behavior of 6061-T6 aluminum alloy in marine atmospheric environments, corrosion kinetics, corrosion product characteristics, and electrochemical behavior were comparatively investigated for samples exposed to NSS for 96 h, 240 h, 480 h, 720 h, and 1008 h, as well as samples subjected to 21 months of outdoor exposure in the coastal atmospheric of Hainan. Based on the comparative analysis, a corrosion prediction model applicable to marine atmospheric conditions was established. The results indicate that the corrosion products of 6061-T6 aluminum alloy in both environments are mainly composed of Al(OH) 3 and Al 2 O 3 , and the corrosion kinetics follow a power-law relationship. Based on corrosion weight-loss data, the kinetic models for NSS and marine atmospheric exposure are ΔW =0.042 t 0.635 and ΔW =1.37 t 0.29 , respectively, corresponding to an acceleration factor expressed as K = 36.6 t 0.538 .From the perspective of maximum pit depth evolution, the pit growth models for NSS and marine atmospheric exposure are Y = 1.869 t 0.307 and Y = 62.046 t 0.222, respectively, with an acceleration factor of K = 0.0976 t 0.277 (K < 1). These results indicate that NSS testing can significantly accelerate the overall corrosion process but cannot effectively accelerate pit depth development, indicating that long-term outdoor corrosion behavior cannot be directly predicted using a constant acceleration factor. Therefore, a nonlinear time-dependent acceleration model is proposed to guide the selection of appropriate acceleration factors for different service times, providing a more reliable basis for evaluating the service life of 6xxx aluminum alloys in marine atmospheric environments using NSS testing.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：corrosion、corrosion kinetics、corrosion model",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.jmrt.2026.04.123",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.30880/ijie.2024.16.06.001",
+      "title": "High Temperature Corrosion Study on NiCr Coated Low Alloy and Mild Steel",
+      "journal": "International Journal of Integrated Engineering",
+      "publication_label": "2024-10-08",
+      "published_at": "2024-10-08",
+      "abstract": "Cyclic hot corrosion behaviour of bare and D-gun sprayed NiCr coated low alloy and mild steel sample having dissimilar coating thicknesses viz. 0.2-0.25 mm and 0.25-0.30 mm have been studied in molten salt environment mixture of Na2SO4 - 25wt. % NaCl at temperature of 750 ̊C. Corrosion kinetics were analysed and parabolic rate constants (Kp) for both bare and coated sample were calculated and observed that 0.2-0.25 mm thick NiCr coated specimen showed better resistance against high temperature corrosion for both materials. SEM/EDX analysis was carried out to examine scale formed on the bare and coated sample after hot corrosion.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：corrosion、high temperature、corrosion kinetics",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.30880/ijie.2024.16.06.001",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1002/maco.202314032",
+      "title": "High temperature corrosion performance of Inconel 625 hard overlays deposited on stainless steel substrate",
+      "journal": "Materials and Corrosion",
+      "publication_label": "2024-03-11",
+      "published_at": "2024-03-11",
+      "abstract": "In elevated conditions, austenitic stainless steels suffer intense damage by corrosion because of the severe oxide scale development. Giving stainless steel a corrosion‐resistant surface coating can prevent excessive damage. In this case, welding‐based overlaying is a potential method to restore the damaged parts as it has a higher productivity rate. This investigation articulates the corrosion resistance behavior of the multiple overlapped Inconel 625 (IN625) weld overlays on the AISI 316L substrate plate. The corrosion resistance at elevated temperatures was investigated with kinetic curves, further revealing the corrosion products from the sample surface. Characterization techniques like scanning electron microscopy with energy‐dispersive spectroscopy, X‐ray diffraction, and Raman spectroscopy were employed to analyze the corrosion products. Hot corrosion kinetics in the molten salt environment (Na 2 SO 4 + V 2 O 5) revealed that the IN625 overlay samples gained a weight of 40.15 mg/cm 2, and the substrate had a weight gain of 65.42 mg/cm 2. From the hot oxidation kinetics, it is evident that the mass gained by the substrate is more than twice that of the Inconel overlay sample. Furthermore, the formation of oxides and spinel phases rich in nickel (NiO, NiCr 2 O 4) highly influenced the corrosion kinetics of the multiple overlapped IN625 overlay sample. The AISI 316L substrate sample revealed the existence of critical oxide phases such as Fe 2 O 3 and Cr 2 O 3, which were lesser and did not influence the corrosion resistance at 900°C. In the present investigation, the multiple overlapped IN625 weld overlay offered excellent corrosion resistance at high temperature compared to the AISI 316L.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：corrosion、high temperature、corrosion kinetics",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1002/maco.202314032",
+      "sources": [
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "eada772b7b7664c94815dba00695c0a07128eaf1b77506993d2f035ac91d5ca3",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
