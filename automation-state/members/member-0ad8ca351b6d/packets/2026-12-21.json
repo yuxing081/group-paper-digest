@@ -1,0 +1,63 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2026-12-21",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1007/s11085-022-10141-3",
+      "title": "High Temperature Corrosion of HVOF Coatings in Laboratory-Simulated Biomass Combustion Superheater Environments",
+      "journal": "High Temperature Corrosion of Materials",
+      "publication_label": "2022-12-26",
+      "published_at": "2022-12-26",
+      "abstract": "Abstract This study examines the fireside corrosion of FeCrAl, NiCr, NiCrAlY and A625 coatings applied by ‘high velocity oxy fuel’(HVOF) and exposed to simulated biomass firing conditions (gas composition CO 2 , N 2 , SO 2 and HCl). The coatings and a typical base steel alloy (T92) were exposed to simulated conditions at 600 °C for 1000 h in a laboratory scale furnace. Samples were coated with a potassium chloride deposit. Samples were then cold mounted in a low-shrinkage epoxy resin and then cross-sectioned. Corrosion was assessed by dimensional metrology comparing the coating thickness change of the samples. The cross-sections of the ‘worst’ and ‘best’ coatings were examined. Results show that all but one coating (HVOF NiCr) outperformed the T92 alloy. No coating composition or method was conclusively better. Evidence of Cr depletion as well as the formation of a sulphidation layer have been found in the exposed samples with coatings. The formation of a K 2 SO 4 layer has also been observed on all coated specimens.",
+      "match_reason": "指定期刊全部新研究：关注期刊；跨期刊关键词：跨期刊主题；匹配词组：corrosion、high temperature、fireside corrosion",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1007/s11085-022-10141-3",
+      "sources": [
+        "crossref",
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1016/j.fuel.2022.124070",
+      "title": "A comparative evaluation of waste wood and herbaceous biomass fireside corrosion behaviours",
+      "journal": "Fuel",
+      "publication_label": "2022-05-13",
+      "published_at": "2022-05-13",
+      "abstract": "Biomass/biomass waste (BBW) is a renewable energy source fired in combustion power plants. However, challenges associated include accelerated ‘fireside’ corrosion of heat exchangers. Fireside corrosion is fuel dependent, e.g. virgin wood fuels have lower fireside corrosion risks; as such their demand and cost is high. Waste wood fuels (WWF) and herbaceous grass biomass (HGB), generate different combustion environments, influencing heat exchanger fireside corrosion damage. This paper compares the fireside corrosion of WWF and HGB fuels to improve understanding of their attack mechanisms on T91 and 374HFG. The species generated in combustion have been investigated by thermodynamic modelling. Corrosion damage has been evaluated by high temperature corrosion furnace tests at 600 °C, employing the well-established deposit recoat method based on these evolved species. Vapour condensation fluxes have been compared for both fuel categories; corrosion rates increase with this condensation flux. Deposition fluxes from HGB fuels are higher than for WWF. For example, the average KCl deposition fluxes calculated are 1566 µg/cm2h and 295 µg/cm2h per kg fuel feed respectively, explaining the comparatively greater fireside corrosion rates experienced in power plants combusting HGB fuels. The deposit chemistries generated are also different: K-containing compounds only (for HGB fuels) versus K-, Na- and Ca-containing compounds (for WWF). Evaluation of corroded samples exposed to the different deposit chemistries show increased corrosion attack to both steels under simulated WWF firing conditions than for the HGB at matched deposit flux (100 µg/cm2h).",
+      "match_reason": "指定期刊全部新研究：关注期刊；跨期刊关键词：跨期刊主题；匹配词组：corrosion、high temperature、fireside corrosion",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.fuel.2022.124070",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1520/mpc20200160",
+      "title": "High Temperature Corrosion Stability of Ceramic Materials for Magnetohydrodynamic Generators",
+      "journal": "Materials Performance and Characterization",
+      "publication_label": "2022-01-27",
+      "published_at": "2022-01-27",
+      "abstract": "ABSTRACT Corrosion by alkali metals and their compounds poses a significant challenge to the long-term material stability and service life for both metal alloys and ceramics at high operating temperatures. Chemical reactivity between alkali metals and materials underlie numerous industry challenges ranging from fireside corrosion in biomass-fired boilers to reaction with silica-based refractory ceramics in glass furnaces. The problem is particularly significant in magnetohydrodynamic (MHD) generators, where potassium or cesium compounds are introduced to improve the electrical conductivity of the working fluid. Thus, resistance to attack by alkali metal vapor is an important consideration in the selection and fabrication of ceramic electrodes and insulators for MHD generators. We evaluated several refractory ceramics to assess phase stability and known reactions with potassium and its compounds at high temperatures (T &gt; 1,200 °C). Refractory ceramics were tested for potassium vapor corrosion using a modified ASTM standard test method with in situ monitoring of gas composition. Unlike other materials, the magnesia (MgO) and ceria (CeO2) samples did not exhibit corrosion, and no phase or mass changes were observed. This indicates that CeO2 and MgO could exhibit long lifetimes as plasma facing components in MHD generators. Ultimately, this development provides valuable data in evaluating critical materials performance issues that can attest to the viability of high temperature direct fired MHD generator applications.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：corrosion、high temperature、fireside corrosion",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1520/mpc20200160",
+      "sources": [
+        "crossref",
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "eada772b7b7664c94815dba00695c0a07128eaf1b77506993d2f035ac91d5ca3",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
