@@ -1,0 +1,28 @@
+{
+  "kind": "assistant_top_journals_packet",
+  "date": "2026-12-22",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1038/s41586-026-11373-y",
+      "title": "TREX1 mislocalization enables PROTAC therapy for a genetic disease",
+      "journal": "Nature",
+      "abstract": "Proteolysis-targeting chimeras (PROTACs) have been developed primarily for cancer, and their application to genetic disease remains largely unexplored. In contrast to gene editing, which requires a bespoke intervention for each patient's mutation, a protein degrader could address many mutations at once, provided that they share a common, druggable feature. We examined whether protein mislocalization could be used as that feature. We tested this in retinal vasculopathy with cerebral leukoencephalopathy (RVCL), a universally fatal condition caused by gain-of-function mutations in TREX11,2, a key negative regulator of cGAS- and STING-mediated interferon responses3. Many different mislocalized TREX1 mutants cause RVCL, producing the same multiorgan disease4-6. Here we show that a single PROTAC eliminates all of the common RVCL-causing variants while sparing membrane-anchored wild-type TREX1. Selectivity is associated with loss of membrane anchoring, which renders the mutant accessible to degradation, thereby preventing death in a model of RVCL while preserving the essential activity of wild-type TREX1. Thus, a single small molecule targets diverse mislocalized mutants, establishing altered protein localization as a druggable path for PROTAC therapy.",
+      "publication_date": "2026-12-16",
+      "evidence_source": "OpenAlex abstract"
+    },
+    {
+      "doi": "10.1126/science.adx9157",
+      "title": "Direct real-space imaging of sign-reversal superconducting state by scanning Josephson tunneling",
+      "journal": "Science",
+      "abstract": "In iron-based superconductors, the phase-sensitive experiments traditionally used to determine the pairing symmetry in high-temperature (high-Tc) superconductors have faced setbacks because of the complexity of pairing symmetry in multiband systems. Using scanning Josephson tunneling microscopy (SJTM), we observe half-unit-cell periodic Josephson tunneling modulations in monolayer high-Tc Fe(Te,Se) and FeSe films epitaxially grown on SrTiO3(001). The Josephson tunneling almost vanishes along the lines connecting next-nearest-neighbor Fe atoms under an s-wave superconducting tip. Combined with single-particle tunneling spectra showing the full superconducting gap, our experimental results are consistent with the sign-reversal nodeless d-wave pairing symmetry. Our work may help establish SJTM as an atomic-scale spatially-resolved tool for interrogating pairing symmetry in various unconventional superconductors.",
+      "publication_date": "2026-12-17",
+      "evidence_source": "OpenAlex abstract"
+    }
+  ],
+  "coverage": {
+    "Nature": "queried",
+    "Science": "queried",
+    "Cell": "queried"
+  }
+}
