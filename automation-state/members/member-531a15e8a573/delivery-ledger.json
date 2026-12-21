@@ -76,6 +76,17 @@
       "packet_sha": "f0c12254db86b8d49fbe49ab4678f5205d558caa",
       "summary_sha": "a338c9b4da5d47b521ff942106db860f0f1209d4",
       "message_id": "<179772601666.2493.5523192014357561323@group-paper-digest.local>"
+    },
+    "2026-12-21": {
+      "status": "sending",
+      "dois": [
+        "10.12688/f1000research.176639.2",
+        "10.3390/thermo6010005",
+        "10.1134/s1063780x25604237"
+      ],
+      "packet_sha": "e071cbc5e5068202e1b8c2c08e04ed993d77c048",
+      "summary_sha": "9c8e51723711c22046cd4a084e75d7e5d3b9b7dc",
+      "message_id": "<179781243908.2180.10388231950639147399@group-paper-digest.local>"
     }
   }
 }
