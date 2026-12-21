@@ -1,0 +1,61 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2026-12-22",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.21272/jnep.18(1).01013",
+      "title": "Electrical Conductivity of Thin Films of Copper-Nickel Alloys",
+      "journal": "Journal of Nano- and Electronic Physics",
+      "publication_label": "2026-01-01",
+      "published_at": "2026-01-01",
+      "abstract": "This paper presents the results of a study of the electrical conductivity of structurally continuous nanocrystalline films of CuNi alloys in a wide range of thicknesses and component concentrations. Alloy films with thicknesses of 50-200 nm were separated from simultaneous separate evaporation of components (copper and nickel) in a vacuum of 10 -4 Pa.Copper was evaporated from strips of tungsten foil 0.05 mm thick. Nickel was vaporized by the electron-beam method using an electron diode gun. The condensation speed became 0.5-1.5 nm/s.The purity of the evaporated metals was at least 99.98 %. The temperature dependences of the specific electrical resistance of CuNi alloy films for the second and subsequent heating-cooling cycles were virtually identical, indicating complete stabilization of the film samples' properties after the second annealing cycle. To explain the observed specific irreversible decrease in electrical resistance during thermal stabilization of the electrophysical properties of CuNi alloy films, we used the Wend model, which describes the healing of crystal structure defects in the films. Based on this model, the spectra of crystal structure defects in CuNi alloy films were calculated.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：electrical conductivity",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.21272/jnep.18%281%29.01013",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.21685/2072-3040-2026-1-9",
+      "title": "Electrical conductivity of fractal nanoresistors based on the Sierpinski carpet",
+      "journal": "Известия высших учебных заведений. Поволжский регион. Физико-математические науки",
+      "publication_label": "2026-01-01",
+      "published_at": "2026-01-01",
+      "abstract": "Background. In space communication systems between satellite constellations, 6G and higher mobile communications, wireless control of robotic systems, the Internet of things, and biomedical applications, the transition to terahertz frequencies is promising. This allows for a significant reduction in the size of electronic components, increased speed, higher information density, and reduced energy consumption. Fractal electronics, particularly fractal resistors, which can be easily integrated into small areas using planar manufacturing techniques, play an important role in addressing these challenges. At the same time, great importance is attached to the problem of controllability and reproducibility of their parameters. The purpose of this work is to provide an analytical description of the dependence of the electrical conductivity of a fractal resistor based on the Sierpinski carpet on its iterative approximation and the applied voltage, as well as to obtain an explicit expression for its current-voltage characteristic and to find its fractal dimension. Materials and methods. The paper considers fractal nanoresistors made of graphene by periodically repeating in two dimensions a certain structural unit in the form of a Sierpinski carpet at an arbitrary iteration. The main method of approaching the problem is the method of equivalent circuits, combined with well-known theoretical concepts of the ballistic electrical conductivity of a two-dimensional electron gas, taking into account quantum-dimensional constraints. Results. It is shown that the proposed fractal nanoresistors have a quantumdimensional percolation threshold, the value of which can be controlled by changing the sample temperature and the voltage applied to the resistor. In this case, the resistance of the resistor and its current-voltage characteristic change stepwise. Its fractal dimension D ≈ 1.67 is estimated, which is slightly lower than the Hausdorff dimension of the Sierpinski carpet dH ≈ 1.89. Conclusions. The methodology of engineering calculations of the electrical characteristics of fractal nanoresistors based on the Sierpinsky graphene carpet proposed in the article allows for the development and creation of such nanoresistors with reproducible characteristics. This ensures the possibility of their mass production. The results of this work can be used in the creation of the element base for fractal nanoelectronics.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：electrical conductivity",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.21685/2072-3040-2026-1-9",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.2298/tsci2601175t",
+      "title": "Thermal energy storage and release characteristics of folk dance movements",
+      "journal": "Thermal Science",
+      "publication_label": "2026-01-01",
+      "published_at": "2026-01-01",
+      "abstract": "To investigate the thermal energy storage and release patterns in folk dance movements, a theoretical model of \"thermal energy storage-release\" was constructed and experimentally validated. The model derives key formulas for the input energy and thermal energy storage based on three core assumptions. Three parameters, namely the thermal energy storage density, release rate, and loss coefficient, were defined. The experiments used Mongolian dance (130-140 beats per minute), Dai dance (50-60 beats per minute), and Tibetan dance (90-100 beats per minute) dances as samples. Four professional dancers (aged 22-28, with over eight years of training) participated in this study. Four professional dancers (two male and two female, aged 22-28 years, with over eight years of training) participated in the study. Data were collected using infrared thermal imaging and other equipment, and simulations were performed simultaneously. The results showed that the root mean square error between the experimental and simulation data for the three dances was ?3.1% (minimum 2.1% for Mongolian dance during the movement phase), the deviation in peak trunk temperature was ?0.2?C, and the deviation in thermal energy storage during the movement phase was ?5 J. The model effectively reproduces variations in dance thermal energy, providing theoretical support for energy regulation in ethnic dance movements.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：thermal energy storage",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.2298/tsci2601175t",
+      "sources": [
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "866699f8118451d1639d54bcc801226ced5228053d1fb2a00c9362ebb1044b17",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
