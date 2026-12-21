@@ -1,0 +1,61 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2026-12-22",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.3390/surfaces9040104",
+      "title": "Surface Evolution and Corrosion Kinetics of Pure Zinc in Simulated Body Fluid",
+      "journal": "Surfaces",
+      "publication_label": "2026-12-18",
+      "published_at": "2026-12-18",
+      "abstract": "The evolution of corrosion products on zinc surfaces influences their degradation in physiological environments. This study examines the relationship between surface changes and the corrosion kinetics of pure zinc in conventional simulated body fluid at 37 °C over 18 days. Electrochemical impedance spectroscopy and potentiodynamic polarization were combined with scanning electron microscopy and energy-dispersive X-ray spectroscopy. Polarization resistance obtained by electrochemical impedance spectroscopy decreased from 1536 to 211 Ω·cm2, while the corrosion current density obtained by Tafel extrapolation increased from 9.0 to 38.7 µA·cm−2, corresponding to equivalent uniform corrosion rates of 0.14–0.58 mm·y−1. Effective interfacial capacitance increased approximately 70-fold. Phosphorus was detected in the surface layer after one day but was no longer detected after 8 and 18 days. Later surfaces showed heterogeneous, chloride-bearing corrosion products and terraced features consistent with crystallographic dissolution of the zinc substrate. The combined observations indicate that the corrosion-product layer did not provide sustained protection under the investigated conditions. The increase in corrosion current density over the measurement interval was described empirically; with three exposure conditions, linear and exponential time dependences could not be distinguished, and a three-stage description relates the electrochemical response to the observed surface evolution. These findings provide a reference for assessing how alloying and surface treatments modify the degradation of zinc.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：corrosion、corrosion kinetics",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.3390/surfaces9040104",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1002/suco.70910",
+      "title": "Rebar corrosion model reliability and partial factors for corroded steel",
+      "journal": "Structural Concrete",
+      "publication_label": "2026-12-04",
+      "published_at": "2026-12-04",
+      "abstract": "The need for simplified, but reliable methodologies for the assessment of degraded reinforced concrete structures is clear and pressing both in technical and scientific fields. Although different models are proposed in literature for the simulation of the corrosion phenomenon and its effects on the structural behavior, the uncertainties related to their application are not considered. The aim of this paper is to define partial factors for the properties of corroded steel rebars while accounting for corrosion model uncertainties. For this purpose, the engineering approach for the simulation of the corrosion effect at rebar level, also suggested by fib Model Code 2020, based on the reduction of the mechanical properties of the corroded steel rebar, is here considered and applied. In particular, the uncertainties related to material properties and geometry are defined according to the prescriptions of both Eurocode 2 and fib Model Code 2020 for new and existing structures. The corrosion model uncertainty is evaluated with reference to a reliability analysis of the formulations adopted for the definition of the corroded strengths and strain. To this end, a comprehensive database of experimental results on both bare and embedded bars is considered. The ratios between the experimental and analytical results are statistically interpreted for the definition of the model uncertainties. Finally, the partial factors for corroded steel are defined and evaluated, both for uniform and pitting corrosion.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：corrosion、corrosion model",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1002/suco.70910",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.3390/ma19235163",
+      "title": "Effect of In Vivo Wear on the Passive Film and Corrosion Kinetics of a Retrieved Co–Cr Femoral Knee Component",
+      "journal": "Materials",
+      "publication_label": "2026-12-03",
+      "published_at": "2026-12-03",
+      "abstract": "A Co-Cr femoral knee component, retrieved after two years in vivo, was examined by comparing two regions of the same component: an anterior superior area free of visible wear, used as an internal control, and a worn medial condylar area. Cells were built directly on the intact component, and open-circuit potential, linear polarization resistance, electrochemical impedance spectroscopy, and potentiodynamic polarization were applied in phosphate-buffered saline at 37 °C over a continuous 254 h immersion. The worn region was more noble by up to 70 mV yet carried a corrosion current density thirty to fifty times higher and a film resistance three times lower and broke down at +658 mV vs. Ag/AgCl, a potential the control scan did not reach. It was also systematically less reproducible: its rest potential was 3.4 times more dispersed (p = 0.003), its polarization resistance fourteen times more dispersed with systematic loss of linearity (p = 1.2 × 10-4), and its impedance spectra fitted with residuals two to twenty times larger. Nobility and protection therefore diverge on a worn surface, and the dispersion of the electrochemical response is a more sensitive signature of in vivo damage than its mean.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：corrosion、corrosion kinetics",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.3390/ma19235163",
+      "sources": [
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "eada772b7b7664c94815dba00695c0a07128eaf1b77506993d2f035ac91d5ca3",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
