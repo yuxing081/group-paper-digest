@@ -1,0 +1,64 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2026-12-22",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1016/j.jaerosci.2022.106048",
+      "title": "Effect of low-cost recirculating portable air filtration on aerosol particle deposition and concentration in a conference room: Experiment, theory, and simulation comparison",
+      "journal": "Journal of Aerosol Science",
+      "publication_label": "2022-07-09",
+      "published_at": "2022-07-09",
+      "abstract": "Respiratory particles exhaled when an individual speaks and breathes can facilitate respiratory virus transmission. Portable air purification units can potentially reduce transmission risk by decreasing the overall infectious particle concentration in a room. This is particularly important for rooms with an inability to be ventilated with adequate amounts of filtered or outdoor air. While the efficacy of portable air filtration units on particle concentrations has been well-studied, the impact of portable air purification units on particle deposition and, hence, indirect aerosol transmission, has received lesser study but may be important for smaller spaces with greater surface area-to-volume ratios. We conducted a series of experiments in a simulated, small conference room (34.4 m3, mimicking a common office meeting room) assessing (1) particle removal rates and (2) changes in deposition rate owing to the presence of a low-cost box fan air purifier (BFAP). To mimic an infectious aerosol source, a breathing simulator manikin was utilized in these experiments, which ejected fluorescein tagged particles in the 1–3 μm size range throughout each experimental condition, with a prescribed, periodic, breathing waveform mimicking human exhalation. We measured deposition flux on upward- and downward-facing horizontal surfaces throughout the room and determined aerosol mass concentrations using impingers; combined, these data enabled estimates of surface-specific deposition velocities. Aerosol size distributions within the room were also quantified using an optical particle spectrometer. CFD simulations and theoretical calculations were simultaneously conducted for comparison to the experimental data. Results suggested the BFAP unit, which had an effective clean air delivery rate of 540 m3 h−1, increased the effective air exchange rate by 4.4x over baseline (20.1 vs. 4.5 h−1). Notably, BFAP unit operation introduced greater deposition to surfaces near the breathing simulator manikin vs. baseline, with deposition velocities within 2 m of the breathing simulator being 100 cm s−1 during BFAP operation, compared to 10−2 cm s−1 during baseline. Deposition velocities and air exchange rates generated from the CFD and theoretical calculations largely agreed with those derived from experiments. Taken together, data suggest that in smaller rooms, such as conference rooms, deposition is not negligible as a mechanism of aerosol clearance, even for particles near 1–3 μm in diameter.",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle deposition",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.jaerosci.2022.106048",
+      "sources": [
+        "crossref",
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1016/j.powtec.2022.117418",
+      "title": "Utilising micron scale 3D printed morphologies for particle adhesion reduction",
+      "journal": "Powder Technology",
+      "publication_label": "2022-04-27",
+      "published_at": "2022-04-27",
+      "abstract": "In the pharmaceutical industry, the ability to improve the understanding of the effect of surface roughness on interparticulate interactions is critical. Dry powder inhalers often possess poor efficiency, as the powder formulations are inherently adhesive and cohesive due to their size. The complex interplay of factors that affect interparticulate interactions, means it has been difficult to isolate the effect of surface morphology. Using two photon polymerisation, this study shows the fabrication of bespoke sub-micron geometric structures, with a consistent surface chemistry. These are used to investigate the effect of surface morphologies on particle adhesion by utilising AFM force-volume mapping, to model spheres and carrier particles. This demonstrates the significant effect varying surface morphology can have on particle-surface adhesion. This approach allows for the first time an in-depth examination of the local variation effect of surface features on particle adhesion and may facilitate the design and optimisation of powder processes.",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle adhesion",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.powtec.2022.117418",
+      "sources": [
+        "crossref",
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1016/j.powtec.2021.117103",
+      "title": "Measurement of particle adhesion force and effective contact radius via centrifuge equipped with horizontal and vertical substrates",
+      "journal": "Powder Technology",
+      "publication_label": "2022-01（仅精确到月，具体日期待核实）",
+      "published_at": "",
+      "abstract": "A centrifugal method was used to analyze and evaluate particle–surface interactions. Particles with count median diameters of 9.7, 14.5, and 32.8 μm were removed from horizontally and vertically mounted metal substrates. A point-mass model is conventionally used to analyze the forces exerted on particles during centrifugation. Conversely, in this study, a rigid-body model was employed considering the particle diameter and effective contact radius between a particle and substrate. As the moments of force exerted on the particles on the horizontal and vertical substrates were simultaneously formulated, the adhesion force and contact radius could be determined based on the particle diameter and angular velocities obtained at a given removal fraction. It was quantitatively demonstrated that as the particle diameter, relative humidity, and/or initial load increase and surface roughness decreases, the adhesion force increases. Furthermore, the contact radius increased as the particle diameter and/or surface roughness increased.",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle adhesion；出版日期仅精确到月份",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.powtec.2021.117103",
+      "sources": [
+        "crossref",
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "b3b65db3baa169d4ba9b793121093a63d47232a96cf4f52a4cd069750b7e3645",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
