@@ -175,6 +175,17 @@
       "packet_sha": "d15fe09c35e0f54f1abe0698d45fbaca73ff5f6d",
       "summary_sha": "30ebdcfa8a9601f41a4e164d4f0ab3f42d56f15f",
       "message_id": "<179772602234.2493.2211009404325757855@group-paper-digest.local>"
+    },
+    "2026-12-21": {
+      "status": "sending",
+      "dois": [
+        "10.1145/3724393",
+        "10.1145/3773080",
+        "10.1145/3771090"
+      ],
+      "packet_sha": "7cb4c9c614ce85223ea2157d19865065fcbabf21",
+      "summary_sha": "9d8a6f916f05fde26d8a68d7365f4df0c664ad57",
+      "message_id": "<179781244388.2180.7494260501778109213@group-paper-digest.local>"
     }
   }
 }
