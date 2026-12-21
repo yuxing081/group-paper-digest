@@ -10,6 +10,17 @@
       "packet_sha": "6f39d94b255a5e7b31a7b95c8469724555395d4e",
       "summary_sha": "16c20ad048d5482f2b9b6842d0d2e86eea2e467a",
       "message_id": "<179775850511.2505.13323117331610053523@group-paper-digest.local>"
+    },
+    "2026-12-21": {
+      "status": "sending",
+      "dois": [
+        "10.1007/s11085-022-10141-3",
+        "10.1016/j.fuel.2022.124070",
+        "10.1520/mpc20200160"
+      ],
+      "packet_sha": "b0faef144638788dadd961c64736aaabc35dfc43",
+      "summary_sha": "a1d9cd969c0ced74323c9996c3ff60f171c68132",
+      "message_id": "<179781243394.2180.7300501060764841644@group-paper-digest.local>"
     }
   }
 }
