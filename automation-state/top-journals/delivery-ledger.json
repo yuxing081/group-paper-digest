@@ -408,6 +408,16 @@
         "packet_sha": "b737fde804e00f62743382962e81d4919677d5eb",
         "summary_sha": "8cfe1128c52b62fb0b37857507e0be24f9cf5ccd",
         "message_id": "<179781244914.2189.13833382778866540250@group-paper-digest.local>"
+      },
+      "2026-12-22": {
+        "status": "sending",
+        "dois": [
+          "10.1038/s41586-026-11373-y",
+          "10.1126/science.adx9157"
+        ],
+        "packet_sha": "cb4dc2ca66b5c92bd635fb0251e06025f5b426a2",
+        "summary_sha": "04a51424790ddebb8016d65be87ab43cd323703d",
+        "message_id": "<179789886279.2367.5765481633258516963@group-paper-digest.local>"
       }
     }
   }
