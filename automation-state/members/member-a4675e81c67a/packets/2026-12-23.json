@@ -1,0 +1,63 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2026-12-23",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1016/j.jaerosci.2021.105946",
+      "title": "Particle deposition characteristics in the formation of Hard Grey Scale (HGS) on cold surfaces exposed to aluminium production off-gas",
+      "journal": "Journal of Aerosol Science",
+      "publication_label": "2021-12-28",
+      "published_at": "2021-12-28",
+      "abstract": "Hard Grey Scale (HGS) is a hard and strongly adhering fouling material that forms on solid surfaces impinged by the off-gas generated in the pot cells of aluminium production plants. Different theories on HGS formation mechanisms have been suggested, involving particle re-crystallization or formation of a binder phase between the deposited particles. However, no conclusive proofs have yet been presented. This study focuses on statistical quantification of HGS growth rates and particle deposition characteristics from analysis of fouling experiments in a primary aluminium production plant. The experiments were performed with a cylindrical cold-finger inserted in a duct upstream of the Gas Treatment Center (GTC) with durations ranging from a few hours to several months. Detailed characterization of cold-finger deposits and off-gas particle size distributions was performed using image analysis (IA) and a Particle Diffraction Sizer (PDS) to investigate particle capture efficiencies on both sides of the cold-finger. In addition, an old HGS sample from a secondary alumina transport pipe, with different appearance than cold-finger HGS, was analyzed. Results show that HGS particles have a log-normal size distribution centered at 1.2 μm with 35% of the particles below 1 μm. A similar granular structure and size distribution was found for the HGS sample from the secondary alumina transport pipe, suggesting that a similar formation mechanism exists for the two types of HGS. Particle capture efficiency results for cold-finger HGS at low Stokes numbers are in good agreement with numerical studies considering inertial impaction efficiencies. At larger Stokes numbers, i.e. larger particle sizes, rebounding and re-entrainment effects result in lower capture efficiencies than those predicted by the impaction models. The present results suggest that HGS formation is due to inertial deposition of small particles, with the submicron-sized fraction generating a closely packed structure responsible for the HGS bulk properties.",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle deposition",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.jaerosci.2021.105946",
+      "sources": [
+        "crossref",
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1080/02786826.2026.2754776",
+      "title": "Determination of deposition rates from indoor particle dynamics",
+      "journal": "Aerosol Science and Technology",
+      "publication_label": "2026-10-28",
+      "published_at": "2026-10-28",
+      "abstract": "Particle deposition is a key removal mechanism affecting indoor particle concentrations. Quantifying deposition under real-world conditions remains challenging because measurements are affected by outdoor variability, indoor emissions, air leakage, and ventilation. Reliable characterization of size-dependent deposition is nevertheless essential for accurate modeling of indoor particle dynamics. This study evaluates two approaches for estimating size-resolved deposition loss coefficients in an unoccupied residence with stable mechanical exhaust ventilation. Indoor and outdoor particle number concentrations were measured in a single-storey 63 m2 terraced house equipped with mechanical exhaust ventilation during a one-week campaign in spring 2025. Replacement outdoor air entered through four purpose-installed outdoor air inlet vents in the external walls. During the deposition experiment, the vents were operated without filters, providing an unobstructed outdoor-air pathway. Measurements were conducted under unoccupied conditions to enable controlled assessment of deposition. The particle number concentrations were continuously monitored using a scanning mobility particle sizer (SMPS) and an optical particle counter (OPC). Size-resolved particle deposition loss rates were estimated using two separate methods: (i) dynamic modeling, in which model-predicted indoor number concentrations were fitted to the measured data and (ii) an I/O-ratio method, in which deposition loss rates were calculated for individual particle size bins from time-averaged indoor-to-outdoor (I/O) concentration ratios. Deposition loss coefficients were determined for particle sizes between 0.01 and 2.5 µm. The resulting deposition loss rate curve exhibited a U-shaped dependence on particle diameter, with a minimum at approximately 0.1–0.2 µm. Both methods produced comparable deposition loss coefficients and consistent size-dependent behavior, provided that the sampling duration was sufficient for stable I/O ratios. Deposition loss rates ranged from 0.15 to 0.75 h−1.",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle deposition",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1080/02786826.2026.2754776",
+      "sources": [
+        "crossref",
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1016/j.jaerosci.2026.106903",
+      "title": "Size-resolved particle dry deposition velocities in a controlled spherical chamber: Effects of turbulence, surface complexity, and particle physicochemical properties",
+      "journal": "Journal of Aerosol Science",
+      "publication_label": "2026-10-05",
+      "published_at": "2026-10-05",
+      "abstract": "Accurate quantification of size-resolved particle dry deposition velocities ( v d ) is essential for improving predictions of aerosol atmospheric lifetimes, surface contamination, and pollutant transport. Existing field measurement approaches such as eddy covariance and direct surface collection face fundamental limitations in resolving v d across the submicron size range. Here we report controlled laboratory experiments conducted in a spherical aluminum chamber (diameter 91.44 cm, volume ∼0.4 m 3 ) to systematically investigate how turbulence intensity, additional surface complexity, and particle physicochemical properties govern size-resolved v d . Deposition velocities were determined independently using two complementary methods: a chamber concentration decay method and a direct filter collection and re-atomization method. Experiments were conducted with three particle types chosen to span a range of morphological and hygroscopic properties: sodium chloride (NaCl), polystyrene latex (PSL) spheres, and black carbon (BC) aggregates. Conditions inside the sphere were maintained at low relative humidity (RH < 30%) and a fan was run at varying speeds from 0 to 1500 revolutions per minute (RPM). Key findings include: (1) turbulence exerts a strong, size-dependent influence on v d , with the viscous sublayer thickness governing the crossover between diffusion- and turbulence-controlled regimes; (2) flow-permeable objects (simulated vegetation) enhance normalized v d by a factor of 10-15 for particles smaller than 50 nm relative to the empty-chamber baseline, substantially exceeding predictions based on surface area addition alone; (3) particle morphology accounts for up to an order-of-magnitude spread in v d at a given mobility diameter, with BC fractal aggregates exhibiting morphology-driven deviations from spherical particle behavior. The filter and decay methods agree within a factor of 2 across the PSL size range tested, validating the filter collection approach as a quantitative tool. These results provide direct experimental constraints on dry deposition parameterizations used in regional and global aerosol models and motivate future deployment of analogous filter-based methods for in-situ determination of ambient particle deposition velocities.",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle deposition",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.jaerosci.2026.106903",
+      "sources": [
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "b3b65db3baa169d4ba9b793121093a63d47232a96cf4f52a4cd069750b7e3645",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
