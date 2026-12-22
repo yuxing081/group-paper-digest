@@ -1,0 +1,20 @@
+{
+  "kind": "assistant_top_journals_packet",
+  "date": "2026-12-23",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1126/science.adz3871",
+      "title": "Alkylotrophic methanogenesis imparts a heavy carbon isotope signature on subsurface methane",
+      "journal": "Science",
+      "abstract": "Methanogenic degradation of crude oil is a common process in subsurface reservoirs, accumulating large volumes of methane and carbon dioxide (CO2) as a secondary microbial gas, which is typically characterized by strongly 13C-depleted methane. However, in situ observations also reveal the anomalously 13C-enriched methane of microbial origin, but its mechanism of formation remains unclear. We cultured the alkylotrophic methanogen Candidatus Methanoliparum on petroleum hydrocarbons and observed minimal carbon isotope fractionation (ɛCH4-hydrocarbon down to -9‰) with δ13C-CH4 values up to -41‰. We further revealed that most methane retains the δ13C signature of oil, with only a stoichiometrically constrained contribution from fractionating CO2 reduction. Our study addresses the long-standing δ13C paradox in secondary microbial gas by revealing a previously unrecognized mechanism for 13C-enriched microbial methane formation in subsurface environments.",
+      "publication_date": "2026-12-17",
+      "evidence_source": "OpenAlex abstract"
+    }
+  ],
+  "coverage": {
+    "Nature": "queried",
+    "Science": "queried",
+    "Cell": "queried"
+  }
+}
