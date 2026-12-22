@@ -1,0 +1,61 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2026-12-23",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.36871/k.i.n.2026.02.01.008",
+      "title": "THE INFLUENCE OF CRYSTAL LATTICE DEFECTS ON THE ELECTRICAL CONDUCTIVITY OF SEMICONDUCTORS",
+      "journal": "COMPUTER SCIENCE INFORMATICS THEORY AND PRACTICE",
+      "publication_label": "2026-01-01",
+      "published_at": "2026-01-01",
+      "abstract": "This article examines the influence of crystal lattice defects on the electrical conductivity of semiconductors, taking into account the band structure, charge carrier statistics, and scattering mechanisms. It is shown that vacancies, interstitial atoms, dislocations, impurity centers, and grain boundaries alter the electron and hole concentrations, mobility, nonequilibrium carrier lifetimes, and the Fermi level position. Models of intrinsic and impurity conductivity, recombination through deep levels, compensation of donoracceptor states, and thermal activation of defects are considered. Using silicon at 300 K as an example, it is shown that an increase in the defect center concentration causes a nonlinear decrease in mobility and electrical conductivity. The results are applicable to the design of semiconductor devices with specified characteristics.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：electrical conductivity",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.36871/k.i.n.2026.02.01.008",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.17640/kswst.2025.33.6.327",
+      "title": "Investigation of the Strengthened Correlation Between Electrical Conductivity and Alkalinity",
+      "journal": "Journal of Korean Society of Water Science and Technology",
+      "publication_label": "2025-12-31",
+      "published_at": "2025-12-31",
+      "abstract": "This study examines the quantitative relationship between electrical conductivity and alkalinity in natural freshwater systems and evaluates how this correlation is influenced by pH. The results indicate a positive, pH-dependent correlation between electrical conductivity and alkalinity, with R² values exceeding 0.6 in most datasets and increasing substantially at higher pH. This trend suggests that as electrical conductivity increases, the total concentration of dissolved ions―particularly carbonate species―also increases. When the data were divided into pH ranges, the correlation strengthened progressively with increasing pH. This enhancement can be attributed to shifts in the carbonate equilibrium system, in which higher pH promotes the formation of CO32-, a divalent anion that contributes more significantly to electrical conductivity. These findings confirm that both electrical conductivity and alkalinity are governed by the same carbonate equilibrium processes, and that their relationship becomes more linear and stable under alkaline conditions. Understanding this relationship enables improved prediction of chemical stability, more accurate assessment of buffering capacity, and more efficient design of water treatment and management strategies across varying pH conditions, ultimately supporting sustainable water resource monitoring and environmental protection.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：electrical conductivity",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.17640/kswst.2025.33.6.327",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.5281/zenodo.18070927",
+      "title": "PROCESSES OF HEAT TRANSFER IN THERMAL ENERGY STORAGE EQUIPMENT",
+      "journal": "Zenodo (CERN European Organization for Nuclear Research)",
+      "publication_label": "2025-12-24",
+      "published_at": "2025-12-24",
+      "abstract": "Abstract This work addresses the problem of increasing heat-transfer efficiency in thermal-energy-storage (TES) equipment based on phase-change materials (PCM) for waste-heat recovery in industrial and municipal heating systems. Due to the inherently low thermal conductivity of PCM and the non-uniform temperature fields that form during melting and solidification, existing TES devices often demonstrate long charging times and reduced heat-release efficiency. A simplified heat-transfer model is considered, incorporating transient conduction with phase change and evaluating the influence of internal geometries—such as fins, tubes and conducting inserts—on thermal performance. The research aims to determine rational structural and technological parameters for a compact TES module intended for practical waste-heat utilization. Expected results include improved temperature uniformity, reduced charging time and enhanced applicability of PCM-TES in decentralized heat-supply systems.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：thermal energy storage",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.5281/zenodo.18070927",
+      "sources": [
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "866699f8118451d1639d54bcc801226ced5228053d1fb2a00c9362ebb1044b17",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
