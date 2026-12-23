@@ -1,0 +1,11 @@
+{
+  "kind": "assistant_top_journals_packet",
+  "date": "2026-12-24",
+  "status": "empty",
+  "items": [],
+  "coverage": {
+    "Nature": "queried",
+    "Science": "queried",
+    "Cell": "queried"
+  }
+}
