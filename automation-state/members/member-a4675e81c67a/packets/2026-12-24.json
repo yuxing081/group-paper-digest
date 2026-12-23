@@ -1,0 +1,61 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2026-12-24",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1016/j.ces.2026.125081",
+      "title": "Model-based design of experiments for spray drying using frozen airflow CFD-DPM simulations",
+      "journal": "Chemical Engineering Science",
+      "publication_label": "2026-09-10",
+      "published_at": "2026-09-10",
+      "abstract": "Spray dryers are highly dynamic systems in which complex airflow patterns, heat and mass transfer, particle drying, and particle–wall interactions occur simultaneously across multiple length and time scales. Accurately resolving these phenomena using fully transient Computational Fluid Dynamics (CFD) and Discrete Phase Model (DPM) simulations is computationally expensive, particularly for systems employing external two-fluid atomizers with high-velocity gas jets. This study presents and validates a frozen airflow CFD-DPM framework for computationally efficient simulation and surrogate model generation of a pilot-scale co-current spray dryer equipped with an external two-fluid atomizer. The workflow utilizes a database of time-averaged airflow fields combined with frozen CFD-DPM simulations incorporating particle deposition, hindered drying, and crust formation models. Across four experimental batch cases, the frozen workflow predicted the experimentally measured process outputs with accuracy comparable to conventional transient CFD-DPM simulations while reducing solver time from approximately 15 days to 20 min, corresponding to computational speedups of approximately 1000×. The reduced computational cost enabled efficient surrogate model generation using Gaussian Process Regression (GPR) within a Model-Based Design of Experiments (MBDoE) workflow. Surrogate model convergence across all investigated output metrics was achieved using 47 frozen CFD-DPM simulations. The surrogate model demonstrated predictive accuracy comparable with the corresponding CFD-DPM simulations, highlighting the potential of the framework for rapid exploration of the design space and enabling computationally efficient spray dryer process optimization.",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle deposition",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.ces.2026.125081",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1016/j.jaerosci.2026.106882",
+      "title": "Design and development of a high-throughput multipattern aerosol deposition device for respiratory toxicity and health-risk assessment (MARTHA)",
+      "journal": "Journal of Aerosol Science",
+      "publication_label": "2026-08-09",
+      "published_at": "2026-08-09",
+      "abstract": "In vitro toxicity assessments of aerosols are often limited by their physiological relevance. Conventional aerosol exposure systems provide uniform particle deposition, whereas in vivo deposition is inherently heterogeneous across lung regions. To address this, we have developed a high-throughput Multipattern Aerosol deposition device for Respiratory Toxicity and Health-risk Assessment (MARTHA). MARTHA employs laminar-flow, water-based condensation technology to efficiently grow nanoparticles from as small as 5 nm to > 3 μm while maintaining physiological conditions in the lungs (37 ◦C, ≥95% humidity). A key innovation is its ability to generate both uniform and non-uniform deposition patterns using three distinct nozzle configurations (3-jets, slit, and 7-jets). Deposition validation using aerosolized sodium fluorescein demonstrated consistent particle dose distribution across nozzle types, with a low coefficient of variation (CoV 95%) for particle number concentrations ranging from 2000 to 200,000 #/cm3 and enabled simultaneous exposure of cells at the air-liquid interface (ALI) in 12 Transwell inserts. As proof-of-concept functional validation of the platform, exposure of aerosolized e-liquid to A549 cells at the ALI resulted in significant differences in trans-epithelial electrical resistance (TEER), underscoring the impact of deposition patterns. Overall, MARTHA is an advanced in vitro platform that more realistically mimics pulmonary aerosol deposition than existing systems and enables high-throughput, pattern-controlled ALI exposure studies.",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle deposition",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.jaerosci.2026.106882",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1016/j.ces.2026.124780",
+      "title": "Numerical simulations of multi-slug gel particle transport and retention in porous media: core-scale validation and field-scale applications",
+      "journal": "Chemical Engineering Science",
+      "publication_label": "2026-07-24",
+      "published_at": "2026-07-24",
+      "abstract": "Gel particle treatment is widely used to enhance oil recovery by plugging high-permeability channels in porous media. However, the mechanisms governing particle transport and retention during multi-slug injections remain unclear. In this study, a filtration-based numerical model is developed to simulate gel particle transport and retention in porous media under multi-slug injection conditions. The model couples gel concentration transport with dynamic retention and permeability-porosity evolution, capturing the cumulative effects of particle deposition. After calibration of key retention parameters, the numerical results show good agreement with the experimental pressure evolution observed in sandpack experiments. The model reasonably reproduces key experimental pressure trends, including progressive pressure buildup during successive slugs and a transient pressure decline at the beginning of a smaller-particle slug. The core-scale analysis of gel concentration and gel retention reveals a diffusive particle transport pattern with retention distribution closely following concentration profiles. Field-scale simulations further demonstrate that gel particles preferentially migrate and accumulate within high-permeability channels, resulting in localized permeability reduction and flow diversion. The plugging sweep efficiency in the homogeneous case increases from 4.2% to 28.3% over 60 days, while permeability reduction in heterogeneous reservoirs remains concentrated within conductive pathways. These results highlight the capability of the proposed model to analyze multi-slug gel transport behavior and provide guidance for designing effective gel particle treatments in field applications.",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle deposition",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.ces.2026.124780",
+      "sources": [
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "b3b65db3baa169d4ba9b793121093a63d47232a96cf4f52a4cd069750b7e3645",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
