@@ -1,0 +1,61 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2026-12-24",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1088/2515-7655/ae2a6c",
+      "title": "Iso-cost-performance of thermal energy storage",
+      "journal": "Journal of Physics: Energy",
+      "publication_label": "2025-12-22",
+      "published_at": "2025-12-22",
+      "abstract": "As thermal energy storage (TES) systems gain increasing recognition as next-generation energy storage solutions, evaluating their techno-economic performance is crucial. This perspective analyzes the cost-performance of latent heat-based TES systems and introduces the concept of iso-cost-performance—maintaining a constant cost per unit energy ($/kWh) despite material degradation. Using an empirical degradation model, we show that after 1200 thermal cycles, the thermal conductivity and volumetric energy density of a paraffin-based phase change material (PCM) decreased by 36.0% and 26.1%, respectively, resulting in a 31.2% reduction in the figure of merit (FOM) and, consequently, the system cost-performance. However, by introducing thermally conductive additives to enhance effective thermal conductivity, the TES system can recover its initial FOM, achieving iso-cost-performance operation. This framework quantitatively demonstrates how degradation-mitigation strategies—such as improving thermal conductivity—can offset material degradations and maintain long-term cost-effectiveness. Beyond PCM-based TES, the proposed FOM-based approach provides a generalized pathway for cost-performance optimization across various TES technologies.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：thermal energy storage",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1088/2515-7655/ae2a6c",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1016/j.cemconres.2025.108123",
+      "title": "Impedance and electrical conductivity of C-S-H",
+      "journal": "Cement and Concrete Research",
+      "publication_label": "2025-12-20",
+      "published_at": "2025-12-20",
+      "abstract": "The impedance and complex electrical conductivity of C-S-H have not been directly measured, even though electromagnetic measurements are a key non-destructive technique for probing cement systems. Here, we evaluate the frequency-dependent electrical conductivity of C-S-H using molecular dynamics simulations for the first time. The effect of nanopore size is assessed for pores spanning the interlayer to the gel range, showing that interlayer conductivity is governed by subdiffusive ion dynamics while Fickean dynamics drives gel pores behavior. Ionic self-correlations dominate the conductivity, while water–ion and solid–ion contributions are smaller but non-negligible. By combining molecular dynamics with mean-field homogenization, we obtain gel-scale estimates consistent with available data (i.e., with ratio between gel conductivity and pore solution conductivity on the order of 1/100). As with other transport properties, accounting for anisotropy and associated dimensionality loss is critical for understanding electrical conductivity bottom-up. Our results provide direct evaluation of the frequency-dependent conductivity of C-S-H, offering valuable input for multiscale modeling and for interpreting electromagnetic measurements of cementitious materials.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：electrical conductivity",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.cemconres.2025.108123",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1021/acsomega.5c07331",
+      "title": "Electrical Conductivity of Nanofluids Containing Small Extracellular Vesicles",
+      "journal": "ACS Omega",
+      "publication_label": "2025-12-09",
+      "published_at": "2025-12-09",
+      "abstract": "Small extracellular vesicles (EVs) are negatively charged membrane-bound structures present in biological fluids. They serve as carriers of bioactive molecules and play a crucial role in intercellular communication. With the growing demand to better understand and harness the functionality of small EVs, significant efforts have been dedicated to developing technologies that support fundamental research in this field. In particular, the implementation of innovative approaches for the comprehensive characterization of these vesicles remains a key priority. Despite the well-established fact that small EVs are charged nanoparticles, most characterization studies have centered on their size, surface markers, and molecular cargo, leaving their electrical properties largely unexplored. Gaining a deeper understanding of the electrical behavior of EVs in biological fluids requires simultaneous consideration of both the EVs and the properties of the fluids in which they are suspended. This study investigated the electrical conductivity of EV-based nanofluids, which are solutions composed of small EVs suspended in defined base fluids. Factors considered included EV concentration, EV surface charge, and base fluid ionic strength. The results showed that electrical conductivity of EV-based nanofluids increased proportionally with both the EV content and the ionic strength of the base fluid. These findings contribute to the growing knowledge base on the electrical properties of small EVs and support the development of advanced technologies for their isolation, detection, and characterization. Such advancements enhance research capabilities and facilitate the translation of EV-based approaches into novel clinical applications.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：electrical conductivity",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1021/acsomega.5c07331",
+      "sources": [
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "866699f8118451d1639d54bcc801226ced5228053d1fb2a00c9362ebb1044b17",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
