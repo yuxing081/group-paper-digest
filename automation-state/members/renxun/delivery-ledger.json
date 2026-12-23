@@ -197,6 +197,17 @@
       "packet_sha": "5696932d7d9823d8266720b7101542a408e1907b",
       "summary_sha": "00a5f0b20c5a8fe8ad84c92ae436ab70208a34f2",
       "message_id": "<179789885752.2361.2424888223304375658@group-paper-digest.local>"
+    },
+    "2026-12-23": {
+      "status": "sending",
+      "dois": [
+        "10.3384/nejlt.2000-1533.2025.5256",
+        "10.37016/mr-2020-187",
+        "10.1002/nem.70029"
+      ],
+      "packet_sha": "629d50d99298e182fde79c5e7be3b6704ee26f1b",
+      "summary_sha": "a419116d736c9e6e2c7ed317334eb751e47a939a",
+      "message_id": "<179798521073.2887.16482385534744143409@group-paper-digest.local>"
     }
   }
 }
