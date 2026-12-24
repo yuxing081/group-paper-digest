@@ -208,6 +208,17 @@
       "packet_sha": "629d50d99298e182fde79c5e7be3b6704ee26f1b",
       "summary_sha": "a419116d736c9e6e2c7ed317334eb751e47a939a",
       "message_id": "<179798521073.2887.16482385534744143409@group-paper-digest.local>"
+    },
+    "2026-12-24": {
+      "status": "sending",
+      "dois": [
+        "10.1145/3748634",
+        "10.1109/lra.2025.3615523",
+        "10.1371/journal.pone.0331871"
+      ],
+      "packet_sha": "606ac7d94d3a88fe0a58f2852534fbea56b13518",
+      "summary_sha": "3b082807cba566efed563fac67d64bb8d5a0368e",
+      "message_id": "<179807162349.2930.3106188046292213325@group-paper-digest.local>"
     }
   }
 }
