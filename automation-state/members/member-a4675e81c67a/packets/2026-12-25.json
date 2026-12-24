@@ -1,0 +1,61 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2026-12-25",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1016/j.jaerosci.2026.106853",
+      "title": "A new discrete formulation of the Rock’n’Roll resuspension model for time-dependent Eulerian flow solvers",
+      "journal": "Journal of Aerosol Science",
+      "publication_label": "2026-06-29",
+      "published_at": "2026-06-29",
+      "abstract": "Particle resuspension significantly contributes to particle exposure, yet its integration into air quality models remains limited. Existing couplings between resuspension models and CFD codes predominantly rely on threshold velocity approaches that do not fully represent the progressive depletion of the surface particle load or the role of turbulent fluctuations in driving detachment. This study presents a discrete formulation of the Rock’n’Roll resuspension model that overcomes these limitations by treating the adhesion force distribution as a prognostic variable. This formulation is compatible with time-stepping Eulerian flow solvers and is demonstrated through its implementation in the PALM Large-Eddy Simulation code. The discretized formulation is validated against experimental data for 10 and 20 μ m particles, showing good convergence and agreement across a range of friction velocities. Remaining discrepancies are attributed to the log-normal adhesion force distribution hypothesis rather than to the coupling itself. In the present numerical configuration, analysis of the simulated resuspension dynamics indicates that the flow acceleration phase can dominate total particle removal, with up to 87% and 94% of 10 μ m and 20 μ m particles, respectively, resuspended before the statistically steady state is reached. Flow heterogeneity alone generates significant spatial variability in remaining fraction with implications for the interpretation of experimental measurements. The proposed framework is extensible to other kinetic resuspension models, paving the way for improved resuspension modelling across a broader range of particle sizes, surface conditions, and complex flow environments.",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle resuspension",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.jaerosci.2026.106853",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1016/j.jaerosci.2026.106849",
+      "title": "Effects of airway wall motion on soft mist inhaler aerosol transport in a patient-specific COPD airway: Development of a lobe-resolved drug distribution algorithm",
+      "journal": "Journal of Aerosol Science",
+      "publication_label": "2026-06-10",
+      "published_at": "2026-06-10",
+      "abstract": "In most computational studies of inhaled aerosol delivery, airway geometries are assumed to be rigid, even though upper-airway tissues undergo significant, time-dependent motion during respiration. In this study, we investigated how airway wall motion, synchronized with a representative inhalation profile, influences airflow dynamics and particle deposition from soft-mist inhalers (SMIs). Three scenarios were examined: (i) rigid airway walls, (ii) imaging-derived adult airway motion, and (iii) an exaggerated elderly-motion case to assess sensitivity. In addition, a lobe-resolved outlet-mapping algorithm employing kernel-based three-dimensional (3D) cloud reconstruction was developed, enabling dose-weighted lung partitioning and detailed visualization of distal aerosol transport. Incorporating airway wall motion reduced deposition in the conducting airways from 61.7% in the rigid-wall model to 50.8% in the adult-motion case and 55.7% in the elderly-motion case, indicating enhanced distal particle transmission. Rigid-wall simulations substantially overpredicted deposition in the upper airway: supraglottic deposition was overestimated by 79% (adult motion) and 92% (elderly motion), while tracheal–glottic deposition was overestimated by 137% (adult) and 152% (elderly). The reconstructed 3D particle cloud distributions further revealed that lung-wide dispersion patterns are sensitive to airway wall motion. These findings demonstrate that the rigid-wall assumption not only biases proximal predictions but also alters regional drug targeting deeper in the lungs, leaving certain lobes insufficiently exposed. Overall, our results highlight the importance of incorporating airway wall motion in simulations of long-duration aerosol delivery such as SMIs. The extended injection period promotes continuous plume–airway interaction throughout inhalation, significantly affecting particle transport and regional deposition patterns.",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle deposition",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.jaerosci.2026.106849",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1016/j.jaerosci.2026.106769",
+      "title": "AeroSolvedSystem: Dynamics of evolving aerosols in a human whole-lung airway model. Part I: Transient inhalation",
+      "journal": "Journal of Aerosol Science",
+      "publication_label": "2026-03-27",
+      "published_at": "2026-03-27",
+      "abstract": "Accurately predicting the transport and deposition of inhaled aerosols within the human airways is essential for applications in inhalation toxicology, drug delivery, and consumer product evaluation. Existing dosimetry models are limited by steady-state inhalation flowrate assumptions, fixed airway geometries, and simplified aerosol modeling dynamics. We present AeroSolvedSystem, a novel computational modeling framework that enables time-resolved simulation of complex aerosol flows under realistic physiological conditions. This system-code modeling architecture was developed with the object-oriented language Modelica and supporting modular, geometry-agnostic implementations with incorporation of multiphase and multispecies aerosol dynamics. We verify the developed framework against established experimental datasets of particle deposition in the human lungs and benchmark its performance against the Multiple-Path Particle Dosimetry (MPPD) model for a selected range of particle sizes and inhalation conditions. The simulations reproduce the canonical U-shaped deposition curve and provide accurate regional deposition estimates across extrathoracic, bronchial, bronchiolar, and alveolar airways compartments. Additionally, we demonstrate the ability to resolve transient inhalation scenarios not available in the existing models, comparing direct inhalation with puff-hold-inhalation scenarios that are representative for typical consumer inhalation product use. The latter exhibits significantly enhanced aerosol penetration and alveolar deposition efficiency. Our geometry-agnostic model construction allowing simulations of multispecies evolving aerosols and its straightforward potential for coupling with physiologically-based pharmacokinetics / pharmacodynamics (PBPK/PD) positions AeroSolvedSystem as a next-generation platform for aerosol transport and dosimetry predictions. By bridging the gap between simplified and geometry constrained whole-lung models and complex computational fluid dynamics codes, this framework offers a flexible and scalable approach to simulate complex inhalation exposures across diverse applications.",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle deposition",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.jaerosci.2026.106769",
+      "sources": [
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "b3b65db3baa169d4ba9b793121093a63d47232a96cf4f52a4cd069750b7e3645",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
