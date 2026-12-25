@@ -120,6 +120,17 @@
       "packet_sha": "d0a4cb10b8017b3e0082bf36ec961cf197212c75",
       "summary_sha": "df510f181c244f21a6d7b139f1c44992a002210c",
       "message_id": "<179807161603.2930.17387507730998861284@group-paper-digest.local>"
+    },
+    "2026-12-25": {
+      "status": "sending",
+      "dois": [
+        "10.83906/s3034558826080021",
+        "10.3390/ceramics8040146",
+        "10.1016/j.apenergy.2025.127183"
+      ],
+      "packet_sha": "d0dc5e2839d539f60eba9e3d89448f79c04ae2c2",
+      "summary_sha": "3faedd18d88af9857caedf472f7c34117cfc36d4",
+      "message_id": "<179820118618.2410.9840132872722769400@group-paper-digest.local>"
     }
   }
 }
