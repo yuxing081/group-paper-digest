@@ -1,0 +1,61 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2026-12-26",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.23939/ctas2025.02.092",
+      "title": "ELECTRICAL CONDUCTIVITY OF SOLUTIONS BASED ON WATER-SOLUBLE POLYMERS",
+      "journal": "Chemistry Technology and Application of Substances",
+      "publication_label": "2025-12-01",
+      "published_at": "2025-12-01",
+      "abstract": "The article presents the results of a study on the electrical conductivity of aqueous solutions of water-soluble polymers, including polyvinylpyrrolidone, polyvinyl alcohol, polyethylene glycol, and polyacrylic acid, as well as their binary mixtures and polymer solutions in the presence of the monomer 2-hydroxyethyl methacrylate. The primary focus is placed on the influence of the nature and concentration of the polymers, as well as the component ratios in the solutions, on their electrical conductivity. The effect of the monomer on the electrical properties of the investigated polymer solutions is also examined. The obtained results provide deeper insight into the mechanisms of complex formation in multicomponent aqueous polymer systems and can be utilized to optimize the composition of polymer systems in the development of hydrogels with specific and predictable properties.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：electrical conductivity",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.23939/ctas2025.02.092",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.62517/jes.202502402",
+      "title": "The Application of Thermal Energy Storage in Electricity System",
+      "journal": "Journal of Engineering System",
+      "publication_label": "2025-12-01",
+      "published_at": "2025-12-01",
+      "abstract": "Against the backdrop of the \"dual-carbon\" goals, China is actively advancing energy structure transformation and the rational application of energy. As an important energy storage technology, thermal storage technology holds broad application prospects in addressing the contradictions between the fluctuation of renewable energy and power grid peak regulation, as well as issues such as its spatial and temporal imbalance. This paper will introduce the relevant principles of thermal storage technology and elaborate on its applications in the electricity system, including grid power peak shaving, thermal storage materials for Concentrated Solar Power, and other fields such as renewable energy consumption and waste heat recovery. Among these, emphasis will be placed on its application in power peak regulation and the application of hybrid energy storage technology coupled with thermal storage during peak regulation. Finally, summaries and prospects will be provided to contribute to the early realization of the \"dual-carbon\" goals.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：thermal energy storage",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.62517/jes.202502402",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1016/j.apenergy.2025.127141",
+      "title": "Cavern thermal energy storage: State of play and prospects",
+      "journal": "Applied Energy",
+      "publication_label": "2025-11-29",
+      "published_at": "2025-11-29",
+      "abstract": "Cavern thermal energy storage (CTES) is a technological variant of underground thermal energy storage that relies on flooding of subsurface cavities or tunnels for long-term heat storage. Such installations are crucial, particularly for conserving excessive solar and waste heat from the warm season to be used during the cold season of the year. This review provides, for the first time, a comprehensive synopsis of different types of these large installations, which are most prominent in Scandinavian countries. It is revealed that CTES can be distinguished between those that are pre-designed and those that are re-engineered former infrastructures (commonly oil reserves), whereas single and multi-cavern systems exist. Based on existing and planned CTES implementations, characteristic design parameters are identified, and a structured insight into common criteria for an optimal layout is provided. While it is most cost-efficient to reuse existing facilities and apply storage volumes of far more than 100,000 m 3 , a perfect geometric layout needs to account for controlled thermal stratification, attuned aspect ratio, and optimal area-to-volume ratio. One crucial factor is the long-term geo-mechanical stability of the ambient rock mass, which ideally represents compact crystalline rock with negligible groundwater flow. Our study summarizes the findings of existing installations that may serve as blueprints for planning, constructing, operating, and monitoring new CTES, including hot water and pressurized storage concepts.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：thermal energy storage",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.apenergy.2025.127141",
+      "sources": [
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "866699f8118451d1639d54bcc801226ced5228053d1fb2a00c9362ebb1044b17",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
