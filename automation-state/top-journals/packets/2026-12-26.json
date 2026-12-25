@@ -1,0 +1,20 @@
+{
+  "kind": "assistant_top_journals_packet",
+  "date": "2026-12-26",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1126/science.aee0655",
+      "title": "High-resolution nerve bioelectronics for monitoring and control of pelvic organ function",
+      "journal": "Science",
+      "abstract": "Pelvic organ dysfunction is a major driver of disability after spinal cord injury (SCI). Loss of supraspinal communication prevents voluntary urination and defecation. Limited therapeutic options currently leave many patients dependent on lifelong management. Here, we present an implantable bioelectronic platform that interfaces with the pudendal nerve to monitor and control pelvic organ function. In anesthetized and freely moving rats, the implant recorded spatially distinct bladder- and bowel-related nerve signals, selectively modulated organ function, and supported machine-learning decoding of urination and pelvic skin–related activity. In rats with chronic SCI, these recording and stimulation capabilities were preserved, enabling proof-of-concept closed-loop control of bladder function. This bioelectronic technology represents a promising therapeutic avenue for restoring pelvic organ function after SCI.",
+      "publication_date": "2026-12-24",
+      "evidence_source": "OpenAlex abstract"
+    }
+  ],
+  "coverage": {
+    "Nature": "queried",
+    "Science": "queried",
+    "Cell": "queried"
+  }
+}
