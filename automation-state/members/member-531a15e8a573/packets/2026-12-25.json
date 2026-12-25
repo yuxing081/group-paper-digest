@@ -1,0 +1,61 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2026-12-25",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.83906/s3034558826080021",
+      "title": "On the Ratio of Thermal and Electrical Conductivity of Carbon Fibers",
+      "journal": "Inorg. Mater. (Engl. Transl.); (United States)",
+      "publication_label": "2026-01-01",
+      "published_at": "2026-01-01",
+      "abstract": "This paper examines the limits of applicability of a simple correlation between the thermal and electrical conductivities of various types of carbon fibers. Unlike pure metals, Wiedemann–Franz law must, in this case, be modified to account for the specific features of heat and charge transport in carbon materials. The proportionality coefficients between thermal and electrical conductivities are discussed in terms of the structural characteristics of carbon fibers. The contributions of lattice and electronic thermal conductivity are estimated for various carbon fibers. It is shown that, in terms of the ratio of thermal to electrical conductivity, carbon fibers can be divided into two groups with different empirical correlations. Possible causes of the observed phenomena in fibers with different structures are discussed. The results of this paper are intended for predicting thermal conductivity and developing understanding of the relationship between the structure and properties of new types of carbon fibers.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：electrical conductivity",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.83906/s3034558826080021",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.3390/ceramics8040146",
+      "title": "Point Defect Influence on Electrical Conductivity of Semiconducting Ferroelectric AlScN",
+      "journal": "Ceramics",
+      "publication_label": "2025-12-03",
+      "published_at": "2025-12-03",
+      "abstract": "Aluminum scandium nitride (Al1−xScxN) is a promising ferroelectric material for non-volatile random-access memory devices and electromechanical sensors. However, adverse effects on polarization from electrical leakage are a significant concern for this material. We observed that the electrical conductivity of Al1−xScxN thin films grown on epitaxial TiN(111) buffered Si(111) follows an Arrhenius-type behavior versus the growth temperature, suggesting that point defect incorporation during growth influences the electronic properties of the film. Photoluminescence intensity shows an inverse correlation with growth temperature, which is consistent with increased non-radiative recombination from point defects. Further characterization using secondary ion mass spectrometry in a focused ion beam/scanning electron microscope shows a correlation between trace Ti concentrations in Al1−xScxN films and the growth temperature, further suggesting that extrinsic dopants or alloying components potentially contribute to the point defect chemistry to influence electrical transport. Investigation of the enthalpy of formation of nitrogen vacancies in Al1−xScxN using density functional theory yields values that are in line with electrical conductivity measurements. Additionally, the dependence of nitrogen-vacancy formation energy on proximity to Sc atoms suggests that variations in the local structure may contribute to the occurrence of point defects, which, in turn, can impact electrical leakage. Furthermore, we have demonstrated ferroelectric behavior through electrical measurements and piezoresponse force microscopy after dc bias poling of films in spite of electrical conductivity spanning several orders of magnitude. Although electrical leakage remains a challenge in Al1−xScxN, the material holds potential due to tunable electrical conductivity as a semiconducting ferroelectric material.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：electrical conductivity",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.3390/ceramics8040146",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1016/j.apenergy.2025.127183",
+      "title": "Performance benchmark of thermal energy storage concepts in concentrating solar power",
+      "journal": "Applied Energy",
+      "publication_label": "2025-12-02",
+      "published_at": "2025-12-02",
+      "abstract": "Thermal energy storage (TES) plays a critical role in enhancing the efficiency and dispatchability of concentrating solar power (CSP) plants by mitigating solar energy intermittency. Although molten salts remain the dominant TES solution, alternative systems such as solid-state and latent heat storage offer promising advantages. This study analyses the performance impact of different TES technologies—two-tank molten salt, concrete-based storage, and phase change materials (PCMs)—when integrated into CSP systems. By comparing key performance indicators under identical operating conditions, this study provides insights into the suitability of each TES technology for CSP plant operations. The results highlight the trade-offs between energy yield, efficiency, and footprint. All three concepts demonstrated comparable performance at both the system and TES levels, with disparities of less than 3 %. The advantage of PCM lies in its substantial volume reduction of approximately 27 % compared to molten salt, whereas concrete TES achieves similar outcomes with a slight increase in volume relative to molten salt TES volume.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：thermal energy storage",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.apenergy.2025.127183",
+      "sources": [
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "866699f8118451d1639d54bcc801226ced5228053d1fb2a00c9362ebb1044b17",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
