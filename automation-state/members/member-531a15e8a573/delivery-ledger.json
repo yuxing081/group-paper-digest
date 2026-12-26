@@ -131,6 +131,17 @@
       "packet_sha": "d0dc5e2839d539f60eba9e3d89448f79c04ae2c2",
       "summary_sha": "3faedd18d88af9857caedf472f7c34117cfc36d4",
       "message_id": "<179820118618.2410.9840132872722769400@group-paper-digest.local>"
+    },
+    "2026-12-26": {
+      "status": "sending",
+      "dois": [
+        "10.23939/ctas2025.02.092",
+        "10.62517/jes.202502402",
+        "10.1016/j.apenergy.2025.127141"
+      ],
+      "packet_sha": "d06e3e6c8b9cfa02284aa735393c18d502b09e7b",
+      "summary_sha": "ef1bdd55fcbc360446d6b32ef493130a55de6716",
+      "message_id": "<179824441455.2180.7167189677395210067@group-paper-digest.local>"
     }
   }
 }
