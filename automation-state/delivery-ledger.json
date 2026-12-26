@@ -127,6 +127,17 @@
       "packet_sha": "3d3ac7bc2e157b5ee292a7ff48f05124fc7f32cd",
       "summary_sha": "08ef45ded364ed2b95019c360877c6f2a8e4af9f",
       "message_id": "<179815799320.2350.17795910620537369634@group-paper-digest.local>"
+    },
+    "2026-12-26": {
+      "status": "sending",
+      "dois": [
+        "10.1016/j.jaerosci.2025.106735",
+        "10.1016/j.jaerosci.2025.106720",
+        "10.1016/j.jcis.2025.139451"
+      ],
+      "packet_sha": "566e5327d7e69da3d6fbd8af38b70ba25e5288aa",
+      "summary_sha": "c0e64bae697667ae5a50ec9c7e67de199e9375f1",
+      "message_id": "<179824440806.2176.14920506212412963304@group-paper-digest.local>"
     }
   }
 }
