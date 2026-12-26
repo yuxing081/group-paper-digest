@@ -1,0 +1,62 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2026-12-27",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1016/j.ces.2025.122850",
+      "title": "A predictive model for bubble–particle collisions in turbulence",
+      "journal": "Chemical Engineering Science",
+      "publication_label": "2025-10-30",
+      "published_at": "2025-10-30",
+      "abstract": "The modelling of bubble–particle collisions is crucial to improving the efficiency of industrial processes such as froth flotation. Although such systems usually have turbulent flows and the bubbles are typically much larger than the particles, there currently exist no predictive models for this case which consistently include finite-size effects in the interaction with the bubbles as well as inertial effects for the particles simultaneously. As a first step, Jiang and Krug [1006] proposed a frozen turbulence approach which captures the collision rate between finite-size bubbles and inertial particles in homogeneous isotropic turbulence using the bubble slip velocity probability density function measured from simulations as an input. In this study, we further develop this approach into a model where the bubble–particle collision rate can be predicted a priori based on the bubble, particle, and turbulence properties. By comparing the predicted collision rate with simulations of bubbles with Stokes numbers of 2.8 and 6.3, and particles with Stokes numbers ranging from 0.01 to 2 in turbulence with a Taylor Reynolds number of 64, good agreement is found between model and simulations for Froude number F r ≤ 0.25 . Beyond this range of bubble Stokes number, we propose a criterion for using our model and discuss the model’s validity. Evaluating our model at typical flotation parameters indicates that particle inertia and settling effects are usually important. Generally, smaller bubbles, larger particles, and stronger turbulence increase the overall collision rate.",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle collision",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.ces.2025.122850",
+      "sources": [
+        "crossref",
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1016/j.jcis.2025.139142",
+      "title": "Micro-centrifuge: Controlling coffee ring effect with surface acoustic waves on a patterned substrate",
+      "journal": "Journal of Colloid and Interface Science",
+      "publication_label": "2025-10-06",
+      "published_at": "2025-10-06",
+      "abstract": "HYPOTHESIS: The coffee ring effect, where particles in an evaporating droplet migrate to the edges, forming a ring-like deposit, has been of great interest in colloid and interface science. It presents significant challenges in applications that require uniform particle deposition, such as inkjet printing, biosensing, and nanomaterial assembly. Existing methods to mitigate this effect often suffer from limitations, including the risks of chemical contamination and complex environmental requirements. This study proposes an acoustic centrifuge device with microfabricated multiple concentric circular grooves designed to maintain high contact angles when a droplet is actuated by surface acoustic waves (SAWs). EXPERIMENTS: Acoustic force is employed to rotate the droplet, resulting in nanoparticle accumulation at the center of the droplet. Thin PDMS substrates having high-aspect-ratio microstructures are fabricated to maintain a high contact angle when the droplet dries. We visualized that the proposed device concentrates nanoparticles during the droplet's evaporation under a microscope. FINDINGS: The proposed method effectively mitigates the coffee ring effect, reducing the residue diameter to 20% of that on a flat surface. Furthermore, the device accumulates nanoparticles at the center of the droplet with a uniform distribution. Unlike previous acoustic approaches limited to 5 μl droplets, our design accommodates volumes exceeding 30 μl due to the novel patterned surface. Additionally, the device is adaptable due to the absence of permanent bonding between the droplet holder, enabling repeated use of the acoustic device, significantly reducing production time and costs.",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle deposition",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.jcis.2025.139142",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1016/j.powtec.2025.121701",
+      "title": "A modified Johnson-Kendall-Roberts contact model for pavement engineering: Consideration of time-dependent surface energy",
+      "journal": "Powder Technology",
+      "publication_label": "2025-09-30",
+      "published_at": "2025-09-30",
+      "abstract": "The Johnson-Kendall-Roberts (JKR) contact model is widely used in the discrete element method to simulate the dynamic behavior of particulate materials by assuming constant surface energy. However, under typical pavement conditions, such as asphalt mixture compaction and moist subgrade drying, particle surface energy varies with temperature and moisture content. This limits the accuracy of the traditional JKR model in capturing the evolution of inter-particle adhesion. To address this limitation, a time-dependent modified JKR contact model was proposed for pavement engineering applications. The modified model's performance was evaluated through a ball–ball pull-off test and validated via a ball gravity loading test based on the conservation of energy. Further, the case studies of pre-compaction and particle dewatering in pavement engineering were conducted using the modified JKR contact model. Results show that, under four different conditions, the compaction impulse increased by 15.57 %, 14.54 %, 13.04 %, and 14.87 %, indicating that the traditional model underestimates the additional compaction energy caused by enhanced adhesion and fails to accurately guide temperature control during compaction. For particle dewatering, the angle of repose decreased from 48.4° to 37.7°, reflecting the transition from a flowable to a stable particle structure. This enables better identification of the optimal construction window during the drying of subgrade materials. Overall, this study enhances the accuracy and applicability of the JKR contact model in pavement engineering by capturing dynamic adhesive behavior more realistically.",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle adhesion",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.powtec.2025.121701",
+      "sources": [
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "b3b65db3baa169d4ba9b793121093a63d47232a96cf4f52a4cd069750b7e3645",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
