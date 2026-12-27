@@ -1,0 +1,61 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2026-12-28",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1016/j.powtec.2025.121389",
+      "title": "Characterizing the time dependent deposition of particles in a channel flow using optical coherence tomography",
+      "journal": "Powder Technology",
+      "publication_label": "2025-07-15",
+      "published_at": "2025-07-15",
+      "abstract": "Understanding particle transport and deposition dynamics in confined flow regions is crucial for optimizing computational models and processes (e.g., filtration). However, the lack of suitable experimental methods to measure dynamic deposition has limited the ability to fully characterize transient deposition behavior. In this study, we present a high-resolution optical coherence tomography (OCT) technique to assess dynamic particle deposition characteristics in a particle-laden flow. The impact of flow rate, channel surface and particle properties were studied in a square channel using a pharmaceutical fine grade lactose powder (LH300, Dv50 = 5 μm) and a coarser grade lactose (SV010, Dv50 = 109 μm). Results showed a rapid increase in mean deposition thickness during the initial phase (<2 s) of flow, followed by a relatively steady deposition thickness. At the downstream region, deposition rate of LH300 was significantly higher at 15 LPM compared to 30 LPM ( p = 0.014) and 45 LPM ( p = 0.027). At the entrance region, however, no significant variation in deposition rate with flow rate was observed, potentially due to the strong mixing effect of the still-developing flow profiles. The influence of particle size was evident, with SV010 showing a more closely spaced deposition clusters and higher deposition volume than LH300. The findings highlight the technique's potential to characterize dynamic deposition in two-phase flow, a functionality that holds promise for various applications.",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle deposition",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.powtec.2025.121389",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1016/j.powtec.2025.121084",
+      "title": "Influence of the particle morphology on the spray characteristics in low-pressure cold gas process",
+      "journal": "Powder Technology",
+      "publication_label": "2025-05-31",
+      "published_at": "2025-05-31",
+      "abstract": "Low Pressure cold gas spraying (LPCGS) technology is gaining widespread use across various applications, including coatings, additive manufacturing, repair, and surface micro structuring. Process efficiency largely depends on particle collision velocity and spray angle, with particle morphology significantly influencing acceleration behavior within the Laval nozzle due to flow forces. Previous studies have analyzed these factors through simulations using simplified particle shape parameters, while experimental research often lacked representation of complex real morphologies. This study explores the impact of particle morphology on spray characteristics in LPCGS by examining three copper powders ( d p 1–40 μ m) with distinct shapes and micro structures. A detailed morphology analysis was performed using 2D light microscopy of projection area and 3D X-ray micro-computed tomography ( μ CT) imaging of real volumetric particle shape. The measured median sphericities vary from 0.76 to 0.96 and thus represent a broad shape factor spectrum. The results reveal that irregular particles experienced greater acceleration and produced a more focused spray pattern, whereas spherical particles attained lower maximum velocities and exhibited broader dispersion within the jet. The discrepancies in particle focusing, as measured, can reach up to 30% when comparing spherical and irregular particles. These insights underline the importance of particle morphology in optimizing cold spray processes for advanced applications.",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle collision",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.powtec.2025.121084",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1016/j.jaerosci.2025.106620",
+      "title": "Influence of nebulizer pressure drop on breathing profiles and aerosol deposition in human airways",
+      "journal": "Journal of Aerosol Science",
+      "publication_label": "2025-05-25",
+      "published_at": "2025-05-25",
+      "abstract": "Breathing flow rate profiles are crucial for predicting aerosol drug delivery. While aerosol particle characteristics are determined by the inhalation device, breathing profiles are patient-specific, making them an essential topic for personalized medicine. This study investigates the influence of nebulizer pressure drop on breathing profiles and subsequent aerosol deposition within human airways. Ten male subjects performed spontaneous, and slow and deep breathing manoeuvres through three different nebulizers (one jet and two mesh nebulizers). Breathing profiles were recorded, and the impact of nebulizer pressure drop on flow rate profiles was analyzed. Computational modelling of airway aerosol deposition was performed for particles ranging from 1 to 10 μm in diameter, based on the recorded boundary conditions. The jet nebulizer exhibited the most significant flow rate decrease due to its high pressure drop, increasing particle deposition in the lower airways. These findings are important for personalized modelling and the application of a digital twin approach in treatment design, leading to more effective and targeted drug delivery.",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle deposition",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.jaerosci.2025.106620",
+      "sources": [
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "b3b65db3baa169d4ba9b793121093a63d47232a96cf4f52a4cd069750b7e3645",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
