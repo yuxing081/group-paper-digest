@@ -1,0 +1,61 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2026-12-28",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1007/s12613-025-3158-y",
+      "title": "Structure and electrical conductivity of compositionally complex double perovskite cobaltites",
+      "journal": "International Journal of Minerals Metallurgy and Materials",
+      "publication_label": "2025-11-05",
+      "published_at": "2025-11-05",
+      "abstract": "In this study, compositionally complex cobaltites with the general formula BaLnCo 2 O 6− δ with three to eight different lanthanides at the Ln-site were synthesized using the solid-state reaction method and studied. Analysis of entropy metrics and configurational entropy calculations indicated that these compounds are medium entropy oxides. All of these crystallize as tetragonal double perovskites from the space group P 4/ mmm. The unit cell parameters are controlled by the average ionic radius, not the configurational entropy. On the other hand, the oxygen non-stoichiometry is consistently higher than in the case of low entropy double perovskite cobaltites. The total electrical conductivity of all materials in studied conditions is well above 50 S/cm, peaking at 1487 S/cm for BaLa 1/3 Nd 1/3 Gd 1/3 Co 2 O 6− δ at 300°C. The electrical conductivity decreases with the number of substituents.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：electrical conductivity",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1007/s12613-025-3158-y",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1016/j.molliq.2025.128880",
+      "title": "A complex investigation of electrical conductivity and pH of polyethylene glycol nanocolloids",
+      "journal": "Journal of Molecular Liquids",
+      "publication_label": "2025-11-05",
+      "published_at": "2025-11-05",
+      "abstract": "This paper main aim is to shed some light into the electrical conductivity of several nanocolloids with polyethylene glycol as base fluid. A large number of suspensions were manufactured with polyethylene glycol PEG 200, PEG 400 and a mixture of these two as base fluids, while several kinds of oxide, metal and carbon nanotubes nanoparticles were considered. Consequently, 30 samples were experimentally investigated for electrical conductivity and the results were discussed in terms of state of the art and compared between each other. The experimental work results interpretation concluded that the electrical conductivity values are influenced by both base liquids, as well as nanoparticle type, even if low concentrated suspensions were investigated. Plus, the electrical conductivity variation with temperature is mainly influenced by the nature of the fluid and less by the nanoparticle type. Concluding, this experimental study on electrical conductivity and PH reveals several possible applications of nanocolloids in electric related real-life applications.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：electrical conductivity",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.molliq.2025.128880",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1016/j.apenergy.2025.126873",
+      "title": "Benchmarking thermal energy storage cost for industrial process heat",
+      "journal": "Applied Energy",
+      "publication_label": "2025-10-11",
+      "published_at": "2025-10-11",
+      "abstract": "Process heat accounts for roughly half of industrial energy demand, and currently 95 % of process heat is derived from the combustion of natural gas, oil, and coal. Electrification of industrial heating could be an alternative, potentially expanding locations suitable for manufacturing; however, industrial facility owners may desire energy storage to stabilize energy costs. In this work, the economic benefits of pairing thermal storage with electrified process heat to reduce the average price paid for energy are analyzed. Cost savings focus on energy arbitrage, or leveraging flexible energy pricing schemes, alone. The cost of natural gas combustion across decades (2019–2060) is compared to the costs of electricity and thermal energy storage in four United States Independent System Operator (ISO) regions. Systems installed today may not yield positive net present value (NPV) compared to the use of natural gas. However, using estimated electricity prices, systems installed in 2030 using arbitrage alone could be profitable when compared to natural gas in some regions of the U.S. Furthermore, if capital expenditures could be reduced by 50 % for sensible thermal storage systems by 2030, profitable systems are found across all regions. This implies that electrification of industrial process heat, when paired with inexpensive thermal energy storage systems, could be less expensive than brownfield natural gas systems, using arbitrage as the only source of revenue and without a dependency on any future policy drivers such as pricing externalities that could further incentivize the electrification of industrial process heat.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：thermal energy storage",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.apenergy.2025.126873",
+      "sources": [
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "866699f8118451d1639d54bcc801226ced5228053d1fb2a00c9362ebb1044b17",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
