@@ -153,6 +153,17 @@
       "packet_sha": "6f8e6a66ef0087e015eedd0b0ffd394e8182c6ec",
       "summary_sha": "60c598a0fc09ee58d5653c04de4ccfa9bf2ffb33",
       "message_id": "<179835238998.2377.12328042951889306763@group-paper-digest.local>"
+    },
+    "2026-12-28": {
+      "status": "sending",
+      "dois": [
+        "10.1007/s12613-025-3158-y",
+        "10.1016/j.molliq.2025.128880",
+        "10.1016/j.apenergy.2025.126873"
+      ],
+      "packet_sha": "a4b7414c16c0829516deff594f2053eb20731944",
+      "summary_sha": "7038e9040cc658617bcb2175306ad74301239695",
+      "message_id": "<179841723709.2182.10304427469535793975@group-paper-digest.local>"
     }
   }
 }
