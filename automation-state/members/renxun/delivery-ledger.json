@@ -252,6 +252,17 @@
       "packet_sha": "e82734ac26010575de56b292ad9bd5941787aea8",
       "summary_sha": "0cbffa3467f1015af22f91e1fed43434e1904549",
       "message_id": "<179833080582.2193.11675137375017818933@group-paper-digest.local>"
+    },
+    "2026-12-28": {
+      "status": "sending",
+      "dois": [
+        "10.1145/3857370",
+        "10.1038/s41467-025-61345-5",
+        "10.48550/arxiv.2504.09037"
+      ],
+      "packet_sha": "984819285c96fb3d47907f79b69d2748632de3fb",
+      "summary_sha": "bab58ca3927a74f071589a0e3c219c3d52878d38",
+      "message_id": "<179841724222.2182.8973361690200938544@group-paper-digest.local>"
     }
   }
 }
