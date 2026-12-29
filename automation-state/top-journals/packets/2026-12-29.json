@@ -1,0 +1,20 @@
+{
+  "kind": "assistant_top_journals_packet",
+  "date": "2026-12-29",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1126/science.aeg3532",
+      "title": "Methylome-derived m 6 -dAMP triggers nucleotide-depleting PUA-Cal+HAD filaments for phage defense",
+      "journal": "Science",
+      "abstract": "How bacterial antiphage systems convert small-molecule danger signals into effector responses remains poorly understood. We show that N6-methyl-deoxyadenosine monophosphate (m6-dAMP), released during phage-induced degradation of Dam-methylated host DNA, activates PUA-Calcineurin-CE+HAD defense. Cryo-electron microscopy and functional analyses revealed that ligand binding converts a haloacid dehalogenase (HAD)-associated pseudouridine synthase and archaeosine transglycosylase (PUA)-Calcineurin-CE (conflict effector) hexamer into a polymerizing filament. Filament assembly activates a two-enzyme effector: Calcineurin-CE converts (deoxy)nucleoside triphosphates to (deoxy)ribonucleoside monophosphates, whereas HAD selectively converts dAMP to deoxyadenosine, both activities required for defense. Two other PUA-like domain-containing systems instead selectively deplete nicotinamide adenine dinucleotide (NAD+) or both nucleotide and NAD+, demonstrating diverse metabolic outputs. Phage T4 DNA-mimic Arn binds HAD, extending DNA mimicry to metabolic counterdefense. These findings extend a cross-kingdom immune filament paradigm to nucleotide-depletion antiviral defense and reveal broader roles for metabolic immunity triggered by PUA-like sensors.",
+      "publication_date": "2026-12-24",
+      "evidence_source": "OpenAlex abstract"
+    }
+  ],
+  "coverage": {
+    "Nature": "queried",
+    "Science": "queried",
+    "Cell": "queried"
+  }
+}
