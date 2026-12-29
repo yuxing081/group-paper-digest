@@ -1,0 +1,63 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2026-12-29",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1016/j.jcis.2025.137967",
+      "title": "Bioinspired lipid coated porous particle as inhalable carrier with pulmonary surfactant adhesion and mucus penetration",
+      "journal": "Journal of Colloid and Interface Science",
+      "publication_label": "2025-05-22",
+      "published_at": "2025-05-22",
+      "abstract": "There is an urgent need for novel inhalable drug carriers to fight respiratory infections. Lipid-coated mesoporous silica particles (LC-MSPs) combine the biocompatibility of lipids with the aerosolization properties of micronized low-density MSPs. In this study, the abundant lung surfactant phospholipid dipalmitoylphosphatidylcholine (DPPC) was used to coat disordered MSPs by means of two methods: vesicle fusion (VF) and spray-drying (SD). FT-IR and TGA analyses indicated the presence of the lipid coating, while SEM images revealed spherical particles with a smooth, homogenous surface and no detectable lipid aggregates. Both the VF and SD methods resulted in full phospholipid coverage on the outer silica surface (>100 %). However, the VF method produced a more homogeneous coating across particles and achieved a higher lipid content compared to SD (7.0 vs 3.0 % w/w). The resulting LC-MSPs exhibited favorable aerosolization properties, enabling efficient pulmonary delivery of clofazimine, a lipophilic antitubercular drug. The DPPC coating promoted interaction with endogenous lung surfactant, which enhanced the dispersion of the particles in the alveolar environment and significantly increased drug dissolution (from 35 to 75 %). Lipid coating significantly enhances particle adhesion and penetration across the human bronchial mucus layer and into the underlying tissue. Overall, our study presents a refined formulation strategy using phospholipid-coated MSPs as a single-component dry powder carrier, offering targeted lung deposition, enhanced drug dissolution, mucoadhesion, and tissue penetration.",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle adhesion",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.jcis.2025.137967",
+      "sources": [
+        "crossref",
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1016/j.jaerosci.2025.106607",
+      "title": "Evaluation of methods for aerosolising polystyrene latex nanoparticles and assessment of their toxicity",
+      "journal": "Journal of Aerosol Science",
+      "publication_label": "2025-05-13",
+      "published_at": "2025-05-13",
+      "abstract": "Aerosolised Polystyrene Latex (PSL) nanoparticles are, due to their well-defined size, spherical shape, and inert surface, useful in many experimental applications, including studies of particle deposition in the human lung. Aerosolising nanoparticles entails added challenges, and nanoparticles can potentially be more hazardous than otherwise equivalent microparticles. The objective of this work was to evaluate methods for aerosolising PSL nanoparticles and assess their toxicity. We investigated a Collison-type generator, a TSI Electrospray, and the recent Kanomax NanoAerosol Generator (NAG). We also examined the cyto- and genotoxicity of nano-PSL to human bronchial epithelial cells (BEAS-2B) in serum-free conditions and to monocyte-derived macrophages (THP-1) in both serum-free and serum-enriched conditions. When comparing the generators, we found that the NAG produced an aerosol with greater separation between the PSL and residual particles than the Collison and was the most stable generator tested. The electrospray generated an aerosol without any overlap between the residual and the PSL modes but was also the most unpredictable, making it less suited for areas where ease of use and high repeatability are needed. We found that the Collison is generally unsuitable to generate nano-sized aerosol. The lowest observed effect level for cytotoxicity in BEAS-2B was 25, 50 and 50 μg/mL for 30, 50 and 100 nm PSL, respectively. For serum-free THP-1 macrophages, it was 50 μg/mL for 30 nm PSL and 150 μg/mL for 50 and 100 nm PSL. THP-1 macrophages displayed no cytotoxicity in serum-enriched culture. None of the tested particles were genotoxic in the alkaline comet assay. Overall, the NAG exceeded the Collison and electrospray in stability but produced a more polydisperse aerosol than the electrospray. PSL particles induced dose- and size-dependent cytotoxicity in BEAS-2B and in THP-1 cells with the smallest particles (30 nm) being the most toxic. However, the concentration is several orders of magnitude higher than typical concentrations for experimental applications.",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle deposition",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.jaerosci.2025.106607",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1016/j.jaerosci.2025.106593",
+      "title": "Atomization characteristics of soft mist inhaler (SMI) devices: aerosolized particle delivery through the respiratory tract—an innovative numerical and experimental study",
+      "journal": "Journal of Aerosol Science",
+      "publication_label": "2025-04-20",
+      "published_at": "2025-04-20",
+      "abstract": "Soft mist inhalers (SMIs) stand out for their innovative design and high efficiency, making them promising candidates for advanced research in inhalation therapy. This study presents both experimental and numerical methods to differentiate multiphase flow fields within the device mouthpiece and the realistic VCU (Virginia Commonwealth University) medium-sized mouth-throat (MT) airway. Using a numerical approach, the volume of fluid (VOF) method was coupled with the discrete phase model (DPM), incorporating an adaptive mesh refinement technique to thoroughly analyze the liquid jet breakup mechanisms for SMI's two nozzles. Furthermore, we introduced a novel particle data transmission method (PDTM) to track atomized particles in the realistic MT airway. To validate the plume generated by the VOF-DPM model, a high-speed camera along with image analysis techniques were employed. Experimental results from a next-generation impactor (NGI) further confirmed the accuracy of the numerical model in simulating airway particle deposition . We compared our results from the proposed VOF-DPM-PDTM model to the traditional DPM-stochastic collision model. Our findings indicate that integrating the VOF-DPM model with the novel PDTM improved the prediction of drug deposition in the SMI mouthpiece by up to 90 %. According to the VOF-DPM model, approximately 28 % of the drug is deposited in the mouthpiece area, which aligns closely with the experimental outcome of 30 %. Analysis of the particles revealed that about 65 % undergo bag and multimode breakup, resulting in a mass median diameter of approximately 4.9 μm, with distinct secondary peaks in both fine and coarse particle size ranges. Image analysis further showed that drug aerosols disperse at an angle of approximately 36.5° and travel about 0.80 mm from the SMI nozzle exit at a speed of 25.53 m/s. This contributes to increased drug loss within the device's mouthpiece. We also introduced a more refined particle injection data model for the DPM framework, offering greater detail and improved accuracy compared to the existing predefined version.",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle deposition",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.jaerosci.2025.106593",
+      "sources": [
+        "crossref",
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "b3b65db3baa169d4ba9b793121093a63d47232a96cf4f52a4cd069750b7e3645",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
