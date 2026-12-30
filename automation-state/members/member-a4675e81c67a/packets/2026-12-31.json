@@ -1,0 +1,62 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2026-12-31",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1080/02786826.2024.2390669",
+      "title": "A novel approach to resuspend particles of controlled morphologies in a 3D printed wind tunnel",
+      "journal": "Aerosol Science and Technology",
+      "publication_label": "2024-08-29",
+      "published_at": "2024-08-29",
+      "abstract": "Particle resuspension is an omnipresent source of aerosols into the environment as the necessary detachment force to return particles to the atmosphere can arise from a variety of environmental and anthropogenic mechanisms. Despite the significance of resuspension, the phenomenon is often neglected in aerosol dispersion models as there is limited understanding on the magnitude of the effect and its influencing factors. We provide a route toward determining the role of particle-specific characteristics, such as morphology, on resuspension efficiency with the aim of introducing greater complexity to resuspension models. A combination of two unique instruments is introduced, a quadrupole electrodynamic trap to fabricate particles and a small-scale 3D printed wind tunnel. Together they provide a method for manufacturing and resuspending particles of a reproducible spherical and non-spherical shape without the need for large or costly equipment. Experiments resuspending spherical glass standards and raspberry-shaped dried sodium chloride particles, alongside anemometer flow field analysis, were implemented to validate the approach and provide insight into potential limitations, including the necessity to increase non-spherical particle resuspension rates to evaluate the impacts of morphology in the future. This provides the foundation for future experiments with increasing deviations from idealized conditions and prospective step-wise resuspension model developments.",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle resuspension",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1080/02786826.2024.2390669",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1016/j.jaerosci.2024.106364",
+      "title": "Particle removal from solid surfaces via an impinging gas jet pulse: Comparison between experimental and CFD-DEM modeling results",
+      "journal": "Journal of Aerosol Science",
+      "publication_label": "2024-03-19",
+      "published_at": "2024-03-19",
+      "abstract": "Computational and experimental studies are performed to investigate the influence of a gas jet pulse impinging perpendicularly onto a flat solid surface seeded with a monolayer of spherical particles. A numerical resuspension model is derived to predict particle release into the gas phase during jet impingement. To this end, discrete particles are immersed in a continuous gas phase modeled via Large Eddy Simulation to capture the effect of jet turbulence on the particle detachment process. Two-way coupling between particulate and gas phase is established via a near-wall particle drag model and a lift model. Direct particle–wall interactions are captured with adhesion, rolling friction and sliding friction models. To validate the overall modeling approach, numerical results are compared with resuspension experiments for monodisperse polystyrene particles placed on a glass slide. Simulations show that the particles preferentially mobilize by rolling, followed to a limited extend by lift off from the solid surface driven by aerodynamic forces and particle–particle collisions. Resuspension occurs in the first instants after jet impingement. Computational and experimental results for removal efficiency Γ are in good agreement in terms of the location of their r50 parameter, i.e., the radial position where 50% of the particles have been removed by the jet; both results show a linear dependence between the r50 value and the jet Reynolds number of the impinging jet. However, experimental Γ(r) curves generally have a smooth sigmoidal shape whereas numerical results predict a sharp transition. Some model shortcomings are identified which lead to an underprediction of particle lift-off and which explain the observed differences. Furthermore, the experimental Γ curves nearly collapse onto each other when plotted over the predicted local wall-shear stress.",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle detachment",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.jaerosci.2024.106364",
+      "sources": [
+        "crossref",
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1080/02786826.2024.2316832",
+      "title": "Aerosol deposition in 90-degree bends: An enhanced empirical equation and a design concept of reducing losses",
+      "journal": "Aerosol Science and Technology",
+      "publication_label": "2024-03-04",
+      "published_at": "2024-03-04",
+      "abstract": "Accurate theoretical calculations of particle deposition in a 90° bend rely on understanding its flow field characteristics. However, given the complexity of the flow patterns within the bend, most mathematical models utilize relatively simplified simulated flow fields. This study collected experimental data on aerosol particle losses in 90° bends, facilitating a clearer model selection. In addition, it also aimed to experimentally investigate the impact of expanding the cross-section of a bend and subsequently generalize these findings as design criteria. The results revealed that none of the models could accurately predict the experimental data concerning particles ranging from 1.4 to 10 μm in diameter and with 32 channels per decade sizing resolution. While the Reynolds number (Re) is a conventional metric for flow characterization, our study underscores the superior relevance of the Dean number (De) in bends due to centripetal force and secondary flow effects. Hence, a novel empirical equation was proposed after analyzing experimental data encompassing a De range of 1000 to 4200 and a Stokes number (Stk) range of 0.001 to 10. This equation solely relies on Stk to calculate the transport efficiency of particles in bends. In contrast, the model proposed by Pui et al. demonstrated a tendency to overestimate the transport efficiency of particles with Stk > 0.2 while underestimating the transport efficiency of particles with Stk < 0.2. Furthermore, extending the cross-section of the 90° bend by 0.2 times the bend diameter at the 45° position was shown to improve particles’ transport efficiency significantly.",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle deposition",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1080/02786826.2024.2316832",
+      "sources": [
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "b3b65db3baa169d4ba9b793121093a63d47232a96cf4f52a4cd069750b7e3645",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
