@@ -1,0 +1,61 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2026-12-31",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.29303/emj.v9i2.463",
+      "title": "Stability and Hopf Bifurcation of a Coastal Bridge Reinforcement Corrosion Model: A Delay Differential Equations (DDEs) Approach",
+      "journal": "EIGEN MATHEMATICS JOURNAL",
+      "publication_label": "2026-11-25",
+      "published_at": "2026-11-25",
+      "abstract": "This study develops delay differential equations (DDEs) model based on the SIRS framework to examine corrosion dynamics in the reinforcing steel of coastal bridges. The model includes a time delay in the transition from the recovered class to the susceptible class, representing the period during which repaired reinforcement remains protected before becoming susceptible to corrosion again. The basic reproduction number and equilibrium stability are analyzed to identify the conditions under which corrosion can be controlled or persist. For a positive time delay, the corrosion-free equilibrium has a critical delay value of 24.12. At the corrosion-degraded equilibrium, a Hopf bifurcation may occur when the delay reaches the critical value of 2.241, resulting in oscillations in corrosion dynamics. Numerical simulations are used to illustrate the effect of the time delay on the system's behavior. The results show that the delay associated with post-repair protection can influence corrosion dynamics and should be considered when analyzing the long-term behavior of reinforcement in coastal bridges.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：corrosion、corrosion model",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.29303/emj.v9i2.463",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1021/acs.jchemed.6c00476",
+      "title": "Integrating Generative Artificial Intelligence into a Context-Based Electrochemistry Laboratory: Supporting Student Reasoning in Corrosion Kinetics",
+      "journal": "Journal of Chemical Education",
+      "publication_label": "2026-11-13",
+      "published_at": "2026-11-13",
+      "abstract": "Tafel polarization analysis can be used to teach corrosion kinetics in upper-division physical chemistry and materials science laboratories, but implementing it through fixed procedures and automated fitting may limit students’ engagement with the underlying electrochemical principles. This work describes a context-based electrochemistry laboratory that integrates a large language model (LLM) as an analytical scaffold rather than a source of ready-made answers. The experiment was implemented with 60 third-year (fifth-semester) undergraduates in engineering-related majors. Students worked in groups of three, with each student attending one laboratory session consisting of three 45-min class periods. Within a materials-selection scenario for marine bridge components, students compared Q235 plain carbon steel and Q235NH weathering steel in 3.5 wt.% NaCl. Throughout the “AI + Lab Session,” DeepSeek was used to generate candidate SOPs, propose troubleshooting hypotheses, and clarify spreadsheet-based Tafel analysis, while students evaluated AI-generated operating parameters, performed Tafel polarization measurements, used AI-supported reasoning to troubleshoot instrumental problems, manually analyzed raw polarization data in spreadsheet software, and connected corrosion kinetics with a 30-year life-cycle cost analysis. Assessments based on oral examinations, instructor observations, and process-oriented individual laboratory reports indicated that most students completed the tasks successfully, with overall report scores mainly between 75 and 90 and an average score of 80.75 points. Troubleshooting scores showed the greatest variation, identifying diagnostic reasoning as the component requiring the most instructional support. This laboratory offers a transferable model for using generative AI to support student reasoning in corrosion kinetics, electrochemical data analysis, and materials-selection decision-making.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：corrosion、corrosion kinetics",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1021/acs.jchemed.6c00476",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.3390/ma19204381",
+      "title": "Phase-Selective Corrosion Kinetics of Marine Copper Alloys Under High-Speed Dynamic Seawater Erosion",
+      "journal": "Materials",
+      "publication_label": "2026-10-19",
+      "published_at": "2026-10-19",
+      "abstract": "Nickel-aluminum bronze is a key structural material for marine propellers, yet its corrosion behavior under dynamic seawater erosion remains inadequately elucidated. To clarify the corrosion kinetics under high-speed dynamic seawater erosion of the ZCuAl10-4-4-2 marine copper alloy, erosion-corrosion tests and multi-method characterizations were conducted. The results illustrate that the α phase exhibited a higher corrosion susceptibility, driving micro-damage evolution: κ/α interface crack initiation at 4 h, significant crack propagation with a dense κII phase at 24 h, and pit formation (≈100 μm) at 48 h. Dynamic erosion induced critical electrochemical changes at 4 h and 24 h, with reduced charge transfer resistance, lower corrosion potential (Ecorr) and elevated current density; the 24 h stage showed the peak corrosion rate due to unstable, spallable corrosion product films. Prolonged erosion-corrosion promoted the formation of a stable protective corrosion product layer, which enhanced the alloy's corrosion resistance and reduced its corrosion rate.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：corrosion、corrosion kinetics",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.3390/ma19204381",
+      "sources": [
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "eada772b7b7664c94815dba00695c0a07128eaf1b77506993d2f035ac91d5ca3",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
