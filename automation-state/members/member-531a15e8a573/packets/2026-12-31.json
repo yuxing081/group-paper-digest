@@ -1,0 +1,61 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2026-12-31",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1130/g53957.1",
+      "title": "Strain controls the electrical conductivity distribution in the lithosphere",
+      "journal": "Geology",
+      "publication_label": "2025-11-28",
+      "published_at": "2025-11-28",
+      "abstract": "Magnetotellurics (MT) utilize measurements of electromagnetic fields at Earth's surface to image the electrical conductivity distribution at depths from a few meters to ~200 km. MT is especially powerful for mapping mineralized fluid pathways, as it is sensitive to interconnected minor conductive phases such as fluids, melts, or sulfides. However, conductivity anomalies documented by lithosphere-scale MT surveys do not necessarily capture the geometry of conductivity structures at depth and are often hard to interpret. To address this limitation, we developed a new approach that integrates laboratory-based conductivity with 3-D thermomechanical modeling. Our aim was to test the relationship between strain and conductivity in the case of a pull-apart basin. We show that networks of high-strain zones, which largely govern fluid transfer across the lithosphere, exert a first-order control on spatial distribution of conductivity anomalies. When compared to real MT data from the Marmara pull-apart basin along the North Anatolian fault (northwestern Türkiye), our synthetic survey shows good agreement with observed conductivity anomalies. This relationship suggests that strain plays a key role in controlling electrical conductivity distribution in the lithosphere by facilitating the interconnectivity of conductive phases.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：electrical conductivity",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1130/g53957.1",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1021/acsomega.5c04847",
+      "title": "Effect of Structural Defects on Electrical Conductivity of Graphitic Biocarbon",
+      "journal": "ACS Omega",
+      "publication_label": "2025-09-26",
+      "published_at": "2025-09-26",
+      "abstract": "The catalytic graphitization process is considered a promising method for producing well-structured advanced biocarbon with a higher degree of graphitization at lower temperatures. The challenge with advanced biocarbon materials lies in determining their properties and expanding their applications beyond standard uses in soil, the environment, and fuel to more advanced areas, such as composites, electronics, photonics, and energy storage. Data on their properties remains scarce. This study examines the nanostructure chemistry of graphitic biocarbon produced through the catalytic graphitization of cellulose at various temperatures, accompanied by a comprehensive investigation of defects. The new approach developed uses the iron-calcium bimetallic catalytic graphitization. The conductive grains of graphitic biocarbon become active, improving the electrical conductivity to approximately 10-2 S m-1, which strongly depends on defects from grain boundaries and vacancies. Furthermore, the conductive capacity of biocarbon is enhanced by an increase in graphitic sp2 carbon content and a decrease in defect concentration, such as carbon vacancy defects, which decline from 11.77% to 6.57% between 1200 and 1800 °C. Herein, we assert that high-temperature catalytic graphitization generates defective graphitic biocarbon, and these defects significantly influence its properties, establishing it as a potential semiconductive material that expands its applications in photonics and electro-optics, thus opening new opportunities.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：electrical conductivity",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1021/acsomega.5c04847",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.33158/asb.r229.v11.2025",
+      "title": "Electrical conductivity and frequency of application in the fertigation of Oncidium flexuosum",
+      "journal": "Agronomy Science and Biotechnology",
+      "publication_label": "2025-09-03",
+      "published_at": "2025-09-03",
+      "abstract": "Fertigation is very common in orchid nutrition, although there are no instructions that match electrical conductivity to the frequency of application. The objective was to analyze the action of electrical conductivity and fertilizer application frequencies on the growth and nutrition of Oncidium flexuosum (Orchidaceae). Cloned seedlings of Oncidium flexuosum were cultivated in a greenhouse for 18 months. As substrate, sieved pine bark was used. Irrigation was manual, applying 6 mm of water daily. Fertigations were performed by watering with 50 mL of NPK solution. As a source of nitrogen (N), phosphorus (P) and potassium (K) urea, mono ammonium phosphate and potassium chloride were used diluted in five different concentrations of equal proportions by mass: C1 (1.5 g L- 1), C2 (3.0 g L-1), C3 (6.0 g L-1), C4 (12.0 g L-1) and C5 (24.0 g L-1). The electrical conductivities of the solutions showed 1,294, 2,315, 4,986, 8,632.5 and 16,750 mS cm-1 respectively. The solutions were applied at three frequencies: monthly (F1), biweekly (F2) and weekly (F3). Only irrigated plants were used as controls. Aerial part height, number of pseudobulbs and shoots, length and diameter of the largest pseudobulb, dry mass of leaves, pseudobulbs and roots; and macronutrient contents (N, P, K, Ca and Mg) in the shoot, were submitted to analysis of variance and Tukey test at 5% of significance. The design was completely randomized with 10 replications, in a 5x3+1 factorial scheme. The electrical conductivity of the solutions showed better values on plant height and root dry mass. The increase in electrical conductivity enhanced the growth of Oncidium flexuosum and increased P and K levels in leaves and K in pseudobulbs. The NPK 20-20-20 formulation is suitable when applied monthly at 3.0 g L⁻¹, biweekly at 1.5 g L⁻¹, or weekly at 0.75 g L⁻¹.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：electrical conductivity",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.33158/asb.r229.v11.2025",
+      "sources": [
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "866699f8118451d1639d54bcc801226ced5228053d1fb2a00c9362ebb1044b17",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
