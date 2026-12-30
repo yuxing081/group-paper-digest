@@ -1,0 +1,63 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2026-12-30",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1016/j.jaerosci.2025.106539",
+      "title": "Optimized reconstruction of adhesion force distribution from resuspension measurements using the Rock’n’Roll model",
+      "journal": "Journal of Aerosol Science",
+      "publication_label": "2025-01-18",
+      "published_at": "2025-01-18",
+      "abstract": "Resuspension , a widely studied phenomenon for decades due to its environmental, industrial, and health impacts, is gaining renewed interest, especially for inhalable particles (smaller than 10 μm) posing health risks. Models describing particle resuspension from surfaces evaluate the fraction of resuspended particles by using their adhesion distribution as input. However, measuring adhesion in the microscale can be a challenging and expensive task, as it requires special skills and instrumentation, such as Atomic Force Microscopy . In this study, we suggest an inverse-by-optimization approach to estimate the adhesion distributions from a measured resuspension curve as an optimization process. Our algorithm utilizes the widely used Rock'n’Roll (RnR) resuspension model to calculate numerical resuspension curves from adhesion distributions. The calculated resuspension curves are compared to a measured resuspension curve based on their degree of agreement, as indicated by the Root Mean Squared Error ( RMSE ) statistic. The optimization process aims to find a theoretical curve that provides a minimal RMSE value. The parameters that yield the best fit determine the optimal adhesion distribution that represents the particles' interaction with the surface. We evaluated our algorithm using the dataset from Reeks and Hall (2001), which enabled us to accurately assess the adhesion distribution they had employed. Then the algorithm was used to estimate the adhesion distribution from resuspension measurements that we conducted for this study. These were performed in a specially designed wind duct where 8 μm diameter glass colloids of were resuspended from a glass surface. The application of this algorithm to our measured resuspension curves resulted in an adhesion distribution with a median adhesion force value of ∼1400 nN. This value lies within the range of reported measurements of adhesion between glass colloidal spheres and glass surface.",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle resuspension",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.jaerosci.2025.106539",
+      "sources": [
+        "crossref",
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1080/02786826.2024.2442524",
+      "title": "Cellular responses of lung cells cultured at an air-liquid interface are influenced by spatial nanoparticle deposition patterns in an in vitro aerosol exposure system",
+      "journal": "Aerosol Science and Technology",
+      "publication_label": "2025-01-15",
+      "published_at": "2025-01-15",
+      "abstract": "The deposition of inhaled particles is typically highly localized in both the bronchial and alveolar region of the lung displaying spot-like, line-like and other deposition patterns. However, knowledge is very limited on how different deposition patterns may influence downstream cellular responses. In this study, the Dosimetric Aerosol in Vitro Inhalation Device (DAVID) was used for dose-controlled deposition of cupric oxide nanoparticles (CuONPs) in four different patterns (i.e., spot, ring, line and circle) on human alveolar A549 cells cultured at an air-liquid interface (ALI). After CuONP deposition ( 90% viability, compared to the particle free air control. At the highest dose of ~20 μg/cm2, the viability reduced to 44%-60% for all patterns. Also, the gene profile was found to depend on deposition pattern. The results demonstrate that the deposition pattern is a critical parameter influencing cellular response, thus an important parameter to consider in toxicity and drug delivery studies. Furthermore, the ability of DAVID to control the delivery of aerosolized particles in various deposition patterns was demonstrated, which enables implementation of nonhomogeneous particle deposition patterns that mimic real-life human inhalation exposures in future in vitro toxicology studies.",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle deposition",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1080/02786826.2024.2442524",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1080/02786826.2024.2393829",
+      "title": "A numerical study on airflow and particle transport characteristics of subjects with cement dust exposure",
+      "journal": "Aerosol Science and Technology",
+      "publication_label": "2024-09-03",
+      "published_at": "2024-09-03",
+      "abstract": "Exposure to cement dust can cause respiratory problems and structural changes in respiratory airways. Computed tomography (CT) has shown that the airways of individuals with cement dust exposure (CDE) exhibit narrowing, wall thickening, and altered bifurcation angles. This study aimed to investigate the differences in airflow structure and particle transport between individuals with CDE and those with non-cement dust exposure (NCDE). To this end, computational fluid dynamics and Lagrangian particle tracking specialized for the respiratory system were employed, and two particle models representing cement dust and microdust were established. To construct three-dimensional airway models, CT images were obtained from four subjects with CDE and four with NCDE. Physiologically accurate small airways were virtually established to explore the flow structures in CT-unresolved regions. Subjects with NCDE showed higher wall shear stress and pressure drops in the lower lobes than in the upper lobes of the lungs. Conversely, subjects with CDE showed higher wall shear stress and pressure drops in the upper lobes than in the lower lobes. Furthermore, the narrowed airways of subjects with CDE caused strong dissipation, turbulence, and secondary flows, exacerbating the deposition of cement dust in the corresponding regions. However, the microdust model showed consistently low deposition fractions in all airway models, indicating deep penetration into the lungs, regardless of respiratory health. Thus, CDE alters the airway structure and parenchymal function, which further affects fluid dynamics and particle deposition characteristics. This study elucidates the fluid flow and particle deposition patterns within airways narrowed by CDE.Copyright © 2024 American Association for Aerosol Research",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle deposition",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1080/02786826.2024.2393829",
+      "sources": [
+        "crossref",
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "b3b65db3baa169d4ba9b793121093a63d47232a96cf4f52a4cd069750b7e3645",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
