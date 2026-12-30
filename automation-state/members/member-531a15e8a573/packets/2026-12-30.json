@@ -1,0 +1,61 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2026-12-30",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.64388/irev10i2-1722418",
+      "title": "The Interplay Between Electrical Conductivity and Electrical Thermal Conductivity in Strontium Titanate Compounds for Enhanced Thermoelectric Power Generation",
+      "journal": "Iconic Research and Engineering Journals",
+      "publication_label": "2026-08-19",
+      "published_at": "2026-08-19",
+      "abstract": "The thermoelectric (TE) performance of strontium titanate (SrTiO3)-based compounds is fundamentally determined by the interplay between electrical conductivity (σ) and electronic thermal conductivity (KE), two transport parameters that collectively govern charge and heat flow during thermoelectric power generation. As a chemically stable oxide with excellent thermal stability, SrTiO3 has attracted significant attention for high-temperature thermoelectric applications. However, its intrinsically low electrical conductivity limits its practical performance. This review examines how the crystal and electronic properties of SrTiO3 influence the coupling between electrical conductivity and electronic thermal conductivity and their combined impact on the thermoelectric figure of merit (ZT). Particular emphasis is placed on the Wiedemann-Franz relationship, which establishes the inherent dependence of electronic thermal conductivity on electrical conductivity, thereby presenting a major challenge in optimizing thermoelectric efficiency. The review further discusses carrier concentration optimization as a critical strategy for balancing electrical conductivity, Seebeck coefficient, S and electronic thermal conductivity to achieve superior thermoelectric performance. The influence of rare-earth (RE) dopants such as lanthanum, La and Samarium, Sm is critically evaluated with respect to their effects on carrier concentration, electronic structure, electrical conductivity, and heat transport. These dopants enhance electron transport while modifying lattice characteristics that influence thermal conduction, enabling improved TE performance when appropriately optimized. Overall, this review demonstrates that understanding and controlling the interplay between electrical conductivity and electronic thermal conductivity through crystal chemistry, carrier concentration optimization and RE doping is fundamental to the design of high-performance SrTiO3-based thermoelectric materials for efficient and sustainable high-temperature power generation.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：electrical conductivity",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.64388/irev10i2-1722418",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1002/smll.202511348",
+      "title": "Electrical Conductivity of Copper‐Graphene (Cu‐Gr) Composites: The Underlying Mechanisms of Ultrahigh Conductivity",
+      "journal": "Small",
+      "publication_label": "2026-04-14",
+      "published_at": "2026-04-14",
+      "abstract": "Copper-graphene composite (CGC) conductors are widely considered as a potential alternative to pure copper (Cu). Yet, the effect of graphene (Gr) on the electrical conductivity of CGCs remains elusive, and their electrical performance is still controversial. This work addresses these unresolved questions by unambiguously quantifying how the electrical properties of CGCs depend on the characteristics of Gr and Cu. Gr is synthesized on Cu foils, foams, and wires by utilizing a wide range of chemical vapor deposition conditions to independently control their characteristics. Then the Gr-enhanced electrical conductivity (Δσ) is characterized for CGCs with different Cu geometries and Gr qualities. This study confirms that unprecedented electrical conductivity (Δσ = 17.1%) can be achieved only when both Gr and Cu are carefully optimized. Specifically, the study reveals three key factors: (1) Δσ is positively correlated with continuity of Gr; (2) CGCs with a continuous monolayer Gr exhibit a strong Δσ - As linear relation where As is the specific surface area of a CGC; and (3) Δσ becomes more pronounced when a Cu matrix has a curved cross-section. This work reveals the fundamental mechanisms of how Gr influences the overall electrical conductivity of CGCs and, therefore, is a crucial step toward designing and manufacturing high-performance CGC conductors for emerging applications.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：electrical conductivity",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1002/smll.202511348",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1016/j.rineng.2025.108510",
+      "title": "The impacts of loads and temperatures on aircraft tyres electrical conductivity performance",
+      "journal": "Results in Engineering",
+      "publication_label": "2025-11-29",
+      "published_at": "2025-11-29",
+      "abstract": "During flight the static electricity is created by the friction of airframe with environments. Besides, the aircraft tyres undergo heavy loads and super speeds at takeoff, landing, taxiing and braking, and hence are exposed to severe friction with the runway. Subsequently, it creates excessive electricity during this procedure. A stray electrical discharge can fail the electronic components on the airplane and cause disasters. Therefore, the aircraft tyres are made of conductive rubber, and which expel electricity to ground in time. There has been few publication presents the electrical conduction tests of aircraft tyres, and the present research shines a light on this topic. The electrical conductivity tests of five aircraft tyres are carried out at the Aviation Tyres Science Centre. The electrical resistance are measured under vertical loads and high and low tyre temperatures. The loading and temperature effects on electrical resistance are discussed in accordance with the experimental records. More importantly, from the perspectives of tyre design and manufacturing process, the solutions aimed at enhancing the electrical conductivity performance are also proposed in this paper.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：electrical conductivity",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.rineng.2025.108510",
+      "sources": [
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "866699f8118451d1639d54bcc801226ced5228053d1fb2a00c9362ebb1044b17",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
