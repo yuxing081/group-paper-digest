@@ -274,6 +274,17 @@
       "packet_sha": "83b56fb8ab5e06cdc8226dfbc9fe251efe35b69a",
       "summary_sha": "227ef8ab78cac8056bfc5bf8938e9569b06c3bc0",
       "message_id": "<179855758478.2177.13893946232191545224@group-paper-digest.local>"
+    },
+    "2026-12-30": {
+      "status": "sending",
+      "dois": [
+        "10.1109/jiot.2025.3583408",
+        "10.3390/higheredu4030031",
+        "10.1007/s41019-025-00296-9"
+      ],
+      "packet_sha": "43dd699f1de087bf0ddc2580fc0786fefe645adf",
+      "summary_sha": "e7b031de506c73ba65913b358742160d73b79d66",
+      "message_id": "<179862600058.2374.3089968524486826440@group-paper-digest.local>"
     }
   }
 }
