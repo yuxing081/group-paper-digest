@@ -1,0 +1,61 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2026-12-31",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1109/tmc.2025.3583345",
+      "title": "LLM-CoSen: Revisiting Collaborative Sensing With Large Language Models (LLMs)",
+      "journal": "IEEE Transactions on Mobile Computing",
+      "publication_label": "2025-06-25",
+      "published_at": "2025-06-25",
+      "abstract": "Collaborative sensing has emerged as a novel sensing paradigm, entailing multi-sensor data sharing and multimodal modeling to collaboratively understand sensing behaviors. However, current solutions, i.e., data-level and decision-level fusion methods, fall short of generality, expert knowledge, and holistic/chronic perspective. In this paper, we propose LLMCoSen to revisit collaborative sensing with Large Language Models (LLMs). Specifically, LLM-CoSen designs a semantic-level fusion approach for inference results for collaborative sensing. Such an approach is characterized by its generality, making it applicable to any heterogeneous devices, and its expert knowledge incorporation, which provides chronic, holistic, and insightful perspectives on the inference results. Regarding inference absence challenges, we propose a personalized model design method to constrain inference time, and a voting-based two-pass prompt engineering strategy for token completion. Regarding inference error challenges, we propose an accuracy restoration strategy for personalized models, and a two-level error estimator coupled with self-correction. Experimental results of human digital system use case on four corresponding benchmark datasets show LLM-CoSen can decrease inference absence by 72.83% and inference errors by 7.65% on average.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：LLM",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1109/tmc.2025.3583345",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1162/coli_a_00561",
+      "title": "LLM-based NLG Evaluation: Current Status and Challenges",
+      "journal": "Computational Linguistics",
+      "publication_label": "2025-06-24",
+      "published_at": "2025-06-24",
+      "abstract": "Evaluating natural language generation (NLG) is a vital but challenging problem in natural language processing. Traditional evaluation metrics mainly capturing content (e.g., n-gram) overlap between system outputs and references are far from satisfactory, and large language models (LLMs) such as ChatGPT have demonstrated great potential in NLG evaluation in recent years. Various automatic evaluation methods based on LLMs have been proposed, including metrics derived from LLMs, prompting LLMs, fine-tuning LLMs, and human–LLM collaborative evaluation. In this survey, we first give a taxonomy of LLM-based NLG evaluation methods, and discuss their pros and cons, respectively. Lastly, we discuss several open problems in this area and point out future research directions.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：LLM",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1162/coli_a_00561",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1016/j.eswa.2025.128676",
+      "title": "In the beginning was the Word: LLM-VaR and LLM-ES",
+      "journal": "Expert Systems with Applications",
+      "publication_label": "2025-06-23",
+      "published_at": "2025-06-23",
+      "abstract": "This study introduces LLM-VaR and LLM-ES , novel risk estimation metrics that utilize general-purpose large language models (LLMs) for the forecasting tasks of Value at Risk (VaR) and Expected Shortfall (ES) in a zero-shot setting. Building on the input encoding mechanism of the LLMTime framework, we extend its application by defining new financial risk measures and performing an empirical evaluation of three generations of GPT models, GPT-3.5, GPT-4 and GPT-4o, versus advanced benchmark models such as GARCH with Student innovations and EWMA with Dynamic Conditional Score (DCS). Financial time series are encoded as numerical strings, allowing for model-free inference without requiring retraining. Results show that LLMs perform well when short rolling windows are used, particularly in volatile markets like cryptocurrencies. GPT-3.5 frequently outperforms or matches the performance of newer models, raising questions about model complexity, alignment, and biases. In contrast, performance deteriorates with longer windows, where the econometric models prove more reliable. Our findings demonstrate the potential of general-purpose LLMs as adaptive tools for short-horizon financial risk assessment and contribute a first-of-its-kind benchmark for LLM-based VaR/ES estimation.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：LLM",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.eswa.2025.128676",
+      "sources": [
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "be2e20a244de0413a13906e269e08f30e3d659d25d6a5ab1152e58e0e93e89dc",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
