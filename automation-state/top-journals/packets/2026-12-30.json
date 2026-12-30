@@ -1,0 +1,20 @@
+{
+  "kind": "assistant_top_journals_packet",
+  "date": "2026-12-30",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1126/science.aeh3926",
+      "title": "Bayer process redistribution of rare earths in red mud unlocks selective mineral extraction",
+      "journal": "Science",
+      "abstract": "Bauxite residue (red mud) is a promising secondary resource for critical minerals, particularly gallium and rare earth elements (REEs) such as scandium. Using red mud from Jamaican bauxite as a case study, we developed a multiscale process mineralogy workflow to resolve how Bayer processing redistributes critical elements among mineral hosts and lattice sites. Carbonate-bearing phases, iron oxides, and perovskite form distinct reservoirs, with heavy REEs retained in perovskite through coupled REE-iron-sodium lattice substitution. Guided by this residue-specific host map, we demonstrated a bench-scale extraction sequence that targets these reservoirs and produces mixed rare earth oxides, scandium oxide, gallium-bearing products, titanium dioxide, and iron powders. This work establishes a transferable framework linking mineral-host identification and residence mode to extraction response, enabling host-targeted recovery strategies for complex secondary resources after material-specific validation.",
+      "publication_date": "2026-12-24",
+      "evidence_source": "OpenAlex abstract"
+    }
+  ],
+  "coverage": {
+    "Nature": "queried",
+    "Science": "queried",
+    "Cell": "queried"
+  }
+}
