@@ -175,6 +175,17 @@
       "packet_sha": "6e80fb8879e74ec2d90882c5415e5505e14eb65b",
       "summary_sha": "35279a12ab2990ae06a829fe84e1da65f3fa57af",
       "message_id": "<179861163506.2733.14854976530306363317@group-paper-digest.local>"
+    },
+    "2026-12-31": {
+      "status": "sending",
+      "dois": [
+        "10.1130/g53957.1",
+        "10.1021/acsomega.5c04847",
+        "10.33158/asb.r229.v11.2025"
+      ],
+      "packet_sha": "a6381c47784ae4aacd1f04e336983c67c7bd4c6d",
+      "summary_sha": "a9ffd18957e94b842d9984512884adf38d6ef181",
+      "message_id": "<179867643480.2181.827457839148165272@group-paper-digest.local>"
     }
   }
 }
