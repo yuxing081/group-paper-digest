@@ -285,6 +285,17 @@
       "packet_sha": "43dd699f1de087bf0ddc2580fc0786fefe645adf",
       "summary_sha": "e7b031de506c73ba65913b358742160d73b79d66",
       "message_id": "<179862600058.2374.3089968524486826440@group-paper-digest.local>"
+    },
+    "2026-12-31": {
+      "status": "sending",
+      "dois": [
+        "10.1109/tmc.2025.3583345",
+        "10.1162/coli_a_00561",
+        "10.1016/j.eswa.2025.128676"
+      ],
+      "packet_sha": "8d16bcf46de01fe0f97e12a71483863f2ae7fd93",
+      "summary_sha": "a67b193b2ee00a6d274335513c6e04221ce62e39",
+      "message_id": "<179867644004.2181.13365622405563306500@group-paper-digest.local>"
     }
   }
 }
