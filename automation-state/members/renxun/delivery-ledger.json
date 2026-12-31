@@ -287,7 +287,7 @@
       "message_id": "<179862600058.2374.3089968524486826440@group-paper-digest.local>"
     },
     "2026-12-31": {
-      "status": "sending",
+      "status": "sent",
       "dois": [
         "10.1109/tmc.2025.3583345",
         "10.1162/coli_a_00561",
