@@ -32,6 +32,17 @@
       "packet_sha": "71ee0cbd94d4673a070fec369b2e5e25695b196b",
       "summary_sha": "6fa665dc66fadccfd7dcc229e9508c170e22dd58",
       "message_id": "<179789884628.2361.632691949724389336@group-paper-digest.local>"
+    },
+    "2026-12-31": {
+      "status": "sending",
+      "dois": [
+        "10.29303/emj.v9i2.463",
+        "10.1021/acs.jchemed.6c00476",
+        "10.3390/ma19204381"
+      ],
+      "packet_sha": "f1397a6a0b2f18550ec182f26879689a922db73a",
+      "summary_sha": "a099292ecea5032e5f26bd42beead4f0b60169f1",
+      "message_id": "<179867642893.2181.10663661138552314418@group-paper-digest.local>"
     }
   }
 }
