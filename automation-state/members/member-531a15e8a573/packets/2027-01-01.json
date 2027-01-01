@@ -1,0 +1,61 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2027-01-01",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1038/s44435-026-00008-3",
+      "title": "Geological thermal energy storage offers terawatt-hours of energy storage capacity",
+      "journal": "npj Thermal Science and Engineering",
+      "publication_label": "2026-05-04",
+      "published_at": "2026-05-04",
+      "abstract": "Geological thermal energy storage (GeoTES) is an emerging technology that addresses the critical need for large-scale, long-duration energy storage. GeoTES stores thermal energy in geological formations, enabling later use for direct heating, cooling, or electricity generation. We describe characteristics of viable formations and estimate the energy capacity of four reservoirs in the United States to illustrate the immense storage potential of GeoTES – on the scale of terawatt-hours per formation.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：thermal energy storage",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1038/s44435-026-00008-3",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.51244/ijrsi.2025.120800055",
+      "title": "A Comparative Study on the Thermal and Electrical Conductivity of Common Materials",
+      "journal": "International journal of research and scientific innovation",
+      "publication_label": "2025-09-03",
+      "published_at": "2025-09-03",
+      "abstract": "This study investigates the thermal and electrical conductivity of a selection of materials, with the objective of determining which materials allow heat and electric current to pass through efficiently. A comprehensive review of the underlying principles governing these phenomena is also presented, along with their practical applications in everyday life. Understanding these properties are essential for preparation for advanced physics courses and help explain various technological applications. The findings clarify why metals dominate wiring and heat-sink applications, whereas polymers and wood serve as insulators in construction and consumer products. The results also highlight that while most good electrical conductors are also good thermal conductors, the reverse is not always true. These insights are significant for material selection in engineering, electronics, and insulation applications. This review couples simple classroom experiments with peer-reviewed data.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：electrical conductivity",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.51244/ijrsi.2025.120800055",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1021/acs.jced.5c00198",
+      "title": "Electrical Conductivity of (LiCl–KCl)eut.–PbCl2 Molten Mixtures",
+      "journal": "Journal of Chemical & Engineering Data",
+      "publication_label": "2025-09-02",
+      "published_at": "2025-09-02",
+      "abstract": "The electrical conductivity of molten (LiCl–KCl) eut. –PbCl 2 has been measured from the liquidus temperature up to 901–994 K over the entire concentration range. Literature data on the (LiCl–KCl)–PbCl 2 density were recalculated to approximate them for our eutectic system. Using the calculated density values, the (LiCl–KCl) eut. –PbCl 2 molar conductivity was calculated. The specific electrical conductivity of molten (LiCl–KCl) eut. –PbCl 2 was found to decrease with PbCl 2 addition, while the molar conductivity increases. The molten PbCl 2 molar electrical conductivity is greater than the LiCl–KCl eutectic conductivity. For all molten mixtures, the ln Λ vs. 1/ T dependence has a nonlinear form (Λ─molar conductivity, T ─absolute temperature). At 773 K, the molar conductivity has positive deviations from additive values. The deviations shift in the negative direction and increase as the temperature grows (−5.3% at 973 K). This indicates a change in the predominant mechanism of electricity transfer as the temperature increases. Using breakpoints, the liquidus line of this system has been built. The activation energy of molar electrical conductivity decreases up to the PbCl 2 concentration of 30–40%, and then increases. The results are discussed by considering the available data on the structure of the melts.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：electrical conductivity",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1021/acs.jced.5c00198",
+      "sources": [
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "866699f8118451d1639d54bcc801226ced5228053d1fb2a00c9362ebb1044b17",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
