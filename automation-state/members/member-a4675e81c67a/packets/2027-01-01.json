@@ -1,0 +1,62 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2027-01-01",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1080/02786826.2024.2313094",
+      "title": "Prediction of the temporal evolution of microparticle resuspension in ventilated duct during a fan start by a Monte Carlo model",
+      "journal": "Aerosol Science and Technology",
+      "publication_label": "2024-02-21",
+      "published_at": "2024-02-21",
+      "abstract": "When a fan is turned on in a Heating Ventilating and Air Conditioning (HVAC) duct, it first exhibits a transient airflow period (acceleration regime) which is then followed by a constant airflow (steady state regime). Understanding particle resuspension in such realistic airflow scenario could prevent contamination of the surrounding environment and improve the indoor air quality. For this purpose, this work analyzes the temporal evolution of this phenomenon and relates it along with the instantaneous properties of the airflow pattern. To achieve this goal, a Monte Carlo (MC) numerical model is adapted in order to take into account the temporal airflow pattern during both accelerated and steady state regime. The numerical results obtained with this new version of the Monte Carlo model are compared with previous resuspension experiments performed in a ventilated duct using such airflow scenarios. A detailed analysis of the velocity profile and, above all, of its fluctuations is taken into account in the model. In light of the results obtained, it can be determined that this instantaneous aerodynamic information is essential for the model to provide realistic results in a non-steady airflow scenario. Copyright © 2024 American Association for Aerosol Research",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle resuspension",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1080/02786826.2024.2313094",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1080/02786826.2023.2294056",
+      "title": "Experimental characterization of particle wall-loss behaviors in UCR dual-90m 3 Teflon chambers",
+      "journal": "Aerosol Science and Technology",
+      "publication_label": "2024-01-17",
+      "published_at": "2024-01-17",
+      "abstract": "Particle size dependent wall-loss rates vary widely between Teflon environmental chambers. For instance, the UCR/CE-CERT dual-90 m3 collapsible Teflon chambers (UCR collapsible chamber) measured particle wall-loss rates are relatively insensitive to particle size, while other chambers (e.g., Caltech, GaTech, UC Davis) exhibit a strong dependence of wall loss rates on particle size. Particle wall loss rates in the larger UCR collapsible chambers exceed those reported for some smaller volume chambers. The size-dependent particle wall-loss patterns in the absence of coagulation within the UCR collapsible chambers were experimentally characterized in this work using a monodisperse particle injection method. Electrostatic charges on chamber surfaces were found to dominate the particle deposition in the UCR collapsible chamber. Charged particles ∼50 nm in diameter decay much faster than charged 200 nm particles, but the overall decay enhancement by electrostatics was determined to be smaller for 50 nm particles due to kinetic charging limitations. Particles in the chamber, regardless of initial charge state, approached a chamber-specific charge steady-state, where the charge steady-state for smaller particles was driven by preferential loss of charged particles while the charge steady-state for larger particles was driven by bidirectional diffusion charging. Coagulation was found to be significant when high particle number loadings are present (e.g., 5 × 104 cm−3). Mitigation strategies are needed for environmental chambers susceptible to surface charging (e.g., UCR collapsible chambers) in order to lower the influence from electrostatics. The shape of the particle wall-loss pattern can be used to identify chambers driven by significant electrostatic particle wall-loss.",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle deposition",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1080/02786826.2023.2294056",
+      "sources": [
+        "crossref",
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1016/j.jaerosci.2023.106320",
+      "title": "An experimental study of the effect of individual upper airway anatomical features on the deposition of dry powder inhaler formulations",
+      "journal": "Journal of Aerosol Science",
+      "publication_label": "2023-12-23",
+      "published_at": "2023-12-23",
+      "abstract": "This study aims to investigate the effects of different pharynx anatomical features on the delivery of inhaled aerosols. Six in-vitro upper airway models reconstructed using anatomical images acquired by Magnetic Resonance Imaging (MRI) were used for the experiments. A geometrically accurate airway model was produced, and five other different airway models, each missing one or more specific anatomical features: the uvula, epiglottis, and/or soft palate, were derived from the original model. Hence the geometrical boundaries of the six models were the same except at regions where specific anatomical structures were removed, and this was done to allow meaningful comparisons between the different geotmetries to be made using specific measurements. Spray-dried mannitol powder (volume median particle size and span were 3.22 μm, and 1.90 μm, respectively) was loaded into a capsule-based dry powder inhaler with different resistance, an Osmohaler™ (low resistance), or Handihaler® (high resistance), attached to the inlet of the airway model, which its outlet was connected to a Next-Generation Impactor (NGI). The studies were performed using flow rates of 30 and 60 LPM. High-performance liquid chromatography (HPLC) was used to quantify the mass deposition of particles in different stages of the NGI and airway replicas. Results from this study show that widening the space between the oral cavity and oropharynx, exemplified by one of the six replicas developed, significantly decreases upper airway deposition as well as increasing the fine particle fraction. The case with the highest deposition (63.5%) occurred in the pharynx replica with the soft palate present (at 60 LPM with the Hanihaler), while the lowest deposition (26.0%) occurred in the replica without the soft palate and epiglottis (at 30 LPM with the Osmohaler). This study highlights that in addition to the resistance of the inhalers, their interactions with the human airway anatomical features are likely to play important roles in the subsequent lung dose. Results from this study are novel because while the effects of different inhaler resistance in a given airway replica is known, the effects contributed by specific pharynx anatomical features on particle transport behaviour have not been studied experimentally or reported on in the literature. This study shows that space adjacent to the soft palate affects particle deposition dramatically but the effect appears to be more significant when using the Handihaler and for the high flow rate cases.",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle deposition",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.jaerosci.2023.106320",
+      "sources": [
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "b3b65db3baa169d4ba9b793121093a63d47232a96cf4f52a4cd069750b7e3645",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
