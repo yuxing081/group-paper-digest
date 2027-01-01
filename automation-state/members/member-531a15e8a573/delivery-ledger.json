@@ -186,6 +186,17 @@
       "packet_sha": "a6381c47784ae4aacd1f04e336983c67c7bd4c6d",
       "summary_sha": "a9ffd18957e94b842d9984512884adf38d6ef181",
       "message_id": "<179867643480.2181.827457839148165272@group-paper-digest.local>"
+    },
+    "2027-01-01": {
+      "status": "sending",
+      "dois": [
+        "10.1038/s44435-026-00008-3",
+        "10.51244/ijrsi.2025.120800055",
+        "10.1021/acs.jced.5c00198"
+      ],
+      "packet_sha": "14fca93e9948d4a49bbc87922a08a842cd79dae8",
+      "summary_sha": "704b007d517d5924651c54a73df3a5f2a0518d42",
+      "message_id": "<179879883494.2422.3170305839093368225@group-paper-digest.local>"
     }
   }
 }
