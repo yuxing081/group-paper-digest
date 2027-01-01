@@ -1,0 +1,61 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2027-01-01",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1515/kern-2026-0059",
+      "title": "Fatigue life prediction and reliability assessment of fusion reactor liquid breeding blankets based on a stress-coupled corrosion model",
+      "journal": "Kerntechnik",
+      "publication_label": "2026-10-16",
+      "published_at": "2026-10-16",
+      "abstract": "The liquid breeding blanket is a critical component of magnetically confined fusion reactors, with corrosion fatigue induced by pulsed operation and the high-temperature lead-lithium environment constituting a primary failure mechanism. This study proposes a stress-coupled corrosion-fatigue life prediction and reliability evaluation framework applicable to fusion liquid breeding blankets. A unified corrosion-fatigue damage model was developed for reduced activation ferritic-martensitic (RAFM) steel in high-temperature lead-lithium environments, explicitly incorporating the effects of temperature, flow velocity, stress, and damage evolution. Bayesian statistical methods were employed to estimate the posterior distributions of key model parameters from experimental data, thereby quantifying parameter uncertainty. For a typical outboard equatorial module of the China Fusion Engineering Test Reactor (CFETR) supercritical CO 2 -cooled lead-lithium (COOL) blanket, the life distribution and reliability metrics of the blanket were evaluated by integrating the corrosion-fatigue damage model, COOL blanket operational loads, and Monte Carlo simulations. Computational results indicate an average failure time of 8.25 years for the blanket, with a 90 % confidence interval ranging from 4.94 to 12.72 years. The influence of material-environmental parameters was assessed through sensitivity analysis. The results can provide essential input parameters for Reliability, Availability, Maintainability, and Inspectability (RAMI) studies of blankets, offering insights to potentially improve CFETR duty cycle.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：corrosion、corrosion model",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1515/kern-2026-0059",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1016/j.jer.2026.09.028",
+      "title": "Effect of high temperature oxidation pretreatment on the growth kinetics and corrosion resistance of micro arc oxidation coatings on non-valve metal copper",
+      "journal": "Journal of Engineering Research",
+      "publication_label": "2026-09-14",
+      "published_at": "2026-09-14",
+      "abstract": "Micro arc oxidation (MAO) is widely applied to valve metals; however, its use on non-valve metals such as copper is limited by the absence of a stable insulating oxide layer required for dielectric breakdown. In this study, the effect of high-temperature pre-oxidation on the growth kinetics and corrosion behaviour of MAO coatings on copper substrate was systematically investigated. Copper substrates were pre-oxidized at 150°C and 250°C to form a surface oxide layer that facilitates stable micro arc discharges. Direct MAO treatment on bare copper resulted in a highly defective coating characterized by extensive cracking and localized coating detachment, which was associated with unstable discharge behaviour. In contrast, pre-oxidation significantly enhanced discharge stability and coating uniformity. The coating formed at 150 °C exhibited the favourable coating structure and the highest corrosion resistance. Kinetic analysis based on net specific mass gain revealed a non-linear and accelerating growth trend over the investigated MAO treatment interval. Although pre-oxidation at 250 °C promoted coating growth compared with direct MAO treatment, the resulting coating was more heterogeneous and exhibited lower corrosion protection than the Cu-150°C-MAO coating. These findings demonstrate that optimum pre-oxidation temperature critically influences discharge behaviour, coating growth kinetics, and corrosion performance of MAO coatings on copper substrates.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：corrosion、high temperature",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.jer.2026.09.028",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1002/maco.70241",
+      "title": "Radiation‐Induced Corrosion Model for Copper‐Coated Used Fuel Containers. Part 2. Coupling of Interfacial Electrochemical Processes and Bulk Radiolysis Reactions",
+      "journal": "Materials and Corrosion",
+      "publication_label": "2026-08-27",
+      "published_at": "2026-08-27",
+      "abstract": "This paper presents the development and validation of a mixed‐potential model that couples a bulk radiolysis model to interfacial electrochemical reactions, enabling long‐term prediction of radiation‐induced corrosion of copper‐coated used fuel containers in a deep geological repository. Time‐dependent concentration profiles of molecular radiolysis products were compared between the bulk radiolysis model and the coupled model, highlighting the effects of interfacial reactions on bulk species evolution. Finally, the extent of corrosion from simulations was validated against experimental measurements, demonstrating the capability of the coupled approach to accurately reproduce observed corrosion behaviour on copper systems.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：corrosion、corrosion model",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1002/maco.70241",
+      "sources": [
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "eada772b7b7664c94815dba00695c0a07128eaf1b77506993d2f035ac91d5ca3",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
