@@ -307,6 +307,17 @@
       "packet_sha": "78e8278770cdca07b449323dd0b1ea699c076726",
       "summary_sha": "b5a9c64c1ce58625973ea5b79755fa46defb9f3a",
       "message_id": "<179879884074.2422.8990909863780355894@group-paper-digest.local>"
+    },
+    "2027-01-02": {
+      "status": "sending",
+      "dois": [
+        "10.1038/s41524-025-01536-2",
+        "10.1145/3725338",
+        "10.1109/tkde.2025.3579386"
+      ],
+      "packet_sha": "9d9c066fc138f94db1dd847338c48e058986aa00",
+      "summary_sha": "05b728138f4a2c826d3ff04255f3ca03cc9b778a",
+      "message_id": "<179887081553.2439.144759231752691077@group-paper-digest.local>"
     }
   }
 }
