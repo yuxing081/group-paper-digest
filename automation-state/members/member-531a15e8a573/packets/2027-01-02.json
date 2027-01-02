@@ -1,0 +1,61 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2027-01-02",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1016/j.jma.2025.07.015",
+      "title": "Review of electrical conductivity in magnesium alloys: Mechanisms, strategies and applications",
+      "journal": "Journal of Magnesium and Alloys",
+      "publication_label": "2025-08-26",
+      "published_at": "2025-08-26",
+      "abstract": "Magnesium (Mg) alloys offer significant potential for conductive applications, thanks to their distinctive attributes, including high specific strength, excellent electrical conductivity (EC), low density, electromagnetic interference shielding effectiveness (EMI SE), and recyclability. However, a major challenge in Mg alloy research is balancing high strength with good EC, as strengthening these alloys often compromises their EC. This paper offers an in-depth analysis of the mechanisms, strategies, and applications aimed at improving the EC of Mg alloys. A bibliometric study is performed to uncover the main research trends and emerging hotspots within the field. The review then examines various strategies to improve EC focusing on factors such as solute elements, second phases, grain boundaries, textures, and vacancies. By carefully controlling alloy composition and optimizing heat treatment processes, significant advancements have been achieved by researchers in developing Mg alloys that possess both high strength and high EC, especially in Mg–Al, Mg–Zn, Mg–RE alloy systems and composites. Finally, the paper outlines future research directions, stressing the importance of further exploration into alloying element selection, heat treatment optimization, and other advanced strategies. These efforts are crucial for overcoming current challenges and expanding the application of Mg alloys in EC fields.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：electrical conductivity",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.jma.2025.07.015",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1016/j.rser.2025.116202",
+      "title": "Capital costs of aquifer thermal energy storage (ATES): a review",
+      "journal": "Renewable and Sustainable Energy Reviews",
+      "publication_label": "2025-08-23",
+      "published_at": "2025-08-23",
+      "abstract": "For a successful global energy transition, more seasonal thermal energy storage (STES) and district heating and cooling systems are needed. Hence, the economic aspects of STES are essential during the decision-making phase of planning a district heating and cooling system. Until now, only a few studies exist on the capital costs of STES and particular aquifer thermal energy storage systems (ATES). Hence, this study aims to identify and analyse the capital costs of 133 existing ATES systems from the Netherlands, Belgium, Denmark and other countries. Our results show a decrease in capital costs per installed heating and cooling capacity with increasing capacity. Capital costs per installed capacity converge to 300 €/kW after 2 MW of installed heating and cooling capacity. Hence, larger ATES systems should be favoured. Compared with other seasonal thermal energy storage (STES) systems, ATES systems have the lowest capital costs per storage volume (<10 €/m 3 ) and the lowest per stored energy (130–1,630 €/MWh). Hence, if the hydrogeological conditions at a site are favourable for ATES systems, they should be carefully considered for STES, in particular, if cooling and heating are required in equal proportions.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：thermal energy storage",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.rser.2025.116202",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1016/j.rser.2025.116133",
+      "title": "A comprehensive review of thermal energy storage technologies and their applications: Creation of a database",
+      "journal": "Renewable and Sustainable Energy Reviews",
+      "publication_label": "2025-08-06",
+      "published_at": "2025-08-06",
+      "abstract": "Thermal energy storage (TES) stands out as a key solution for advancing energy conservation and enhancing system efficiency, especially when paired with local renewable energy sources (RES). As the global shift toward sustainability accelerates, TES technologies hold the potential to play a central role in mitigating the challenges posed by increasing energy demands. However, despite its demonstrated efficacy and promise, TES has not yet achieved widespread adoption. This gap underscores the need for greater collaboration among experts, coupled with initiatives to raise public awareness and enhance education on the benefits and applications of TES. In this review, we take a comprehensive approach to explore the latest developments in TES systems, with a specific focus on their integration with renewable energy and HVAC&R applications. In addition, this review includes a comparative analysis of TES technologies focusing on costs, environmental aspects and selection criteria. This work's main objective is to provide an in-depth analysis of TES technologies and to create a valuable resource for the renewable energy community. To this end, we have compiled a detailed and structured dataset that categorizes TES technologies by type and forms the foundation of a unique, user-friendly database. A key innovation of this review is the creation of a dynamic online platform that offers free and open access to this database. Built using \"Looker Studio,\" the platform provides a seamless, interactive experience where users can easily search and filter information based on TES type, application, temperature range, efficiency, lifetime, and other relevant parameters. This continuously updated database addresses the long-standing need for a centralized, accessible repository of TES information, offering researchers, industry professionals, and stakeholders a powerful tool for informed decision-making. This novel platform distinguishes our review from previous studies by making the vast landscape of TES technologies not only more accessible but also adaptable to the specific needs of users. By offering this free, searchable resource to the renewable energy community, we aim to facilitate the adoption of TES technologies and support the global transition toward sustainable energy solutions.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：thermal energy storage",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.rser.2025.116133",
+      "sources": [
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "866699f8118451d1639d54bcc801226ced5228053d1fb2a00c9362ebb1044b17",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
