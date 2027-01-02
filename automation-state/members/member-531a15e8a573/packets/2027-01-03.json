@@ -1,0 +1,61 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2027-01-03",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1016/j.matlet.2026.142188",
+      "title": "Towards optical sensing of carbon black electrical conductivity",
+      "journal": "Materials Letters",
+      "publication_label": "2026-12-01",
+      "published_at": "2026-12-01",
+      "abstract": "The electrical conductivity of carbon blacks (CBs) was investigated during powder compression and correlated with their structural and optical properties. The characteristic conductivity varied by approximately a factor of seven and correlated strongly with the carbon-to-hydrogen ratio and the size of graphene-like basic structural units. Both structural descriptors are closely linked to the electronic structure, which governs optical absorption. Accordingly, ultraviolet-to-near-infrared and visible-to-near-infrared absorption ratios are correlated with electrical conductivity, suggesting their potential as non-intrusive indicators. Dual-pulse laser-induced incandescence enables the determination of these ratios, offering a promising basis for rapid conductivity estimation and in-line monitoring during CB production.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：electrical conductivity",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.matlet.2026.142188",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1002/adma.202508526",
+      "title": "Stable n‐Type Conducting Elastomer with High Stretchability and Electrical Conductivity",
+      "journal": "Advanced Materials",
+      "publication_label": "2025-07-22",
+      "published_at": "2025-07-22",
+      "abstract": "Stretchable n-type conducting polymers are crucial for advancing high-performance optoelectronic and bioelectronic devices, yet their development lags significantly behind that of p-type counterparts due to the intrinsic challenge of harmonizing electrical conductivity with mechanical compliance. Herein, a novel strategy is reported to engineer a high-performance n-type conductive elastomer by synergistically blending the n-type polymer poly(benzodifurandione) (PBFDO) with thermoplastic polyurethane (TPU) and modulating phase separation via the ionic liquid (IL) 1-butyl-3-methylimidazolium tetrafluoroborate. The resulting PBFDO/TPU/IL composites (PBTI) achieve an unprecedented combination of n-type electrical conductivity exceeding 200 S cm-¹, fracture elongation surpassing 200%, and robust operational stability, outperforming existing stretchable n-type conductive polymers. The controlled phase-segregated morphology ensures efficient charge transport while maintaining elastomeric resilience, addressing the long-standing trade-off between conductivity and stretchability. PBTI is integrated with a p-type PEDOT:PSS-based elastomer to demonstrate its versatility in constructing a stretchable thermoelectric generator (TEG), which exhibits a reliable power output under mechanical deformation. Further applications in fire safety warnings and real-time human physiological monitoring underscore the material's practicality in adaptive wearable and implantable systems. This work breaks new ground in n-type stretchable conductors, paving the way for sophisticated bioelectronics and self-powered devices requiring balanced electronic and mechanical functionalities.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：electrical conductivity",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1002/adma.202508526",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1021/acs.inorgchem.5c02081",
+      "title": "Ligand Engineering Enhances Electrical Conductivity in Photoluminescent Coordination Polymers",
+      "journal": "Inorganic Chemistry",
+      "publication_label": "2025-07-21",
+      "published_at": "2025-07-21",
+      "abstract": "Metal-organic frameworks (MOFs) or coordination polymers (CPs) typically exhibit poor electrical conductivity due to rapid electron-hole recombination, which hampers their promising prospects in energy storage and conversion. Hence, the precise regulation of charge transport properties in a controllable manner remains a critical challenge. Herein, we report a ligand engineering strategy to enhance the electrical conductivity of photoluminescent CPs using pyridyl-modified triazolyl ligands and Cu(I) metal centers. By modulating the substituent and isomerism of the ligand, distinct structural topologies with varied π-π stacking sequences were successfully achieved. Notably, systematic investigations of the structure-property relationship demonstrate that, as the π-π stacking interaction increases, the photoluminescence quantum yield (PLQY) decreases from 19.36 to 7.89%, while the electrical conductivity of CPs increases remarkably from 9.04 × 10-7 to 1.11 × 10-5 S cm-1 at room temperature. These findings reveal the critical role of π-π stacking in governing the conductive performance of photoluminescent CPs. Collectively, this work exemplifies a molecular engineering strategy for tailoring charge transport properties through precise supramolecular interactions.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：electrical conductivity",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1021/acs.inorgchem.5c02081",
+      "sources": [
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "866699f8118451d1639d54bcc801226ced5228053d1fb2a00c9362ebb1044b17",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
