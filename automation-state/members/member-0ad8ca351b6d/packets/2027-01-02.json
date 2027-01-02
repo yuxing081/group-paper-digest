@@ -1,0 +1,61 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2027-01-02",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1016/j.electacta.2026.149741",
+      "title": "Mechanistic insights into passive film growth and corrosion kinetics of nickel- and iron-based alloys under varying pH and anodic overpotentials in high-temperature acidic sulfate media",
+      "journal": "Electrochimica Acta",
+      "publication_label": "2026-08-15",
+      "published_at": "2026-08-15",
+      "abstract": "The effects of solution pH, anodic overpotential, and alloy chromium content on the surface oxide and corrosion behavior of Ni- and Fe-based alloys in high-temperature acidic sulfate media (280°C) were studied by combining electrochemical measurements with complementary surface and microstructural characterization. Experimental results revealed that passivity is highly sensitive to solution pH over the pH range studied. At pH 280°C 4.0, Alloys 600 (Ni-16Fe-9Cr) and 800 (Fe-21Cr-32Ni) show evidence of higher apparent anodic current densities and greater passive-film degradation than Alloy 690 (Ni-10Fe-30Cr), whereas at pH 280°C 4.8, all alloys maintained stable passivity. The surface characterization results showed that increasing the anodic overpotential (+100 and +200 mV vs. OCP) modified the chemistry of the surface oxide/corrosion-product layer, promoting oxide enrichment accompanied by changes in sulfur-containing species. When the electrochemical results are combined with surface characterization results such as SEM/EDS and XPS analyses, they indicate that corrosion resistance is controlled by the stability of the Cr-enriched passive barrier layer rather than by the overall thickness of the surface oxide/corrosion-product layer. Increasing the chromium content in an alloy enhances resistance to sulfur-assisted corrosion by stabilizing the passive barrier layer under high-temperature acidic sulfate conditions.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：corrosion、corrosion kinetics",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.electacta.2026.149741",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1016/j.engappai.2026.115898",
+      "title": "Interpretable machine learning model for corrosion kinetics of steel in mortars",
+      "journal": "Engineering Applications of Artificial Intelligence",
+      "publication_label": "2026-08-05",
+      "published_at": "2026-08-05",
+      "abstract": "Existing methods for predicting steel corrosion lack a balanced approach that offers both high predictive accuracy and physical interpretability, along with explicit mathematical expressions suitable for practical engineering applications. This work utilizes a comprehensive corrosion dataset in conjunction with machine learning (ML) and the corrosion mechanisms of steel in cementitious media, to develop a corrosion state classification expression and a corrosion rate prediction expression. The results demonstrate that the established ML benchmark model achieved good performance in predicting both the corrosion state and rate of steel in mortars, achieving a predictive test accuracy of 0.96 and a test coefficient of determination (R 2 ) value of 0.92, respectively. The corrosion state classification expression, based on an interpretable ML method - symbolic learning (SL), combines the chloride-to-hydroxide concentration ratio ([Cl − ]/[OH − ]) and corrosion potential (CP) to assess the likelihood of corrosion occurrence, with a test accuracy of 0.83. The corrosion rate prediction expression, derived from SL and steel corrosion mechanisms, accounts for the corrosion rate of steel in pore solution (a function of [Cl − ]/[OH − ] and CP), as well as the effects of pore structure (function of porosity) and ion diffusion (function of electrical resistivity), yielding a prediction performance with a test R 2 of 0.95. The proposed corrosion rate expression captures key trends consistent with steel corrosion mechanisms, including the chloride threshold effect, a negative correlation with CP and electrical resistivity, and a positive correlation with porosity. The proposed ML models with explicit expressions provide a quantitative and physically interpretable description of corrosion behavior, offering a simple tool for practical corrosion assessment.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：corrosion、corrosion kinetics",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.engappai.2026.115898",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1016/j.mtadv.2026.100890",
+      "title": "Processing effects on biocompatibility and corrosion kinetics of additively manufactured Zr-based bulk metallic glass",
+      "journal": "Materials Today Advances",
+      "publication_label": "2026-07-20",
+      "published_at": "2026-07-20",
+      "abstract": "This study assesses in vitro biocompatibility, corrosion kinetics, electrochemical passivation, and hardness of laser powder bed fusion (LPBF)-fabricated AMLOY-ZR01 (Zr 59.3 Cu 28.8 Al 10.4 Nb 1.5 at%) bulk metallic glass (BMG) across a systematic processing matrix - laser power 33-80 W; scan speeds 75-710 mm s −1 ; normalized enthalpy parameter ( ΔH ) = 34, 44, and 54, and volumetric energy density ( VED ) ≈ 28-112 J mm −3 . The novelty lies in integrating cyclic polarization, potentiostatic electrochemical impedance spectroscopy with equivalent-circuit modeling (R(Q(RW)) (QR)), microhardness mapping, and comprehensive Saos-2 assays (Live/Dead, Alamar Blue, scanning electron microscopy, and confocal laser scanning microscopy) to create a process-structure-bio response map for a Zr-based BMG. The methodology combined quantitative electrochemistry ( J corr , E corr , η pit , η rp ), EIS-derived film/bulk-material resistances, capacitances, and Warburg impedance, and cell metabolic/proliferation metrics to link passive-film robustness with early osteoblastic activity. Results identify an optimal normalized enthalpy ΔH = 34 and 44, VED window (≈70-90 J mm −3 ) that minimizes porosity (∼0.02-0.05%) and J corr while maximizing day-3 metabolic activity (∼26-28 a.u.). Representative outcomes include the lowest annual corrosion rate below 1 mpy, the largest pitting margin ( η pit = 424 mV), and hardness spanning ∼504-564 HV 0.2 . EIS parameters (R 1 , R 2 ) delineate ranges of ≈0.87-827 Ω cm 2 and 0.41-84.5 Ω cm 2 , respectively, linking film resistance to cell response. Qualitatively, LPBF AMLOY-ZR01 processed within the optimal window shows passivation and cytocompatibility comparable to or better than crystalline/as-cast references.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：corrosion、corrosion kinetics",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.mtadv.2026.100890",
+      "sources": [
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "eada772b7b7664c94815dba00695c0a07128eaf1b77506993d2f035ac91d5ca3",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
