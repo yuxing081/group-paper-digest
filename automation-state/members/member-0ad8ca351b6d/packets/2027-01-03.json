@@ -1,0 +1,61 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2027-01-03",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.3389/fbael.2026.1815822",
+      "title": "Artificial neural network-genetic algorithm prediction of aluminum anode corrosion kinetics in high-concentration NaOH and KOH",
+      "journal": "Frontiers in Batteries and Electrochemistry",
+      "publication_label": "2026-07-10",
+      "published_at": "2026-07-10",
+      "abstract": "In this study, the corrosion behavior of a commercial Al-Mg-Si alloy was systematically investigated in sodium hydroxide (NaOH) and potassium hydroxide (KOH) electrolytes over a concentration range of 1–10 M using combined electrochemical experiments and data-driven modeling. Open-circuit voltage, potentiodynamic polarization, and electrochemical impedance spectroscopy were used to quantify corrosion parameters, while X-ray diffraction assessed structural stability. The results reveal distinct corrosion regimes, with anodic activation at low-to-moderate alkalinity and transport-limited behavior at high hydroxide concentration. At equivalent molarities, KOH exhibits more negative corrosion potential (Ecorr) and higher corrosion current density (Icorr) than NaOH, reflecting cation-mediated interfacial effects rather than hydroxide concentration alone. No crystalline corrosion products were detected, indicating continuous surface dissolution with predominantly amorphous surface films. An artificial neural network optimized using a scalar genetic algorithm and a non-dominated sorting genetic algorithm (NSGA-II) achieved near-perfect predictive accuracy for Ecorr and Icorr, with R 2 values exceeding 0.999. Multi-objective optimization using NSGA-II identified a robust trade-off between corrosion thermodynamics and kinetics, with an optimal condition at approximately 1.35 M KOH (Ecorr = −1.6199 V, Icorr = 0.0876 A cm -2). This work demonstrates a quantitative framework for corrosion-aware electrolyte optimization relevant to aluminum-based electrochemical systems.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：corrosion、corrosion kinetics",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.3389/fbael.2026.1815822",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1016/j.corsci.2026.114065",
+      "title": "A phase-field model for microbiologically influenced corrosion",
+      "journal": "Corrosion Science",
+      "publication_label": "2026-06-25",
+      "published_at": "2026-06-25",
+      "abstract": "A phase-field-based reaction–diffusion corrosion model is developed to predict microbially influenced corrosion (MIC) in metal alloys, with a focus on anaerobic conditions and sulfate-reducing bacteria (SRB). The formulation couples microbial sulfate reduction, sulfate transport, electrochemical kinetics, material dissolution, and mechanical effects within a unified framework. Microbial activity is modelled using a Monod-type expression for sulfate consumption, whereas the mechano-chemical coupling is incorporated through an enhanced mobility relationship that captures the influence of mechanical fields on corrosion kinetics. The model is calibrated against experimental data and shows strong agreement in predicting pitting kinetics under SRB activity. Sensitivity analyses quantify the competing roles of microbial kinetics, transport, and thermodynamic driving forces in governing corrosion behaviour. The capability of the formulation to capture both MIC-induced pitting and stress-assisted corrosion across multiple length scales is demonstrated through case studies that include microstructure-sensitive simulations and structural-scale coupling with a cathodic protection (CP) model. Results show that finer grain sizes reduce pitting severity but promote faster defect propagation under mechanical loading. At the structural scale, coupling with the CP model enables predictions of defect growth under varying electrochemical conditions and over engineering-relevant length scales, as exemplified with the analysis of an offshore wind turbine monopile. CP delays pitting and suppresses crack propagation, although its effectiveness diminishes as sacrificial anodes degrade. The framework provides a predictive and computationally efficient tool for assessing MIC-induced damage over extended service times, with potential applications in the integrity and life assessment of metallic structures operating in aggressive microbial environments.",
+      "match_reason": "指定期刊全部新研究：关注期刊；跨期刊关键词：跨期刊主题；匹配词组：corrosion、corrosion kinetics、corrosion model",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.corsci.2026.114065",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1080/00084433.2026.2681403",
+      "title": "Multi-criteria optimisation of fly ash-kaolin geopolymer coatings: correlating chloride transport, interface stability, and corrosion kinetics",
+      "journal": "Canadian Metallurgical Quarterly",
+      "publication_label": "2026-06-05",
+      "published_at": "2026-06-05",
+      "abstract": "This study investigates the optimisation of fly ash–kaolin geopolymer coatings for corrosion protection of structural steel under chloride exposure. A Taguchi L9 design was used to evaluate the effects of fly ash–to–kaolin ratio, Portland Pozzolana Cement (PPC), and silica-based modifiers on rapid chloride penetration (RCPT), charge-transfer resistance (Rct), and corrosion current density. Electrochemical results indicate that increasing kaolin content, combined with micro-silica modification, may reduce RCPT from ∼920 C to ∼460 C, increase Rct from ∼22 to ∼105 kΩ cm², and decrease corrosion current density from ∼5.0 × 10−⁷ to ∼2.8 × 10−⁸ A/cm². Regression models show high predictive capability (R² > 97%), with the fly ash–kaolin ratio emerging as the dominant factor. Multi-criteria evaluation using MEREC, MARCOS, and DNMA methods consistently identifies the optimal formulation with improved transport resistance and electrochemical stability. The observed improvements may be attributed to enhanced gel cross-linking and pore refinement, which might limit ionic transport and interfacial reactions. The results provide a statistically supported basis for designing geopolymer coatings for chloride-exposed steel systems.",
+      "match_reason": "跨期刊关键词：跨期刊主题；匹配词组：corrosion、corrosion kinetics",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1080/00084433.2026.2681403",
+      "sources": [
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "eada772b7b7664c94815dba00695c0a07128eaf1b77506993d2f035ac91d5ca3",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
