@@ -54,6 +54,17 @@
       "packet_sha": "4a6be23bdb756079d1c450c29456b52a00e14368",
       "summary_sha": "3fe32ead8214f8c482acf37d030d795ebd8909c8",
       "message_id": "<179879882960.2422.2027175166605777786@group-paper-digest.local>"
+    },
+    "2027-01-02": {
+      "status": "sending",
+      "dois": [
+        "10.1016/j.electacta.2026.149741",
+        "10.1016/j.engappai.2026.115898",
+        "10.1016/j.mtadv.2026.100890"
+      ],
+      "packet_sha": "05bb5648339eff639db8b11eb337bdef0efb843c",
+      "summary_sha": "b02e5345d4be9db61b121d3e2f0860b62919838d",
+      "message_id": "<179887080539.2439.13861487554283706139@group-paper-digest.local>"
     }
   }
 }
