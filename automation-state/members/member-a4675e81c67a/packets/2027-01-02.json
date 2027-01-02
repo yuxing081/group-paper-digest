@@ -1,0 +1,61 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2027-01-02",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1080/02786826.2023.2271954",
+      "title": "Effects of ventilation rate and social distancing on risk of transmission of disease: a numerical study using Eulerian-Lagrangian method",
+      "journal": "Aerosol Science and Technology",
+      "publication_label": "2023-11-07",
+      "published_at": "2023-11-07",
+      "abstract": "This study utilized the Eulerian-Lagrangian method to investigate the risk of transmission of disease by tracking particles generated through coughing. The effects of ventilation rates (0.5, 5.0, and 10 ACH) and social distancing (0.9 and 1.8 m) were examined in a small office room using a displacement ventilation system. Numerical simulations considered different particle sizes (1, 5, 10, 20, 40, and 80 μm) to understand particle behavior and transmission routes. The airflow resulting from human coughing was validated with experimental data. Results showed that at a social distance of 0.9 m, increasing the ventilation rate led to a higher fraction of particles directly inhaled by susceptible individuals, potentially causing droplet and airborne transmission. However, maintaining a social distance of 1.8 m and a ventilation rate of 10 ACH significantly reduced the fraction of inhaled particles. Larger particles tended to deposit on floors and surfaces, while smaller particles remained suspended in the air. Higher ventilation rates increased particle deposition on the body surface of susceptible individuals, whereas increasing social distance reduced particle deposition. These findings highlight the importance of appropriate ventilation rates and social distancing in reducing the risk of infection transmission. Maintaining a social distance of 1.8 m combined with increased ventilation effectively reduced the fraction of inhaled particles. Larger particles were more likely to deposit on surfaces, emphasizing the need for regular disinfection. Understanding the dynamics of infectious particles and implementing effective ventilation and distancing measures can help mitigate the spread of infectious diseases in indoor environments. Copyright © 2023 American Association for Aerosol Research",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle deposition",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1080/02786826.2023.2271954",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1016/j.ces.2023.119417",
+      "title": "Experimental investigation of filter cake deposition under cross-flow and static filtration conditions",
+      "journal": "Chemical Engineering Science",
+      "publication_label": "2023-10-24",
+      "published_at": "2023-10-24",
+      "abstract": "Effects of cross-flow velocity, filtration pressure, and solid concentration on filter cake properties are studied by using a new filtration setup that allows performing filtration tests under a wide range of operating conditions. The main feature of this setup is that pressure and cross-flow velocity are decoupled, so it was possible to independently investigate the effect of these variables on filter cake properties. Filtration tests have demonstrated that particle invasion into filter media pores occurs initially, leading to the formation of an external filter cake. The increased cross-flow velocity creates an erosive shear stress at the surface of the external cake, which limits cake growth, indirectly maintaining a high filtrate flow rate. This high filtrate rate imparts a considerable drag force onto suspended particles, driving a high count into the porous substrate where these particles could deposit. Increasing pressure amplifies this internal particle deposition, particularly where there is no or limited external filter cake to limit filtrate drag and screen particles at the cake surface. The effect of cross-flow velocity on pore blocking and filter cake structure is observed and demonstrated by CT scanning and scanning electronic microscopy.",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle deposition",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.ces.2023.119417",
+      "sources": [
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1016/j.powtec.2023.118831",
+      "title": "Effect of a deflector on deposition of particles with different diameters in a rib-roughened channel",
+      "journal": "Powder Technology",
+      "publication_label": "2023-07-27",
+      "published_at": "2023-07-27",
+      "abstract": "A particulate flow in a rib-roughened channel is investigated using LRR model and a Lagrangian method. A deflector is placed in the channel to examine its effect on the deposition rate. The results show that a deflector increases the deposition rate with different diameter sizes by increasing the interaction between particles and lower wall. Particles with 50 μm diameter size have a high response time, hence when their path is changed toward the lower wall, they moved near the rough elements until they leave the channel. This behavior increases deposition velocity with this diameter size by 148.36%. For particles with 10 μm diameter size, it is found that deposition velocity increases by 24.71% due to their low response time. This study shows that while a deflector increases the particle deposition rate, it can cause pressure drop due to flow blockage.",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle deposition",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.powtec.2023.118831",
+      "sources": [
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "b3b65db3baa169d4ba9b793121093a63d47232a96cf4f52a4cd069750b7e3645",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
