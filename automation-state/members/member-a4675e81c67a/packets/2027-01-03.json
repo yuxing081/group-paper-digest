@@ -1,0 +1,63 @@
+{
+  "kind": "assistant_daily_packet",
+  "date": "2027-01-03",
+  "status": "ready",
+  "items": [
+    {
+      "doi": "10.1080/02786826.2023.2175640",
+      "title": "In silico investigation of the effect of particle diameter on deposition uniformity in pulmonary drug delivery",
+      "journal": "Aerosol Science and Technology",
+      "publication_label": "2023-02-21",
+      "published_at": "2023-02-21",
+      "abstract": "Systemic drug delivery via the pulmonary route has a critical limitation because dose uniformity is strongly dependent upon patient inhalation technique. The most frequent and critical errors in inhalation technique are overly forceful inspiration and insufficient breath-holding. In this study, response surface methodology was used with an in silico whole lung particle deposition model for bolus administration to investigate whether varying the inhaled drug particle size could reduce the dependence of deposition upon flow rate and/or breath-holding duration. The range of particle aerodynamic diameters studied was 0.1–10 µm for flow rates between 500–2000 mL/s and breath-holding duration between 0–15 seconds. Comparison with published experimental data showed that this modeling approach can accurately predict the lung deposition. The simulation results indicated that the deposition of particles with aerodynamic diameter in the range of 0.1–1.5 µm should be minimally affected by flow rate over the 500–2000 mL/s range. There was found to be no particle size whose deposition was completely independent of breath-holding duration. The smallest particles, whose deposition is diffusion-driven, were found to be the least sensitive to breath-holding time, but this size is of limited practical use. On the other hand, the simulations indicated that particles with a 1.5 µm diameter would provide acceptable consistency in dose reaching the acini region when the breath-holding duration was greater than 10 seconds. It is hoped that this finding could provide a means of improving dose uniformity for systemic delivery via the pulmonary route by facilitating simplified patient instructions.",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle deposition",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1080/02786826.2023.2175640",
+      "sources": [
+        "crossref",
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1016/j.jaerosci.2022.106113",
+      "title": "Gas and ceramic particle velocities for micro-cold spray",
+      "journal": "Journal of Aerosol Science",
+      "publication_label": "2022-12-09",
+      "published_at": "2022-12-09",
+      "abstract": "The particle impact velocity is a critical parameter in assessing deformation and particle adhesion mechanisms that occur during the micro-cold spray process (also referred to as the aerosol deposition method or vacuum kinetic spraying) for depositing fine ceramic particles. In this study, the influence of operating parameters including inlet gas pressure, gas pressure ratios, gas type, and nozzle-to-substrate distance on gas velocities is studied. The gas velocities are then used to calculate maximum particle velocities, slowing that occurs as the particle travels through compressed gas near the substrate, and particle impact velocities. The drag laws used are appropriate for the full range of particles sizes used in micro-cold spray and related processes from 50 nm to 5 μm. The process parameters that maximize particle impact velocity for particles with a range of sizes and densities are delineated, and the influence of nozzle geometries is assessed.",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle adhesion",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1016/j.jaerosci.2022.106113",
+      "sources": [
+        "crossref",
+        "openalex"
+      ]
+    },
+    {
+      "doi": "10.1080/02786826.2022.2133592",
+      "title": "Modeling of microparticle penetration through wire screen using a lattice Boltzmann method and Lagrangian tracking approach: Comparison with experiments",
+      "journal": "Aerosol Science and Technology",
+      "publication_label": "2022-10-24",
+      "published_at": "2022-10-24",
+      "abstract": "The computational study reported here is motivated by a desire to develop a computer model for predicting and analyzing experimental screen collection efficiency of wire-mesh filters for microparticles (up to 100 µm). The operational parameters include the particle size of 0.3 to 100 μm, screen opening size of 11 to 160 μm, fiber diameter of 33 to 60 μm and superficial velocity of 0.48 cm/s. We use a simplified 2-D model with the hybrid lattice-Boltzmann Lagrangian method to describe flow crossing a single fiber in a periodic cell of a wire screen. The newly proposed formula of the screen collection efficiency representing particle deposition on two crossed fibers in each screen cell effectively predicts the experimental data with good accuracy. The quality factor analysis that determines a filter performance is adopted to evaluate the interplay between the energy needed for gas transport and collection efficiency. In addition, the detailed analyses are given for particle deposition pattern and transport behavior in terms of particle fraction profiles and flow fields. Finally, the degree of individual forces acting on each particle traveling in the gas flow is revealed. Copyright © 2022 American Association for Aerosol Research",
+      "match_reason": "指定期刊内关键词：关注期刊；匹配词组：particle deposition",
+      "evidence_level": "abstract",
+      "fulltext_status": "abstract_only",
+      "url": "https://doi.org/10.1080/02786826.2022.2133592",
+      "sources": [
+        "openalex"
+      ]
+    }
+  ],
+  "subscription_sha": "b3b65db3baa169d4ba9b793121093a63d47232a96cf4f52a4cd069750b7e3645",
+  "coverage": {
+    "incomplete_or_failed": true,
+    "providers": [
+      "crossref",
+      "openalex"
+    ],
+    "metadata_only": 10
+  }
+}
